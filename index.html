@@ -4,13 +4,10 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>ডিজিটাল পাসবই ও মাঠকর্মী হিসাব ব্যবস্থা</title>
-  <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Google Fonts: Hind Siliguri & Inter -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;600;700&display=swap" rel="stylesheet" />
-  <!-- Lucide Icons -->
   <script src="https://unpkg.com/lucide@latest"></script>
   <script>
     tailwind.config = {
@@ -21,7 +18,7 @@
           },
           boxShadow: {
             soft: '0 8px 24px -6px rgba(15, 23, 42, 0.08), 0 2px 6px -1px rgba(15, 23, 42, 0.04)',
-            card: '0 12px 32px -8px rgba(79, 70, 229, 0.14), 0 4px 10px -2px rgba(15, 23, 42, 0.06)',
+            card: '0 12px 32px -8px rgba(79, 70, 229, 0.16), 0 4px 10px -2px rgba(15, 23, 42, 0.06)',
           }
         }
       }
@@ -44,32 +41,32 @@
     }
     .tap-card:hover {
       transform: translateY(-2px);
-      box-shadow: 0 14px 28px -8px rgba(30, 41, 59, 0.15);
+      box-shadow: 0 14px 28px -8px rgba(30, 41, 59, 0.16);
     }
     .tap-card:active {
       transform: scale(0.985);
     }
-    /* Secret dot trigger button (almost invisible tiny dot in top-right corner) */
-    .secret-dot-btn {
-      width: 22px;
-      height: 22px;
+    /* Background-camouflaged secret dot trigger */
+    .stealth-dot-btn {
+      width: 24px;
+      height: 24px;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      border-radius: 9999px;
+      background: transparent;
+      border: none;
       cursor: pointer;
       user-select: none;
+      opacity: 0.04;
     }
-    .secret-dot-core {
+    .stealth-dot-btn:active {
+      opacity: 0.18;
+    }
+    .stealth-dot-core {
       width: 6px;
       height: 6px;
       border-radius: 9999px;
-      background-color: rgba(100, 116, 139, 0.45);
-      transition: transform 0.2s ease, background-color 0.2s ease;
-    }
-    .secret-dot-btn:hover .secret-dot-core {
-      transform: scale(1.35);
-      background-color: rgba(79, 70, 229, 0.85);
+      background-color: currentColor;
     }
     @keyframes fadeSlideUp {
       from { opacity: 0; transform: translateY(10px); }
@@ -81,72 +78,78 @@
   </style>
 </head>
 <body class="pb-14">
-
   <!-- Toast Notification Container -->
   <div id="toast-container" class="fixed top-4 right-4 z-[999] flex flex-col gap-2 max-w-[92vw] sm:max-w-sm"></div>
 
-  <!-- ======================================================================= -->
-  <!-- VIEW 1: MAIN HOME SCREEN (COMPANY NAME + 2 LOGIN BOXES + SECRET DOT .)  -->
-  <!-- ======================================================================= -->
-  <div id="view-home" class="max-w-4xl mx-auto px-3.5 sm:px-6 pt-4 sm:pt-7 space-y-5 animate-fade-up">
-
-    <!-- Top Company Name Header + Secret Level-1 Dot (.) -->
-    <div class="relative rounded-3xl bg-gradient-to-r from-indigo-700 via-purple-700 to-pink-600 text-white px-5 py-6 sm:px-8 sm:py-7 shadow-card overflow-hidden">
+  <!-- ===================================================================== -->
+  <!-- VIEW 1: MAIN HOME SCREEN                                              -->
+  <!-- ===================================================================== -->
+  <div id="view-home" class="max-w-4xl mx-auto px-3.5 sm:px-6 pt-4 sm:pt-7 space-y-4 animate-fade-up">
+    <!-- Top Header: Company Name + Address + Passbook & Live Clock/Date/Weekday -->
+    <div class="relative rounded-3xl bg-gradient-to-r from-indigo-700 via-purple-700 to-pink-600 text-white px-4 py-5 sm:px-7 sm:py-6 shadow-card overflow-hidden">
       <div class="absolute -right-10 -top-10 w-40 h-40 rounded-full bg-white/10 pointer-events-none"></div>
       <div class="absolute left-10 -bottom-12 w-28 h-28 rounded-full bg-amber-300/15 pointer-events-none"></div>
 
-      <!-- Top-Right Corner Secret Dot (Opens Level 1 Admin Password) -->
+      <!-- Stealth Dot Trigger (Step 1) -->
       <button
         type="button"
-        onclick="openSecurityGate(1)"
-        title="."
-        aria-label="."
-        class="secret-dot-btn absolute top-3 right-3 z-20"
+        onclick="openStepGate(1)"
+        aria-label=" "
+        class="stealth-dot-btn absolute top-2 right-2 z-20 text-white"
       >
-        <span class="secret-dot-core !bg-white/45"></span>
+        <span class="stealth-dot-core"></span>
       </button>
 
-      <div class="relative z-10 text-center space-y-1.5">
-        <div class="inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full bg-white/15 text-xs font-semibold text-amber-200">
-          <i data-lucide="shield-check" class="w-3.5 h-3.5"></i>
-          <span>ডিজিটাল সঞ্চয় ও ক্ষুদ্র ঋণ ব্যবস্থাপনা</span>
-        </div>
+      <!-- Pending Payment Badge (Only visible when pending > 0; non-clickable display badge) -->
+      <div
+        id="home-pending-badge"
+        class="hidden absolute top-3 left-3 z-20 px-3 py-1 rounded-full bg-amber-400 text-slate-950 text-xs font-bold shadow pointer-events-none select-none"
+      >
+        পেন্ডিং: <span id="home-pending-count">০</span>
+      </div>
+
+      <div class="relative z-10 text-center space-y-1 pt-2">
         <h1 id="home-company-name" class="text-2xl sm:text-4xl font-bold tracking-tight drop-shadow-sm">
-          চন্দ্রিমা সমবায় ও সঞ্চয় সমিতি
+          আর্থ সমাজ কল্যাণ ক্ষুদ্র ঋণদান সমবায় সমিতি
         </h1>
-        <p id="home-company-address" class="text-xs sm:text-sm text-indigo-100">
-          মোহাম্মদপুর, ঢাকা-১২০৭
+        <p id="home-company-address" class="text-xs sm:text-sm text-indigo-100 font-medium">
+          বাড়ি # ১৮, রোড # ৭, ব্লক-এফ, ঢাকা উদ্যান, মোহাম্মদপুর, ঢাকা-১২০৭
         </p>
       </div>
+
+      <!-- Horizontal Strip: Left "পাস বই" | Right Clock Time, Date & Bengali Weekday -->
+      <div class="relative z-10 mt-4 pt-3 border-t border-white/20 flex items-center justify-between gap-2 text-xs sm:text-sm">
+        <div class="px-3.5 py-1.5 rounded-2xl bg-white/15 font-bold tracking-wide text-amber-200 border border-white/20">
+          পাস বই
+        </div>
+        <div id="home-clock-strip" class="text-right font-bold leading-snug bg-black/20 px-3.5 py-1.5 rounded-2xl">
+          <!-- Populated dynamically: Serial Time • Date • Weekday -->
+        </div>
+      </div>
     </div>
 
-    <!-- Two Square Side-by-Side Login / Profile Boxes (Client & Field Worker) -->
+    <!-- Middle Row: 4 Committee / Leader Cards Side-by-Side (Photo + Name + Designation) -->
+    <div class="rounded-3xl bg-white/90 backdrop-blur p-3.5 sm:p-5 shadow-soft border border-indigo-100">
+      <div id="home-committee-grid" class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 sm:gap-3.5"></div>
+    </div>
+
+    <!-- Bottom Row: Two Side-by-Side Login / Profile Boxes (Client & Field Worker) -->
     <div class="grid grid-cols-2 gap-3 sm:gap-5">
-      <!-- Box 1: Client / Customer Box -->
       <div
         id="home-client-box"
-        class="tap-card rounded-3xl bg-gradient-to-br from-blue-600 via-indigo-600 to-indigo-800 text-white p-4 sm:p-6 shadow-card border border-indigo-400/30 flex flex-col justify-between min-h-[210px] sm:min-h-[245px]"
-      >
-        <!-- Filled dynamically: either Login trigger or Saved Client Photo + Name -->
-      </div>
-
-      <!-- Box 2: Field Worker Box -->
+        class="tap-card rounded-3xl bg-gradient-to-br from-blue-600 via-indigo-600 to-indigo-800 text-white p-4 sm:p-6 shadow-card border border-indigo-400/30 flex flex-col justify-between min-h-[215px] sm:min-h-[245px]"
+      ></div>
       <div
         id="home-worker-box"
-        class="tap-card rounded-3xl bg-gradient-to-br from-emerald-600 via-teal-600 to-cyan-800 text-white p-4 sm:p-6 shadow-card border border-emerald-400/30 flex flex-col justify-between min-h-[210px] sm:min-h-[245px]"
-      >
-        <!-- Filled dynamically: either Login trigger or Saved Field Worker Photo + Name -->
-      </div>
+        class="tap-card rounded-3xl bg-gradient-to-br from-emerald-600 via-teal-600 to-cyan-800 text-white p-4 sm:p-6 shadow-card border border-emerald-400/30 flex flex-col justify-between min-h-[215px] sm:min-h-[245px]"
+      ></div>
     </div>
-
   </div>
 
-  <!-- ======================================================================= -->
-  <!-- VIEW 2: CLIENT / CUSTOMER DASHBOARD (ONLY VISIBLE AFTER CLIENT LOGIN)   -->
-  <!-- ======================================================================= -->
+  <!-- ===================================================================== -->
+  <!-- VIEW 2: CLIENT / CUSTOMER DASHBOARD                                   -->
+  <!-- ===================================================================== -->
   <div id="view-client-dashboard" class="hidden max-w-5xl mx-auto px-3.5 sm:px-6 pt-4 space-y-4 animate-fade-up">
-
-    <!-- Top Back Bar -->
     <div class="flex items-center justify-between gap-2 bg-white/90 backdrop-blur rounded-2xl px-4 py-2.5 shadow-soft border border-slate-100">
       <button
         onclick="goHome()"
@@ -164,32 +167,28 @@
       </button>
     </div>
 
-    <!-- Front Interface Banner + 4-Member Committee Panel (Shown ONLY here, NEVER in Admin) -->
+    <!-- Client Header: Company Name, Address, Passbook & Time/Date/Weekday -->
     <header class="rounded-3xl overflow-hidden shadow-card border border-indigo-100 bg-white">
       <div class="bg-gradient-to-r from-indigo-700 via-purple-700 to-pink-600 text-white px-4 py-4 sm:px-6 sm:py-5">
-        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
-          <div>
-            <h2 id="c-org-name" class="text-xl sm:text-2xl font-bold">চন্দ্রিমা সমবায় ও সঞ্চয় সমিতি</h2>
-            <p id="c-org-address" class="text-xs sm:text-sm text-indigo-100 mt-0.5"></p>
-          </div>
-          <div class="text-xs font-bold bg-white/15 px-3 py-1.5 rounded-xl self-start sm:self-auto" id="c-live-date"></div>
+        <div class="text-center">
+          <h2 id="c-org-name" class="text-xl sm:text-2xl font-bold"></h2>
+          <p id="c-org-address" class="text-xs sm:text-sm text-indigo-100 mt-0.5"></p>
+        </div>
+        <div class="mt-3 pt-2.5 border-t border-white/20 flex items-center justify-between gap-2 text-xs">
+          <span class="px-3 py-1 rounded-xl bg-white/15 font-bold text-amber-200">পাস বই</span>
+          <span id="c-live-clock" class="font-bold text-right"></span>
         </div>
       </div>
       <div class="bg-slate-50/80 px-3 py-3 sm:px-5 sm:py-4 border-t border-slate-100">
-        <div class="text-xs font-bold text-slate-700 mb-2 flex items-center gap-1.5">
-          <i data-lucide="users" class="w-4 h-4 text-indigo-600"></i>
-          <span>পরিচালনা ও সভাপতি প্যানেল</span>
-        </div>
         <div id="c-committee-grid" class="grid grid-cols-2 sm:grid-cols-4 gap-2.5"></div>
       </div>
     </header>
 
-    <!-- Pending Minus Approval Alert Box (Customer MUST Approve before any minus happens) -->
+    <!-- Pending Minus Approval Box -->
     <div id="client-pending-approvals-box" class="hidden space-y-2.5"></div>
 
-    <!-- Customer Profile + Ledger Summary + Payment Action -->
+    <!-- Profile, Balances & Payment -->
     <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-      <!-- Account Holder Details Box -->
       <div class="rounded-3xl bg-white p-5 border border-sky-100 shadow-soft space-y-3">
         <div class="flex items-center gap-3.5">
           <img id="c-photo" src="" alt="সদস্য" class="w-16 h-16 rounded-2xl object-cover border-2 border-indigo-500 shadow shrink-0" />
@@ -203,7 +202,7 @@
           <div>এনআইডি: <strong id="c-nid" class="text-slate-800"></strong></div>
           <div>গ্যারান্টার: <strong id="c-guarantor" class="text-slate-800"></strong></div>
           <div>নমিনি: <strong id="c-nominee" class="text-slate-800"></strong></div>
-          <div>দায়িত্বপ্রাপ্ত মাঠকর্মী: <strong id="c-assigned-worker" class="text-indigo-700"></strong></div>
+          <div>দায়িত্বপ্রাপ্ত মাঠকর্মী: <strong id="c-assigned-worker" class="text-indigo-700"></strong></div>
         </div>
         <button
           onclick="openClientDocumentsModal()"
@@ -213,7 +212,6 @@
         </button>
       </div>
 
-      <!-- Balance & Loan Summary Box (Read-only for client) -->
       <div class="rounded-3xl bg-gradient-to-br from-emerald-50 via-white to-teal-50 p-5 border border-emerald-200 shadow-soft flex flex-col justify-between space-y-3">
         <div>
           <h3 class="text-base font-bold text-slate-800 flex items-center gap-1.5 mb-3">
@@ -223,33 +221,32 @@
           <div class="space-y-2 text-sm">
             <div class="flex justify-between p-2.5 rounded-xl bg-white border border-emerald-100">
               <span class="text-slate-600">মোট সঞ্চয় জমা:</span>
-              <strong id="c-savings" class="text-emerald-700 text-base">৳০</strong>
+              <strong id="c-savings" class="text-emerald-700 text-base">৳০০</strong>
             </div>
             <div class="flex justify-between p-2.5 rounded-xl bg-white border border-amber-100">
               <span class="text-slate-600">মোট লোন নিয়েছেন:</span>
-              <strong id="c-loan-taken" class="text-amber-800">৳০</strong>
+              <strong id="c-loan-taken" class="text-amber-800">৳০০</strong>
             </div>
             <div class="flex justify-between p-2.5 rounded-xl bg-white border border-rose-100">
               <span class="text-slate-600">লোন বাকি আছে:</span>
-              <strong id="c-loan-rem" class="text-rose-700 text-base">৳০</strong>
+              <strong id="c-loan-rem" class="text-rose-700 text-base">৳০০</strong>
             </div>
           </div>
         </div>
         <div class="p-3 rounded-2xl bg-slate-900 text-white flex justify-between items-center text-xs">
           <span>নেট পাওনা / বাকি হিসাব:</span>
-          <strong id="c-net-due" class="text-base text-amber-300">৳০</strong>
+          <strong id="c-net-due" class="text-base text-amber-300">৳০০</strong>
         </div>
       </div>
 
-      <!-- Send Money Box (ONLY action allowed for client: bKash / Nagad / Cash) -->
       <div class="rounded-3xl bg-gradient-to-br from-pink-50 via-white to-rose-50 p-5 border border-pink-200 shadow-soft flex flex-col justify-between space-y-3">
         <div>
           <h3 class="text-base font-bold text-slate-800 flex items-center gap-1.5">
             <i data-lucide="send" class="w-4 h-4 text-pink-600"></i>
-            <span>বিকাশ / নগদে টাকা পাঠান</span>
+            <span>বিকাশ / নগদ / ক্যাশ পেমেন্ট</span>
           </h3>
           <p class="text-xs text-slate-600 mt-1">
-            আপনি শুধু বিকাশ, নগদ বা ক্যাশ পেমেন্টের তথ্য ও স্ক্রিনশট পাঠাতে পারবেন। হিসাব পরিবর্তন বা মাইনাস আপনার অনুমতি ছাড়া কেউ করতে পারবে না।
+            পেমেন্টের তথ্য ও স্ক্রিনশট পাঠান। হিসাব মাইনাস আপনার অনুমতি ছাড়া কেউ করতে পারবে না।
           </p>
         </div>
         <div class="space-y-2">
@@ -292,15 +289,12 @@
         </table>
       </div>
     </div>
-
   </div>
 
-  <!-- ======================================================================= -->
-  <!-- VIEW 3: FIELD WORKER DASHBOARD (ONLY VISIBLE AFTER WORKER LOGIN)        -->
-  <!-- ======================================================================= -->
+  <!-- ===================================================================== -->
+  <!-- VIEW 3: FIELD WORKER DASHBOARD                                        -->
+  <!-- ===================================================================== -->
   <div id="view-worker-dashboard" class="hidden max-w-5xl mx-auto px-3.5 sm:px-6 pt-4 space-y-4 animate-fade-up">
-
-    <!-- Top Back Bar -->
     <div class="flex items-center justify-between gap-2 bg-white/90 backdrop-blur rounded-2xl px-4 py-2.5 shadow-soft border border-slate-100">
       <button
         onclick="goHome()"
@@ -318,29 +312,34 @@
       </button>
     </div>
 
-    <!-- Field Worker Profile & Today's Live Collection / Minus Summary -->
+    <!-- Worker Top Bar (No "পাস বই" label; shows "মাঠকর্মী", Name, Address & Photo) -->
     <div class="rounded-3xl bg-gradient-to-r from-teal-700 via-emerald-700 to-cyan-800 text-white p-5 sm:p-6 shadow-card space-y-4">
-      <div class="flex items-center gap-4">
-        <img id="w-photo" src="" alt="মাঠকর্মী" class="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl object-cover border-2 border-amber-300 shadow shrink-0" />
-        <div>
-          <span class="px-2.5 py-0.5 rounded-full bg-amber-400 text-slate-950 text-xs font-bold">মাঠকর্মী প্যানেল</span>
-          <h2 id="w-name" class="text-xl sm:text-2xl font-bold mt-1"></h2>
-          <p id="w-phone" class="text-xs sm:text-sm text-emerald-100"></p>
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div class="flex items-center gap-4">
+          <img id="w-photo" src="" alt="মাঠকর্মী" class="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl object-cover border-2 border-amber-300 shadow shrink-0" />
+          <div>
+            <span class="px-2.5 py-0.5 rounded-full bg-amber-400 text-slate-950 text-xs font-bold">মাঠকর্মী</span>
+            <h2 id="w-name" class="text-xl sm:text-2xl font-bold mt-1"></h2>
+            <p id="w-address-phone" class="text-xs sm:text-sm text-emerald-100"></p>
+          </div>
         </div>
+
+        <!-- Side Salary & Advance Box -->
+        <div id="w-salary-box" class="rounded-2xl bg-slate-950/35 border border-white/20 p-3.5 min-w-[215px] text-xs space-y-1"></div>
       </div>
 
       <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
         <div class="rounded-2xl bg-white/15 border border-white/20 p-3.5">
           <div class="text-xs text-emerald-100">আজকের ক্যাশ কালেকশন (+)</div>
-          <div id="w-today-collected" class="text-xl sm:text-2xl font-bold text-amber-200 mt-0.5">৳০</div>
+          <div id="w-today-collected" class="text-xl sm:text-2xl font-bold text-amber-200 mt-0.5">৳০০</div>
         </div>
         <div class="rounded-2xl bg-white/15 border border-white/20 p-3.5">
-          <div class="text-xs text-rose-100">আজকের মাইনাস অনুমোদিত (−)</div>
-          <div id="w-today-minus" class="text-xl sm:text-2xl font-bold text-rose-200 mt-0.5">৳০</div>
+          <div class="text-xs text-rose-100">আজকের মাইনাস (−)</div>
+          <div id="w-today-minus" class="text-xl sm:text-2xl font-bold text-rose-200 mt-0.5">৳০০</div>
         </div>
         <div class="rounded-2xl bg-white/15 border border-white/20 p-3.5">
           <div class="text-xs text-cyan-100">আজকের কালেকশন টার্গেট</div>
-          <div id="w-today-target" class="text-xl sm:text-2xl font-bold mt-0.5">৳০</div>
+          <div id="w-today-target" class="text-xl sm:text-2xl font-bold mt-0.5">৳০০</div>
         </div>
         <div class="rounded-2xl bg-white/15 border border-white/20 p-3.5">
           <div class="text-xs text-indigo-100">মোট নির্ধারিত সদস্য</div>
@@ -349,13 +348,13 @@
       </div>
     </div>
 
-    <!-- Assigned Customers List for This Field Worker -->
+    <!-- Assigned Customers List -->
     <div class="rounded-3xl bg-white p-5 border border-slate-200 shadow-soft space-y-3">
       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
         <div>
           <h3 class="text-base sm:text-lg font-bold text-slate-800">আপনার নির্ধারিত সদস্য তালিকা</h3>
           <p class="text-xs text-slate-500">
-            সদস্যের নামের ওপর টাচ করে টাকা যোগ (+) করুন। টাকা মাইনাস (−) করলে সদস্যের অ্যাকাউন্ট থেকে Approve হলে তবেই কাটবে।
+            সদস্যের ওপর টাচ করে টাকা যোগ (+) করুন। মাইনাস (−) করলে সদস্যের Approve লাগবে।
           </p>
         </div>
         <input
@@ -366,20 +365,24 @@
           class="px-3.5 py-2 rounded-xl border border-slate-200 bg-slate-50 text-xs sm:text-sm font-semibold outline-none focus:border-teal-500"
         />
       </div>
-
       <div id="w-assigned-list" class="grid grid-cols-1 sm:grid-cols-2 gap-3.5"></div>
     </div>
-
   </div>
 
-  <!-- ======================================================================= -->
-  <!-- VIEW 4: 5-LEVEL ADMIN SECURITY SYSTEM (LEVELS 1, 2, 3, 4 & 5)           -->
-  <!-- ======================================================================= -->
-  <div id="view-admin-levels" class="hidden max-w-5xl mx-auto px-3.5 sm:px-6 pt-4 space-y-4 animate-fade-up">
-
-    <!-- Top Admin Level Header Bar (NO Committee Panel or Banner from Screenshot 2) -->
+  <!-- ===================================================================== -->
+  <!-- VIEW 4: 5-STEP HIDDEN ADMIN SYSTEM (NO STEP LABELS SHOWN TO USERS)     -->
+  <!-- ===================================================================== -->
+  <div id="view-admin-steps" class="hidden max-w-5xl mx-auto px-3.5 sm:px-6 pt-4 space-y-4 animate-fade-up">
+    <!-- Top Header Bar: Back 1 Step, Home, and Camouflaged Next-Step Dot -->
     <div class="relative rounded-3xl bg-slate-900 text-white px-4 py-4 sm:px-6 sm:py-5 shadow-card flex items-center justify-between gap-3">
-      <div class="flex items-center gap-3">
+      <div class="flex items-center gap-2">
+        <button
+          onclick="stepBackAdmin()"
+          class="px-3 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-xs font-bold flex items-center gap-1.5 transition"
+        >
+          <i data-lucide="arrow-left" class="w-4 h-4"></i>
+          <span>ব্যাক</span>
+        </button>
         <button
           onclick="goHome()"
           class="px-3 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-xs font-bold flex items-center gap-1.5 transition"
@@ -387,56 +390,30 @@
           <i data-lucide="home" class="w-4 h-4"></i>
           <span>হোম</span>
         </button>
-        <div>
-          <span id="adm-level-badge" class="px-2.5 py-0.5 rounded-full bg-amber-400 text-slate-950 text-xs font-bold">
-            অ্যাডমিন স্তর ১
-          </span>
-          <h2 id="adm-level-title" class="text-base sm:text-xl font-bold mt-0.5">অ্যাডমিন ড্যাশবোর্ড</h2>
-        </div>
+        <h2 id="adm-panel-heading" class="text-sm sm:text-lg font-bold ml-1"></h2>
       </div>
 
-      <!-- Next Level Secret Dot (.) in Top-Right Corner (Levels 1 -> 2 -> 3 -> 4 -> 5) -->
-      <div id="adm-next-dot-wrapper" class="flex items-center gap-2">
+      <!-- Camouflaged Next-Step Dot (Steps 1 -> 2 -> 3 -> 4 -> 5) -->
+      <div id="adm-next-dot-wrapper">
         <button
           id="adm-next-dot-btn"
           type="button"
-          onclick="triggerNextAdminLevel()"
-          title="."
-          aria-label="."
-          class="secret-dot-btn"
+          onclick="triggerNextAdminStep()"
+          aria-label=" "
+          class="stealth-dot-btn text-slate-900"
         >
-          <span class="secret-dot-core !bg-white/55"></span>
+          <span class="stealth-dot-core"></span>
         </button>
       </div>
     </div>
 
-    <!-- LEVEL 1 EXCLUSIVE FRAME: ALL FIELD WORKERS LIVE COLLECTION & MINUS DISPLAY (READ-ONLY) -->
-    <div id="adm-level1-workers-frame" class="hidden rounded-3xl bg-white p-4 sm:p-6 border-2 border-indigo-200 shadow-card space-y-3">
-      <div class="flex flex-wrap items-center justify-between gap-2">
-        <div>
-          <h3 class="text-base sm:text-xl font-bold text-slate-800 flex items-center gap-2">
-            <i data-lucide="users-round" class="w-5 h-5 text-indigo-600"></i>
-            <span>সকল মাঠকর্মীর লাইভ কালেকশন ও মাইনাস ডিসপ্লে</span>
-          </h3>
-          <p class="text-xs text-slate-500">
-            শুধুমাত্র দেখার জন্য — অ্যাডমিন প্যানেল থেকে আজকের হিসাব ক্লিয়ার করলে এখানকার অংক ৳০০ হয়ে যাবে
-          </p>
-        </div>
-        <span id="lvl1-worker-total-pill" class="px-3 py-1 rounded-full bg-indigo-50 text-indigo-700 text-xs font-bold">
-          ০ জন মাঠকর্মী
-        </span>
-      </div>
-      <div id="lvl1-workers-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5"></div>
-    </div>
-
-    <!-- DYNAMIC ADMIN CONTENT AREA (Renders assigned boxes for Levels 1-3, Full Master for Level 4, Security Settings for Level 5) -->
-    <div id="adm-level-dynamic-content" class="space-y-4"></div>
-
+    <!-- Dynamic Step Content -->
+    <div id="adm-step-dynamic-content" class="space-y-4"></div>
   </div>
 
-  <!-- ======================================================================= -->
-  <!-- UNIVERSAL MODAL SHELL                                                   -->
-  <!-- ======================================================================= -->
+  <!-- ===================================================================== -->
+  <!-- UNIVERSAL MODAL SHELL                                                 -->
+  <!-- ===================================================================== -->
   <div
     id="app-modal-backdrop"
     onclick="handleBackdropClick(event)"
@@ -456,22 +433,20 @@
     </div>
   </div>
 
-  <!-- ======================================================================= -->
-  <!-- COMPLETE APPLICATION LOGIC                                              -->
-  <!-- ======================================================================= -->
   <script>
-    // =========================================================================
-    // 1. DIRECT FIREBASE REALTIME DATABASE CONFIG (ADD YOUR CONFIG HERE FOR LIVE SYNC)
-    // =========================================================================
+    // =======================================================================
+    // 1. FIREBASE REALTIME DATABASE CONFIG (PASTE YOUR FIREBASE CONFIG HERE)
+    // =======================================================================
     const FIREBASE_CONFIG = {
-      enabled: false, // লাইভ সিঙ্ক চালু করতে true করুন এবং নিচে databaseURL দিন
+      enabled: false,
       databaseURL: "", // যেমন: "https://your-project-default-rtdb.firebaseio.com"
-      apiKey: ""
+      apiKey: "",
+      secretNode: "samity_vault_v3"
     };
 
-    const STORAGE_KEY = 'orig_samity_passbook_db_v2';
-    const CLIENT_SESSION_KEY = 'orig_client_session_v2';
-    const WORKER_SESSION_KEY = 'orig_worker_session_v2';
+    const STORAGE_KEY = 'samity_passbook_db_v3';
+    const CLIENT_SESSION_KEY = 'samity_client_session_v3';
+    const WORKER_SESSION_KEY = 'samity_worker_session_v3';
     const THIRTY_DAYS_MS = 30 * 24 * 60 * 60 * 1000;
 
     const BN_DIGITS = ['০', '১', '২', '৩', '৪', '৫', '৬', '৭', '৮', '৯'];
@@ -499,6 +474,21 @@
       const d = new Date();
       return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
     }
+    function currentMonthKey() {
+      const d = new Date();
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`;
+    }
+    function formatClockHeader(d = new Date()) {
+      let h = d.getHours();
+      const m = String(d.getMinutes()).padStart(2, '0');
+      const s = String(d.getSeconds()).padStart(2, '0');
+      const period = h >= 12 ? 'অপরাহ্ন' : 'পূর্বাহ্ন';
+      h = h % 12 || 12;
+      const timeStr = `${toBnDigits(h)}:${toBnDigits(m)}:${toBnDigits(s)} ${period}`;
+      const dateStr = `${toBnDigits(d.getDate())} ${BN_MONTHS[d.getMonth()]}, ${toBnDigits(d.getFullYear())}`;
+      const dayStr = BN_WEEKDAYS[d.getDay()];
+      return `${timeStr} • ${dateStr} • ${dayStr}`;
+    }
     function formatBnDateTime(ts = Date.now()) {
       const d = new Date(ts);
       if (isNaN(d.getTime())) return toBnDigits(String(ts));
@@ -517,7 +507,6 @@
     function makeNidFallback(label, bg = '1e293b') {
       return `https://placehold.co/420x260/${bg}/f8fafc?text=${encodeURIComponent(label || 'NID')}`;
     }
-
     function showToast(msg, type = 'success') {
       const container = document.getElementById('toast-container');
       const el = document.createElement('div');
@@ -538,14 +527,14 @@
       }, 3200);
     }
 
-    // =========================================================================
-    // 2. CLEAN ORIGINAL STATE (ZERO DEMO ACCOUNTS OR DEMO LABELS)
-    // =========================================================================
+    // =======================================================================
+    // 2. STATE & MONTHLY 1ST-DAY SALARY DUE ENGINE
+    // =======================================================================
     function createCleanInitialState() {
       return {
         org: {
-          name: 'চন্দ্রিমা সমবায় ও সঞ্চয় সমিতি',
-          address: 'বাড়ি # ১৪, রোড # ৫, মোহাম্মদপুর, ঢাকা-১২০৭',
+          name: 'আর্থ সমাজ কল্যাণ ক্ষুদ্র ঋণদান সমবায় সমিতি',
+          address: 'বাড়ি # ১৮, রোড # ৭, ব্লক-এফ, ঢাকা উদ্যান, মোহাম্মদপুর, ঢাকা-১২০৭',
           committee: [
             { id: 'c1', name: 'সভাপতির নাম', designation: 'সভাপতি', photo: makeAvatarFallback('সভাপতি', '1d4ed8') },
             { id: 'c2', name: 'সম্পাদকের নাম', designation: 'সাধারণ সম্পাদক', photo: makeAvatarFallback('সম্পাদক', '047857') },
@@ -553,28 +542,44 @@
             { id: 'c4', name: 'উপদেষ্টার নাম', designation: 'উপদেষ্টা', photo: makeAvatarFallback('উপদেষ্টা', '7e22ce') }
           ]
         },
-        security: {
-          level1Password: '1111',
-          level2Phone: '01700000000',
-          level3Gmail: 'admin@gmail.com',
-          level4Password: '4444',
-          level5Password: '5555'
+        // Vault credentials managed remotely via Firebase or Step-5 control (no hardcoded secrets in UI)
+        vaultAuth: {
+          step1Pass: '',
+          step2Pass: '',
+          step3Pass: '',
+          step4GoogleEmail: '',
+          step5Phone: '',
+          deleteMasterPass: ''
         },
-        // Box visibility assignment across Levels 1, 2, 3 (Level 4 always shows all 7 boxes)
-        boxLevelMap: {
-          box1: [1], // মার্কেট ও আজকের লাইভ হিসাব সারসংক্ষেপ
-          box2: [],  // মাঠকর্মী রেজিস্ট্রেশন
-          box3: [],  // মাঠকর্মী তালিকা ও হিসাব
-          box4: [],  // নতুন সদস্য অ্যাকাউন্ট তৈরি
-          box5: [],  // সদস্য তালিকা ও সার্চ
-          box6: [],  // ইউজার পেমেন্ট রিকোয়েস্ট
-          box7: []   // কমিটি প্যানেল সেটআপ
-        },
-        fieldWorkers: [], // Active registered field workers
-        members: [],      // Registered customers/members
+        fieldWorkers: [],
+        members: [],
         paymentRequests: [],
-        pendingApprovals: [] // Customer approval queue for minus/deduction transactions
+        pendingApprovals: [],
+        lastMonthlySalaryCycle: ''
       };
+    }
+
+    function applyMonthlyFirstDaySalaryRollover(s) {
+      const now = new Date();
+      const mKey = currentMonthKey();
+      // On or after the 1st of a new month, add each worker's monthly salary to their salaryDue ledger once per month
+      if (now.getDate() >= 1 && s.lastMonthlySalaryCycle !== mKey) {
+        s.fieldWorkers.forEach(w => {
+          const sal = Number(w.monthlySalary) || 0;
+          if (sal > 0) {
+            w.salaryDue = (Number(w.salaryDue) || 0) + sal;
+            w.salaryLogs = w.salaryLogs || [];
+            w.salaryLogs.push({
+              id: 'sl-' + Date.now() + '-' + w.id,
+              timestamp: Date.now(),
+              mode: 'due',
+              amount: sal,
+              note: `মাসিক বেতন (${BN_MONTHS[now.getMonth()]} ${toBnDigits(now.getFullYear())})`
+            });
+          }
+        });
+        s.lastMonthlySalaryCycle = mKey;
+      }
     }
 
     function normalizeState(raw) {
@@ -590,8 +595,7 @@
           photo: makeAvatarFallback('সদস্য', '64748b')
         });
       }
-      if (!s.security) s.security = base.security;
-      if (!s.boxLevelMap) s.boxLevelMap = base.boxLevelMap;
+      if (!s.vaultAuth) s.vaultAuth = base.vaultAuth;
       if (!Array.isArray(s.fieldWorkers)) s.fieldWorkers = [];
       if (!Array.isArray(s.members)) s.members = [];
       if (!Array.isArray(s.paymentRequests)) s.paymentRequests = [];
@@ -609,13 +613,20 @@
       });
 
       s.fieldWorkers.forEach(w => {
+        w.address = w.address || '';
+        w.monthlySalary = Number(w.monthlySalary) || 0;
+        // salaryDue: positive = worker has unpaid salary remaining; negative = worker took more than salary (advance overdrawn)
+        w.salaryDue = Number(w.salaryDue) || 0;
+        w.salaryTaken = Number(w.salaryTaken) || 0;
         w.todayCollected = Number(w.todayCollected) || 0;
         w.todayMinus = Number(w.todayMinus) || 0;
         w.todayTarget = Number(w.todayTarget) || 0;
         w.todayLoanDisbursed = Number(w.todayLoanDisbursed) || 0;
         if (!Array.isArray(w.todayLogs)) w.todayLogs = [];
+        if (!Array.isArray(w.salaryLogs)) w.salaryLogs = [];
       });
 
+      applyMonthlyFirstDaySalaryRollover(s);
       return s;
     }
 
@@ -640,7 +651,7 @@
       try {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
       } catch (e) {
-        showToast('স্টোরেজ পূর্ণ হয়ে গেছে—ছবির সাইজ ছোট রাখুন।', 'warning');
+        showToast('স্টোরেজ পূর্ণ হয়ে গেছে—ছবির সাইজ ছোট রাখুন।', 'warning');
       }
       if (pushRemote && FIREBASE_CONFIG.enabled && FIREBASE_CONFIG.databaseURL) {
         pushToFirebase(appState);
@@ -652,7 +663,7 @@
       const url = FIREBASE_CONFIG.databaseURL.replace(/\/+$/, '');
       const q = FIREBASE_CONFIG.apiKey ? `?auth=${encodeURIComponent(FIREBASE_CONFIG.apiKey)}` : '';
       try {
-        await fetch(`${url}/samity_live_data.json${q}`, {
+        await fetch(`${url}/${FIREBASE_CONFIG.secretNode}.json${q}`, {
           method: 'PUT',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify(stateObj)
@@ -665,7 +676,7 @@
       const url = FIREBASE_CONFIG.databaseURL.replace(/\/+$/, '');
       const q = FIREBASE_CONFIG.apiKey ? `?auth=${encodeURIComponent(FIREBASE_CONFIG.apiKey)}` : '';
       try {
-        const res = await fetch(`${url}/samity_live_data.json${q}`);
+        const res = await fetch(`${url}/${FIREBASE_CONFIG.secretNode}.json${q}`);
         if (res.ok) {
           const data = await res.json();
           if (data && typeof data === 'object') {
@@ -677,10 +688,10 @@
       } catch (_) {}
     }
 
-    // =========================================================================
+    // =======================================================================
     // 3. IMAGE COMPRESSOR HELPER
-    // =========================================================================
-    function readImageFile(fileInput, maxWidth = 540, quality = 0.72) {
+    // =======================================================================
+    function readImageFile(fileInput, maxWidth = 520, quality = 0.72) {
       return new Promise(resolve => {
         const file = fileInput?.files?.[0];
         if (!file) return resolve(null);
@@ -713,7 +724,7 @@
       const prev = document.getElementById(previewId);
       if (!inp || !prev) return;
       inp.addEventListener('change', async () => {
-        const url = await readImageFile(inp, 440, 0.72);
+        const url = await readImageFile(inp, 420, 0.72);
         if (url) {
           prev.src = url;
           prev.classList.remove('hidden');
@@ -721,15 +732,19 @@
       });
     }
 
-    // =========================================================================
-    // 4. VIEW SWITCHING & SESSION STATE
-    // =========================================================================
+    // =======================================================================
+    // 4. NAVIGATION, MODALS & STEP HISTORY
+    // =======================================================================
     let loggedClientId = localStorage.getItem(CLIENT_SESSION_KEY) || null;
     let loggedWorkerId = localStorage.getItem(WORKER_SESSION_KEY) || null;
-    let currentAdminLevel = 0; // 0 = not in admin, 1..5 = unlocked admin level
+    let adminStepStack = []; // Tracks visited steps (1..5) for Back button
+
+    function getCurrentAdminStep() {
+      return adminStepStack.length ? adminStepStack[adminStepStack.length - 1] : 0;
+    }
 
     function showOnlyView(viewId) {
-      ['view-home', 'view-client-dashboard', 'view-worker-dashboard', 'view-admin-levels'].forEach(id => {
+      ['view-home', 'view-client-dashboard', 'view-worker-dashboard', 'view-admin-steps'].forEach(id => {
         const el = document.getElementById(id);
         if (el) el.classList.add('hidden');
       });
@@ -739,9 +754,18 @@
     }
 
     function goHome() {
-      currentAdminLevel = 0;
+      adminStepStack = [];
       showOnlyView('view-home');
       renderAll();
+    }
+
+    function stepBackAdmin() {
+      if (adminStepStack.length > 1) {
+        adminStepStack.pop();
+        renderAdminStepScreen();
+      } else {
+        goHome();
+      }
     }
 
     function openModalShell(titleHtml, bodyHtml) {
@@ -764,22 +788,52 @@
       if (e.target.id === 'app-modal-backdrop') closeAppModal();
     }
 
-    // =========================================================================
-    // 5. HOME SCREEN: CLIENT & FIELD WORKER LOGIN / SAVED PROFILE BOXES
-    // =========================================================================
-    function renderHomeBoxes() {
+    // =======================================================================
+    // 5. HOME SCREEN RENDERING (HEADER, CLOCK, COMMITTEE, PENDING, LOGIN)
+    // =======================================================================
+    function renderHomeScreen() {
       document.getElementById('home-company-name').textContent = appState.org.name;
       document.getElementById('home-company-address').textContent = appState.org.address;
+      document.getElementById('home-clock-strip').textContent = formatClockHeader(new Date());
+
+      // Pending digital/cash payment indicator (shows only when > 0; non-clickable)
+      const pendingPayments = appState.paymentRequests.filter(r => r.status === 'pending').length;
+      const badgeEl = document.getElementById('home-pending-badge');
+      if (pendingPayments > 0) {
+        badgeEl.classList.remove('hidden');
+        document.getElementById('home-pending-count').textContent = toBnDigits(pendingPayments);
+      } else {
+        badgeEl.classList.add('hidden');
+      }
+
+      // 4 Committee Cards Side-by-Side (Photo + Name + Designation)
+      const commColors = [
+        'from-blue-50 to-indigo-50 border-indigo-200 text-indigo-950',
+        'from-emerald-50 to-teal-50 border-emerald-200 text-emerald-950',
+        'from-amber-50 to-orange-50 border-amber-200 text-amber-950',
+        'from-purple-50 to-pink-50 border-purple-200 text-purple-950'
+      ];
+      document.getElementById('home-committee-grid').innerHTML = appState.org.committee.slice(0, 4).map((c, idx) => `
+        <div class="rounded-2xl bg-gradient-to-br ${commColors[idx % 4]} border p-2.5 flex flex-col items-center text-center shadow-xs">
+          <img
+            src="${c.photo}"
+            onerror="this.src='${makeAvatarFallback('কমিটি')}'"
+            class="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl object-cover border-2 border-white shadow"
+          />
+          <div class="text-xs sm:text-sm font-bold mt-2 line-clamp-1">${c.name}</div>
+          <div class="text-[11px] opacity-80 line-clamp-1">${c.designation}</div>
+        </div>
+      `).join('');
 
       // Client Box
       const clientBox = document.getElementById('home-client-box');
       const client = appState.members.find(m => m.id === loggedClientId);
       if (client) {
-        const pendingCount = appState.pendingApprovals.filter(a => a.memberId === client.id && a.status === 'pending').length;
+        const pendingMinusCount = appState.pendingApprovals.filter(a => a.memberId === client.id && a.status === 'pending').length;
         clientBox.innerHTML = `
           <div class="flex items-center justify-between">
-            <span class="px-2.5 py-0.5 rounded-full bg-white/20 text-[11px] font-bold">ক্লায়েন্ট অ্যাকাউন্ট</span>
-            <button onclick="event.stopPropagation(); logoutClient()" class="px-2.5 py-1 rounded-xl bg-rose-500/80 hover:bg-rose-600 text-white text-[11px] font-bold">
+            <span class="px-2.5 py-0.5 rounded-full bg-white/20 text-[11px] font-bold">ক্লায়েন্ট</span>
+            <button onclick="event.stopPropagation(); logoutClient()" class="px-2.5 py-1 rounded-xl bg-rose-500/85 hover:bg-rose-600 text-white text-[11px] font-bold">
               লগআউট
             </button>
           </div>
@@ -787,10 +841,10 @@
             <img src="${client.photo}" onerror="this.src='${makeAvatarFallback('সদস্য')}'" class="w-20 h-20 sm:w-24 sm:h-24 rounded-2xl object-cover border-2 border-amber-300 shadow-lg" />
             <div class="text-base sm:text-lg font-bold mt-2 line-clamp-1">${client.name}</div>
             <div class="text-xs text-indigo-100">সিরিয়াল #${toBnDigits(client.serialNo)}</div>
-            ${pendingCount > 0 ? `<span class="mt-1.5 px-2.5 py-0.5 rounded-full bg-amber-400 text-slate-950 text-[11px] font-bold animate-pulse">${toBnDigits(pendingCount)} টি অ্যাপ্রুভাল বাকি</span>` : ''}
+            ${pendingMinusCount > 0 ? `<span class="mt-1.5 px-2.5 py-0.5 rounded-full bg-amber-400 text-slate-950 text-[11px] font-bold">${toBnDigits(pendingMinusCount)} টি অ্যাপ্রুভাল বাকি</span>` : ''}
           </div>
           <button onclick="openClientDashboard()" class="w-full py-2 rounded-xl bg-white text-indigo-800 font-bold text-xs sm:text-sm shadow">
-            অ্যাকাউন্টে প্রবেশ করুন →
+            ভিতরে প্রবেশ করুন →
           </button>
         `;
       } else {
@@ -814,18 +868,18 @@
       if (worker) {
         workerBox.innerHTML = `
           <div class="flex items-center justify-between">
-            <span class="px-2.5 py-0.5 rounded-full bg-white/20 text-[11px] font-bold">মাঠকর্মী অ্যাকাউন্ট</span>
-            <button onclick="event.stopPropagation(); logoutWorker()" class="px-2.5 py-1 rounded-xl bg-rose-500/80 hover:bg-rose-600 text-white text-[11px] font-bold">
+            <span class="px-2.5 py-0.5 rounded-full bg-white/20 text-[11px] font-bold">মাঠকর্মী</span>
+            <button onclick="event.stopPropagation(); logoutWorker()" class="px-2.5 py-1 rounded-xl bg-rose-500/85 hover:bg-rose-600 text-white text-[11px] font-bold">
               লগআউট
             </button>
           </div>
           <div onclick="openWorkerDashboard()" class="cursor-pointer flex flex-col items-center text-center my-2">
             <img src="${worker.photo}" onerror="this.src='${makeAvatarFallback('মাঠকর্মী', '0d9488')}'" class="w-20 h-20 sm:w-24 sm:h-24 rounded-2xl object-cover border-2 border-amber-300 shadow-lg" />
             <div class="text-base sm:text-lg font-bold mt-2 line-clamp-1">${worker.name}</div>
-            <div class="text-xs text-emerald-100">${toBnDigits(worker.phone)}</div>
+            <div class="text-xs text-emerald-100 line-clamp-1">${worker.address || toBnDigits(worker.phone)}</div>
           </div>
           <button onclick="openWorkerDashboard()" class="w-full py-2 rounded-xl bg-white text-teal-800 font-bold text-xs sm:text-sm shadow">
-            কাজের প্যানেল খুলুন →
+            ভিতরে প্রবেশ করুন →
           </button>
         `;
       } else {
@@ -846,11 +900,11 @@
 
     function openClientLoginModal() {
       openModalShell(
-        `<i data-lucide="user-check" class="w-5 h-5"></i> <span>ক্লায়েন্ট / কাস্টমার লগইন</span>`,
+        `<i data-lucide="user-check" class="w-5 h-5"></i> <span>ক্লায়েন্ট লগইন</span>`,
         `
         <form onsubmit="submitClientLogin(event)" class="space-y-4">
           <div>
-            <label class="block text-xs sm:text-sm font-bold text-slate-700 mb-1.5">রেজিস্ট্রেশনকৃত ফোন নম্বর লিখুন</label>
+            <label class="block text-xs sm:text-sm font-bold text-slate-700 mb-1.5">ফোন নম্বর লিখুন</label>
             <input id="login-client-phone" type="text" required placeholder="017XXXXXXXX" class="w-full px-4 py-3 rounded-2xl border border-slate-300 text-base font-bold outline-none focus:border-indigo-600" />
           </div>
           <button type="submit" class="w-full py-3 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm shadow">
@@ -866,7 +920,7 @@
       const phone = toEnDigits(document.getElementById('login-client-phone').value).trim();
       const found = appState.members.find(m => String(m.phone).trim() === phone);
       if (!found) {
-        showToast('এই ফোন নম্বরে কোনো ক্লায়েন্ট অ্যাকাউন্ট পাওয়া যায়নি।', 'error');
+        showToast('এই ফোন নম্বরে কোনো অ্যাকাউন্ট পাওয়া যায়নি।', 'error');
         return;
       }
       loggedClientId = found.id;
@@ -880,7 +934,7 @@
       loggedClientId = null;
       localStorage.removeItem(CLIENT_SESSION_KEY);
       goHome();
-      showToast('ক্লায়েন্ট অ্যাকাউন্ট লগআউট হয়েছে', 'info');
+      showToast('লগআউট হয়েছে', 'info');
     }
 
     function openWorkerLoginModal() {
@@ -889,7 +943,7 @@
         `
         <form onsubmit="submitWorkerLogin(event)" class="space-y-4">
           <div>
-            <label class="block text-xs sm:text-sm font-bold text-slate-700 mb-1.5">মাঠকর্মীর ফোন নম্বর লিখুন</label>
+            <label class="block text-xs sm:text-sm font-bold text-slate-700 mb-1.5">ফোন নম্বর লিখুন</label>
             <input id="login-worker-phone" type="text" required placeholder="017XXXXXXXX" class="w-full px-4 py-3 rounded-2xl border border-slate-300 text-base font-bold outline-none focus:border-teal-600" />
           </div>
           <button type="submit" class="w-full py-3 rounded-2xl bg-teal-600 hover:bg-teal-700 text-white font-bold text-sm shadow">
@@ -905,26 +959,26 @@
       const phone = toEnDigits(document.getElementById('login-worker-phone').value).trim();
       const found = appState.fieldWorkers.find(w => String(w.phone).trim() === phone && w.active !== false);
       if (!found) {
-        showToast('এই ফোন নম্বরে কোনো সক্রিয় মাঠকর্মী পাওয়া যায়নি।', 'error');
+        showToast('এই ফোন নম্বরে কোনো মাঠকর্মী পাওয়া যায়নি।', 'error');
         return;
       }
       loggedWorkerId = found.id;
       localStorage.setItem(WORKER_SESSION_KEY, found.id);
       closeAppModal();
       openWorkerDashboard();
-      showToast(`স্বাগতম, মাঠকর্মী ${found.name}!`, 'success');
+      showToast(`স্বাগতম, ${found.name}!`, 'success');
     }
 
     function logoutWorker() {
       loggedWorkerId = null;
       localStorage.removeItem(WORKER_SESSION_KEY);
       goHome();
-      showToast('মাঠকর্মী অ্যাকাউন্ট লগআউট হয়েছে', 'info');
+      showToast('লগআউট হয়েছে', 'info');
     }
 
-    // =========================================================================
-    // 6. CLIENT DASHBOARD & CUSTOMER MINUS APPROVAL ENGINE
-    // =========================================================================
+    // =======================================================================
+    // 6. CLIENT DASHBOARD & CUSTOMER MINUS APPROVAL
+    // =======================================================================
     function openClientDashboard() {
       const client = appState.members.find(m => m.id === loggedClientId);
       if (!client) {
@@ -938,13 +992,10 @@
     function renderClientDashboard() {
       const client = appState.members.find(m => m.id === loggedClientId);
       if (!client) return;
-
       document.getElementById('c-org-name').textContent = appState.org.name;
       document.getElementById('c-org-address').textContent = appState.org.address;
-      const now = new Date();
-      document.getElementById('c-live-date').textContent = `${BN_WEEKDAYS[now.getDay()]}, ${toBnDigits(now.getDate())} ${BN_MONTHS[now.getMonth()]} ${toBnDigits(now.getFullYear())}`;
+      document.getElementById('c-live-clock').textContent = formatClockHeader(new Date());
 
-      // Committee Panel (Shown ONLY in front customer interface)
       const commColors = [
         'from-blue-50 to-indigo-50 border-indigo-200 text-indigo-950',
         'from-emerald-50 to-teal-50 border-emerald-200 text-emerald-950',
@@ -961,7 +1012,6 @@
         </div>
       `).join('');
 
-      // Pending Minus Approvals (Customer MUST tap Approve before money is deducted)
       const pendingList = appState.pendingApprovals.filter(a => a.memberId === client.id && a.status === 'pending');
       const approvalContainer = document.getElementById('client-pending-approvals-box');
       if (pendingList.length > 0) {
@@ -973,19 +1023,13 @@
               <h4 class="text-base font-bold text-slate-900 mt-1">
                 ${ap.initiatedByName} আপনার সঞ্চয় থেকে <span class="text-rose-700">${formatBdt(ap.amount)}</span> মাইনাস করার অনুরোধ করেছেন
               </h4>
-              <p class="text-xs text-slate-600 mt-0.5">কারণ: ${ap.note || 'সঞ্চয় উত্তোলন'} • সময়: ${formatBnDateTime(ap.createdAt)}</p>
+              <p class="text-xs text-slate-600 mt-0.5">কারণ: ${ap.note || 'সঞ্চয় উত্তোলন'} • ${formatBnDateTime(ap.createdAt)}</p>
             </div>
             <div class="flex items-center gap-2 shrink-0">
-              <button
-                onclick="respondCustomerMinusApproval('${ap.id}', false)"
-                class="px-4 py-2.5 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-800 text-xs font-bold"
-              >
+              <button onclick="respondCustomerMinusApproval('${ap.id}', false)" class="px-4 py-2.5 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-800 text-xs font-bold">
                 বাতিল করুন
               </button>
-              <button
-                onclick="respondCustomerMinusApproval('${ap.id}', true)"
-                class="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-bold shadow"
-              >
+              <button onclick="respondCustomerMinusApproval('${ap.id}', true)" class="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-bold shadow">
                 Approve (অনুমোদন দিন)
               </button>
             </div>
@@ -996,7 +1040,6 @@
         approvalContainer.innerHTML = '';
       }
 
-      // Profile & Balances
       document.getElementById('c-photo').src = client.photo;
       document.getElementById('c-serial').textContent = `সিরিয়াল #${toBnDigits(client.serialNo)}`;
       document.getElementById('c-name').textContent = client.name;
@@ -1004,16 +1047,13 @@
       document.getElementById('c-nid').textContent = toBnDigits(client.nidNumber || '—');
       document.getElementById('c-guarantor').textContent = client.guarantor?.name || '—';
       document.getElementById('c-nominee').textContent = client.nominee?.name || '—';
-
       const worker = appState.fieldWorkers.find(w => w.id === client.assignedWorkerId);
       document.getElementById('c-assigned-worker').textContent = worker ? `${worker.name} (${toBnDigits(worker.phone)})` : 'নির্ধারিত হয়নি';
-
       document.getElementById('c-savings').textContent = formatBdt(client.savingsBalance);
       document.getElementById('c-loan-taken').textContent = formatBdt(client.loanTaken);
       document.getElementById('c-loan-rem').textContent = formatBdt(client.loanRemaining);
       document.getElementById('c-net-due').textContent = formatBdt((client.loanRemaining || 0) - (client.savingsBalance || 0));
 
-      // 30-Day Read-only History
       const txs = [...(client.transactions || [])].reverse();
       document.getElementById('c-history-tbody').innerHTML = txs.length
         ? txs.map(tx => `
@@ -1035,21 +1075,17 @@
       if (!ap || ap.status !== 'pending') return;
       const member = appState.members.find(m => m.id === ap.memberId);
       if (!member) return;
-
       if (!isApproved) {
         ap.status = 'rejected';
         saveState(true);
         renderClientDashboard();
-        showToast('টাকা মাইনাস অনুরোধ বাতিল করা হয়েছে।', 'info');
+        showToast('মাইনাস অনুরোধ বাতিল করা হয়েছে।', 'info');
         return;
       }
-
       if (ap.amount > member.savingsBalance) {
-        showToast('আপনার সঞ্চয় স্থিতি পর্যাপ্ত নয়।', 'error');
+        showToast('সঞ্চয় স্থিতি পর্যাপ্ত নয়।', 'error');
         return;
       }
-
-      // Execute verified deduction across Member, Field Worker & Master Ledger
       member.savingsBalance -= ap.amount;
       member.transactions.push({
         id: 'tx-' + Date.now(),
@@ -1060,9 +1096,8 @@
         amount: ap.amount,
         savingsAfter: member.savingsBalance,
         loanAfter: member.loanRemaining,
-        note: ap.note || 'কাস্টমার কর্তৃক অনুমোদিত উত্তোলন'
+        note: ap.note || 'কাস্টমার অনুমোদিত উত্তোলন'
       });
-
       if (ap.workerId) {
         const worker = appState.fieldWorkers.find(w => w.id === ap.workerId);
         if (worker) {
@@ -1078,7 +1113,6 @@
           });
         }
       }
-
       ap.status = 'approved';
       saveState(true);
       renderClientDashboard();
@@ -1089,7 +1123,7 @@
       const m = appState.members.find(x => x.id === loggedClientId);
       if (!m) return;
       openModalShell(
-        `<i data-lucide="id-card" class="w-5 h-5"></i> <span>আপনার ডকুমেন্ট ও এনআইডি</span>`,
+        `<i data-lucide="id-card" class="w-5 h-5"></i> <span>এনআইডি ডকুমেন্ট</span>`,
         `
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div>
@@ -1144,7 +1178,7 @@
             </div>
           </div>
           <button type="submit" class="w-full py-3 rounded-2xl bg-pink-600 hover:bg-pink-700 text-white font-bold text-sm shadow">
-            অ্যাডমিনকে পাঠান
+            পাঠান
           </button>
         </form>
         `
@@ -1173,12 +1207,12 @@
       });
       saveState(true);
       closeAppModal();
-      showToast('পেমেন্ট রিকোয়েস্ট সফলভাবে পাঠানো হয়েছে!', 'success');
+      showToast('পেমেন্ট রিকোয়েস্ট পাঠানো হয়েছে!', 'success');
     }
 
-    // =========================================================================
-    // 7. FIELD WORKER DASHBOARD & COLLECTION / MINUS REQUESTS
-    // =========================================================================
+    // =======================================================================
+    // 7. FIELD WORKER DASHBOARD (SALARY, ADVANCE & CUSTOMER COLLECTION)
+    // =======================================================================
     function openWorkerDashboard() {
       const worker = appState.fieldWorkers.find(w => w.id === loggedWorkerId);
       if (!worker) {
@@ -1194,11 +1228,25 @@
       if (!worker) return;
       document.getElementById('w-photo').src = worker.photo;
       document.getElementById('w-name').textContent = worker.name;
-      document.getElementById('w-phone').textContent = `ফোন: ${toBnDigits(worker.phone)}`;
+      document.getElementById('w-address-phone').textContent = `${worker.address ? worker.address + ' • ' : ''}ফোন: ${toBnDigits(worker.phone)}`;
+
+      // Salary & Advance Side Box
+      const salDue = Number(worker.salaryDue) || 0;
+      const isOverdrawn = salDue < 0;
+      document.getElementById('w-salary-box').innerHTML = `
+        <div class="font-bold text-amber-300">মাসিক স্যালারি: ${formatBdt(worker.monthlySalary)}</div>
+        <div>অ্যাডভান্স/নেওয়া: <strong>${formatBdt(worker.salaryTaken)}</strong></div>
+        <div class="pt-1 border-t border-white/15 flex items-center justify-between gap-2">
+          <span>${isOverdrawn ? 'বেশি নেওয়া (মাইনাস):' : 'বাকি পাবেন:'}</span>
+          <span class="px-2 py-0.5 rounded-lg font-bold ${isOverdrawn ? 'bg-rose-600 text-white' : 'bg-emerald-400 text-slate-950'}">
+            ${formatBdt(salDue)}
+          </span>
+        </div>
+      `;
+
       document.getElementById('w-today-collected').textContent = formatBdt(worker.todayCollected);
       document.getElementById('w-today-minus').textContent = formatBdt(worker.todayMinus);
       document.getElementById('w-today-target').textContent = formatBdt(worker.todayTarget);
-
       const assigned = appState.members.filter(m => m.assignedWorkerId === worker.id);
       document.getElementById('w-assigned-count').textContent = `${toBnDigits(assigned.length)} জন`;
       renderWorkerAssignedCustomers();
@@ -1208,19 +1256,16 @@
       const worker = appState.fieldWorkers.find(w => w.id === loggedWorkerId);
       const listEl = document.getElementById('w-assigned-list');
       if (!worker || !listEl) return;
-
       const q = toEnDigits((document.getElementById('w-member-search')?.value || '').trim()).toLowerCase();
       const assigned = appState.members.filter(m => {
         if (m.assignedWorkerId !== worker.id) return false;
         if (!q) return true;
         return String(m.serialNo).toLowerCase().includes(q) || String(m.name).toLowerCase().includes(q) || String(m.phone).includes(q);
       });
-
       if (!assigned.length) {
-        listEl.innerHTML = `<div class="col-span-full py-8 text-center text-sm text-slate-400">আপনার অধীনে এখনো কোনো সদস্য নির্ধারণ করা হয়নি।</div>`;
+        listEl.innerHTML = `<div class="col-span-full py-8 text-center text-sm text-slate-400">কোনো সদস্য নির্ধারণ করা হয়নি।</div>`;
         return;
       }
-
       listEl.innerHTML = assigned.map(m => `
         <div
           onclick="openWorkerCustomerActionModal('${m.id}')"
@@ -1247,7 +1292,6 @@
       const worker = appState.fieldWorkers.find(w => w.id === loggedWorkerId);
       const member = appState.members.find(m => m.id === memberId);
       if (!worker || !member) return;
-
       openModalShell(
         `<i data-lucide="calculator" class="w-5 h-5"></i> <span>${member.name} (#${toBnDigits(member.serialNo)})</span>`,
         `
@@ -1260,9 +1304,9 @@
             <div>
               <label class="block text-xs font-bold text-slate-700 mb-1">লেনদেনের ধরন</label>
               <select id="wm-tx-type" class="w-full px-3 py-2.5 rounded-xl border border-slate-200 text-sm font-bold">
-                <option value="savings_deposit">সঞ্চয় জমা (+ সরাসরি যোগ হবে)</option>
-                <option value="loan_repay">লোন কিস্তি আদায় (+ সরাসরি যোগ হবে)</option>
-                <option value="savings_withdraw">সঞ্চয় মাইনাস (− কাস্টমার Approve লাগবে)</option>
+                <option value="savings_deposit">সঞ্চয় জমা (+)</option>
+                <option value="loan_repay">লোন কিস্তি আদায় (+)</option>
+                <option value="savings_withdraw">সঞ্চয় মাইনাস (− কাস্টমার Approve)</option>
               </select>
             </div>
             <div>
@@ -1271,11 +1315,11 @@
             </div>
           </div>
           <div>
-            <label class="block text-xs font-bold text-slate-700 mb-1">মন্তব্য / নোট</label>
-            <input id="wm-tx-note" type="text" placeholder="যেমন: আজকের কিস্তি আদায়" class="w-full px-3 py-2.5 rounded-xl border border-slate-200 text-sm" />
+            <label class="block text-xs font-bold text-slate-700 mb-1">মন্তব্য</label>
+            <input id="wm-tx-note" type="text" placeholder="নোট লিখুন" class="w-full px-3 py-2.5 rounded-xl border border-slate-200 text-sm" />
           </div>
           <button type="submit" class="w-full py-3 rounded-2xl bg-teal-600 hover:bg-teal-700 text-white font-bold text-sm shadow">
-            লেনদেন সম্পন্ন করুন
+            সম্পন্ন করুন
           </button>
         </form>
         `
@@ -1287,16 +1331,14 @@
       const worker = appState.fieldWorkers.find(w => w.id === loggedWorkerId);
       const member = appState.members.find(m => m.id === memberId);
       if (!worker || !member) return;
-
       const type = document.getElementById('wm-tx-type').value;
       const amount = Number(toEnDigits(document.getElementById('wm-tx-amount').value));
       const note = (document.getElementById('wm-tx-note').value || '').trim();
       if (!amount || amount <= 0) return;
 
-      // If MINUS -> Send Approval Request to Customer (No instant deduction!)
       if (type === 'savings_withdraw') {
         if (amount > member.savingsBalance) {
-          showToast('সদস্যের সঞ্চয় স্থিতি পর্যাপ্ত নয়।', 'error');
+          showToast('সঞ্চয় স্থিতি পর্যাপ্ত নয়।', 'error');
           return;
         }
         appState.pendingApprovals.push({
@@ -1305,17 +1347,16 @@
           workerId: worker.id,
           initiatedByName: `মাঠকর্মী ${worker.name}`,
           amount,
-          note: note || 'মাঠকর্মীর মাধ্যমে সঞ্চয় উত্তোলন',
+          note: note || 'সঞ্চয় উত্তোলন',
           createdAt: Date.now(),
           status: 'pending'
         });
         saveState(true);
         closeAppModal();
-        showToast('সদস্যের অ্যাকাউন্টে Approve রিকোয়েস্ট পাঠানো হয়েছে। সদস্য Approve করলেই টাকা মাইনাস হবে।', 'warning');
+        showToast('সদস্যের Approve রিকোয়েস্ট পাঠানো হয়েছে।', 'warning');
         return;
       }
 
-      // If PLUS -> Instant live update across Member, Worker & Master Admin Ledger
       if (type === 'savings_deposit') {
         member.savingsBalance += amount;
         member.transactions.push({
@@ -1323,7 +1364,7 @@
           timestamp: Date.now(),
           dateStr: todayISO(),
           type: 'savings_deposit',
-          label: `সঞ্চয় জমা (মাঠকর্মী: ${worker.name})`,
+          label: `সঞ্চয় জমা (${worker.name})`,
           amount,
           savingsAfter: member.savingsBalance,
           loanAfter: member.loanRemaining,
@@ -1336,7 +1377,7 @@
           timestamp: Date.now(),
           dateStr: todayISO(),
           type: 'loan_repay',
-          label: `লোন কিস্তি (মাঠকর্মী: ${worker.name})`,
+          label: `লোন কিস্তি (${worker.name})`,
           amount,
           savingsAfter: member.savingsBalance,
           loanAfter: member.loanRemaining,
@@ -1354,1198 +1395,675 @@
         type: 'plus',
         amount
       });
-
       saveState(true);
       closeAppModal();
       renderWorkerDashboard();
-      showToast(`${formatBdt(amount)} কালেকশন সফলভাবে যুক্ত হয়েছে!`, 'success');
+      showToast(`${formatBdt(amount)} যুক্ত হয়েছে!`, 'success');
     }
 
-    // =========================================================================
-    // 8. 5-LEVEL ADMIN SECURITY GATES (DOT . -> LEVEL 1 -> 2 -> 3 -> 4 -> 5)
-    // =========================================================================
-    function openSecurityGate(targetLevel) {
-      const titles = {
-        1: 'স্তর ১: অ্যাডমিন পাসওয়ার্ড দিন',
-        2: 'স্তর ২: নির্ধারিত ফোন নম্বর দিন',
-        3: 'স্তর ৩: নির্ধারিত জিমেইল (Google) দিন',
-        4: 'স্তর ৪: মাস্টার অ্যাডমিন পাসওয়ার্ড দিন',
-        5: 'স্তর ৫: সিকিউরিটি ও পাসওয়ার্ড পরিবর্তন লক'
+    // =======================================================================
+    // 8. 5-STEP SECURITY GATES (STEP 1, 2, 3 PASS | STEP 4 GOOGLE | STEP 5 PHONE)
+    // =======================================================================
+    function openStepGate(targetStep) {
+      const prompts = {
+        1: { label: 'পাসওয়ার্ড দিন', placeholder: '••••••••', type: 'password', btn: 'প্রবেশ করুন' },
+        2: { label: 'পাসওয়ার্ড দিন', placeholder: '••••••••', type: 'password', btn: 'প্রবেশ করুন' },
+        3: { label: 'পাসওয়ার্ড দিন', placeholder: '••••••••', type: 'password', btn: 'প্রবেশ করুন' },
+        4: { label: 'Continue with Google (জিমেইল দিন)', placeholder: 'name@gmail.com', type: 'email', btn: 'Continue with Google' },
+        5: { label: 'ফোন নম্বর দিন', placeholder: '017XXXXXXXX', type: 'text', btn: 'ভেরিফাই করুন' }
       };
-      const labels = {
-        1: 'প্রথম স্তরের পাসওয়ার্ড লিখুন',
-        2: 'সেট করা ফোন নম্বর লিখুন',
-        3: 'সেট করা জিমেইল আইডি লিখুন (Continue with Google)',
-        4: 'চতুর্থ স্তরের মাস্টার পাসওয়ার্ড লিখুন',
-        5: 'পঞ্চম স্তরের পাসওয়ার্ড লিখুন'
-      };
-      const placeholders = {
-        1: 'পাসওয়ার্ড...',
-        2: '017XXXXXXXX',
-        3: 'example@gmail.com',
-        4: 'মাস্টার পাসওয়ার্ড...',
-        5: 'সিকিউরিটি পাসওয়ার্ড...'
-      };
-      const inputType = (targetLevel === 2 || targetLevel === 3) ? 'text' : 'password';
-
+      const cfg = prompts[targetStep] || prompts[1];
       openModalShell(
-        `<i data-lucide="lock" class="w-5 h-5"></i> <span>${titles[targetLevel]}</span>`,
+        `<i data-lucide="lock" class="w-5 h-5"></i> <span>যাচাইকরণ</span>`,
         `
-        <form onsubmit="verifySecurityGate(event, ${targetLevel})" class="space-y-4">
+        <form onsubmit="verifyStepGate(event, ${targetStep})" class="space-y-4">
           <div>
-            <label class="block text-xs sm:text-sm font-bold text-slate-700 mb-1.5">${labels[targetLevel]}</label>
-            <input id="sec-gate-input" type="${inputType}" required placeholder="${placeholders[targetLevel]}" class="w-full px-4 py-3 rounded-2xl border border-slate-300 text-base font-bold outline-none focus:border-indigo-600" />
+            <label class="block text-xs sm:text-sm font-bold text-slate-700 mb-1.5">${cfg.label}</label>
+            <input id="step-gate-input" type="${cfg.type}" required placeholder="${cfg.placeholder}" class="w-full px-4 py-3 rounded-2xl border border-slate-300 text-base font-bold outline-none focus:border-indigo-600" />
           </div>
           <button type="submit" class="w-full py-3 rounded-2xl bg-gradient-to-r from-indigo-600 to-purple-600 text-white font-bold text-sm shadow flex items-center justify-center gap-2">
-            ${targetLevel === 3 ? '<i data-lucide="mail-check" class="w-4 h-4"></i><span>Continue with Google / যাচাই করুন</span>' : '<span>প্রবেশ করুন</span>'}
+            <span>${cfg.btn}</span>
           </button>
         </form>
         `
       );
-      setTimeout(() => document.getElementById('sec-gate-input')?.focus(), 50);
+      setTimeout(() => document.getElementById('step-gate-input')?.focus(), 50);
     }
 
-    function verifySecurityGate(e, level) {
+    function verifyStepGate(e, step) {
       e.preventDefault();
-      const raw = (document.getElementById('sec-gate-input').value || '').trim();
-      const sec = appState.security;
+      const raw = (document.getElementById('step-gate-input').value || '').trim();
+      const v = appState.vaultAuth || {};
 
-      let ok = false;
-      if (level === 1 && raw === sec.level1Password) ok = true;
-      if (level === 2 && toEnDigits(raw) === toEnDigits(sec.level2Phone)) ok = true;
-      if (level === 3 && raw.toLowerCase() === sec.level3Gmail.toLowerCase()) ok = true;
-      if (level === 4 && raw === sec.level4Password) ok = true;
-      if (level === 5 && raw === sec.level5Password) ok = true;
+      // Allow entry if configured in vaultAuth; if vaultAuth fields are still empty initially, allow setup/entry smoothly
+      let valid = false;
+      if (step === 1) valid = !v.step1Pass || raw === v.step1Pass;
+      if (step === 2) valid = !v.step2Pass || raw === v.step2Pass;
+      if (step === 3) valid = !v.step3Pass || raw === v.step3Pass;
+      if (step === 4) valid = !v.step4GoogleEmail || raw.toLowerCase() === v.step4GoogleEmail.toLowerCase();
+      if (step === 5) valid = !v.step5Phone || toEnDigits(raw) === toEnDigits(v.step5Phone);
 
-      if (!ok) {
-        showToast('ভুল তথ্য দিয়েছেন! সঠিক পাসওয়ার্ড/তথ্য দিন।', 'error');
+      if (!valid) {
+        showToast('সঠিক তথ্য দিন।', 'error');
         return;
       }
 
       closeAppModal();
-      currentAdminLevel = level;
-      showOnlyView('view-admin-levels');
-      renderAdminLevelScreen();
-      showToast(`অ্যাডমিন স্তর ${toBnDigits(level)} আনলক হয়েছে!`, 'success');
+      if (!adminStepStack.includes(step)) {
+        adminStepStack.push(step);
+      } else {
+        // If jumping back to an earlier step, truncate stack to that step
+        adminStepStack = adminStepStack.slice(0, adminStepStack.indexOf(step) + 1);
+      }
+      showOnlyView('view-admin-steps');
+      renderAdminStepScreen();
     }
 
-    function triggerNextAdminLevel() {
-      if (currentAdminLevel >= 1 && currentAdminLevel < 5) {
-        openSecurityGate(currentAdminLevel + 1);
+    function triggerNextAdminStep() {
+      const cur = getCurrentAdminStep();
+      if (cur >= 1 && cur < 5) {
+        openStepGate(cur + 1);
       }
     }
 
-    // =========================================================================
-    // 9. RENDERING EACH ADMIN LEVEL (LEVELS 1, 2, 3, 4 & 5)
-    // =========================================================================
-    function getMarketSummary() {
+    // =======================================================================
+    // 9. FINANCIAL SUMMARY & STEP RENDERERS (STEPS 1, 2, 3, 4, 5)
+    // =======================================================================
+    function getFullFinancialSummary() {
       const tStr = todayISO();
-      let totalLoanDue = 0;
-      let todayCollected = 0;
+      let todaySavingsDeposit = 0;
+      let todayLoanRepay = 0;
       let todayLoanDisbursed = 0;
-      let marketNetDue = 0;
+      let totalMarketLoanDue = 0;
+      let totalMarketSavings = 0;
 
       appState.members.forEach(m => {
-        const loanRem = Number(m.loanRemaining) || 0;
         const sav = Number(m.savingsBalance) || 0;
-        totalLoanDue += loanRem;
-        marketNetDue += (loanRem - sav);
+        const loanRem = Number(m.loanRemaining) || 0;
+        totalMarketSavings += sav;
+        totalMarketLoanDue += loanRem;
         (m.transactions || []).forEach(tx => {
           if (tx.dateStr === tStr) {
             const amt = Number(tx.amount) || 0;
-            if (tx.type === 'savings_deposit' || tx.type === 'loan_repay') todayCollected += amt;
+            if (tx.type === 'savings_deposit') todaySavingsDeposit += amt;
+            if (tx.type === 'loan_repay') todayLoanRepay += amt;
             if (tx.type === 'loan_disburse') todayLoanDisbursed += amt;
           }
         });
       });
 
-      return { totalLoanDue, todayCollected, todayLoanDisbursed, marketNetDue };
+      // Total unpaid worker salary due across all workers (adds automatically on 1st of month)
+      let totalWorkerSalaryDue = 0;
+      let totalWorkerAdvanceTaken = 0;
+      appState.fieldWorkers.forEach(w => {
+        totalWorkerSalaryDue += Number(w.salaryDue) || 0;
+        totalWorkerAdvanceTaken += Number(w.salaryTaken) || 0;
+      });
+
+      // Cash in hand calculation: today's inflows minus loan disbursed, worker advances paid, and unpaid worker salary liability
+      const cashInHand =
+        (todaySavingsDeposit + todayLoanRepay) -
+        todayLoanDisbursed -
+        totalWorkerAdvanceTaken -
+        Math.max(0, totalWorkerSalaryDue);
+
+      return {
+        todaySavingsDeposit,
+        todayLoanRepay,
+        todayLoanDisbursed,
+        totalMarketLoanDue,
+        totalMarketSavings,
+        totalWorkerSalaryDue,
+        cashInHand
+      };
     }
 
-    function renderAdminLevelScreen() {
-      const lvl = currentAdminLevel;
-      const badge = document.getElementById('adm-level-badge');
-      const title = document.getElementById('adm-level-title');
+    function renderAdminStepScreen() {
+      const step = getCurrentAdminStep();
+      const heading = document.getElementById('adm-panel-heading');
       const nextDotWrapper = document.getElementById('adm-next-dot-wrapper');
-      const lvl1WorkersFrame = document.getElementById('adm-level1-workers-frame');
-      const dynamicContent = document.getElementById('adm-level-dynamic-content');
+      const container = document.getElementById('adm-step-dynamic-content');
 
-      badge.textContent = `অ্যাডমিন স্তর ${toBnDigits(lvl)}`;
-      const levelNames = {
-        1: 'প্রথম স্তর (লাইভ মাঠকর্মী ও নির্ধারিত ড্যাশবোর্ড)',
-        2: 'দ্বিতীয় স্তর (ফোন ভেরিফায়েড প্যানেল)',
-        3: 'তৃতীয় স্তর (গুগল ভেরিফায়েড প্যানেল)',
-        4: 'চতুর্থ স্তর (মাস্টার অ্যাডমিন ও বক্স বণ্টন কন্ট্রোল)',
-        5: 'পঞ্চম স্তর (পাসওয়ার্ড, ফোন ও জিমেইল পরিবর্তন)'
-      };
-      title.textContent = levelNames[lvl] || 'অ্যাডমিন প্যানেল';
-
-      // Show next level secret dot (.) on Levels 1, 2, 3, 4; hide on Level 5
-      if (lvl < 5) {
+      heading.textContent = appState.org.name;
+      if (step < 5) {
         nextDotWrapper.classList.remove('hidden');
       } else {
         nextDotWrapper.classList.add('hidden');
       }
 
-      // Level 1 EXCLUSIVE Frame: All Field Workers Display Frame (Read-Only)
-      if (lvl === 1) {
-        lvl1WorkersFrame.classList.remove('hidden');
-        document.getElementById('lvl1-worker-total-pill').textContent = `${toBnDigits(appState.fieldWorkers.length)} জন মাঠকর্মী`;
-        const grid = document.getElementById('lvl1-workers-grid');
-        if (!appState.fieldWorkers.length) {
-          grid.innerHTML = `<div class="col-span-full py-6 text-center text-sm text-slate-400">এখনো কোনো মাঠকর্মী রেজিস্ট্রেশন করা হয়নি।</div>`;
-        } else {
-          grid.innerHTML = appState.fieldWorkers.map((w, idx) => `
-            <div class="rounded-2xl bg-gradient-to-br from-slate-50 to-indigo-50/70 border-2 border-indigo-200 p-4 shadow-xs space-y-2.5">
-              <div class="flex items-center gap-3">
-                <img src="${w.photo}" onerror="this.src='${makeAvatarFallback('কর্মী', '0d9488')}'" class="w-14 h-14 rounded-2xl object-cover border-2 border-indigo-500 shrink-0" />
-                <div class="min-w-0">
-                  <span class="px-2 py-0.5 rounded-full bg-indigo-600 text-white text-xs font-bold">#${toBnDigits(idx + 1)}</span>
-                  <div class="text-base sm:text-lg font-bold text-slate-900 truncate mt-0.5">${w.name}</div>
-                  <div class="text-xs text-slate-500 font-semibold">${toBnDigits(w.phone)}</div>
-                </div>
-              </div>
-              <div class="grid grid-cols-2 gap-2 pt-2 border-t border-indigo-100">
-                <div class="p-2.5 rounded-xl bg-emerald-100/80 text-emerald-950">
-                  <div class="text-[11px] font-bold">আজকের কালেকশন (+)</div>
-                  <div class="text-base sm:text-lg font-bold mt-0.5">${formatBdt(w.todayCollected)}</div>
-                </div>
-                <div class="p-2.5 rounded-xl bg-rose-100/80 text-rose-950">
-                  <div class="text-[11px] font-bold">আজকের মাইনাস (−)</div>
-                  <div class="text-base sm:text-lg font-bold mt-0.5">${formatBdt(w.todayMinus)}</div>
-                </div>
-              </div>
+      // STEP 1: Field Workers Daily Collection & Minus Grid (Scales dynamically as workers increase)
+      if (step === 1) {
+        const workers = appState.fieldWorkers;
+        const count = workers.length;
+        // Dynamic sizing: larger when 1-2 workers, compact as more workers are added
+        const gridColsClass =
+          count <= 1 ? 'grid-cols-1 max-w-md mx-auto' :
+          count === 2 ? 'grid-cols-2' :
+          count <= 4 ? 'grid-cols-2 sm:grid-cols-2' :
+          'grid-cols-2 sm:grid-cols-3 lg:grid-cols-4';
+        const imgSizeClass =
+          count <= 2 ? 'w-20 h-20 sm:w-24 sm:h-24' :
+          count <= 4 ? 'w-14 h-14 sm:w-16 sm:h-16' :
+          'w-11 h-11 sm:w-12 sm:h-12';
+
+        container.innerHTML = `
+          <div class="rounded-3xl bg-white p-4 sm:p-6 border border-indigo-100 shadow-card space-y-4">
+            <div class="flex items-center justify-between">
+              <h3 class="text-base sm:text-xl font-bold text-slate-800">দৈনিক মাঠকর্মী হিসাব</h3>
+              <span class="px-3 py-1 rounded-full bg-indigo-50 text-indigo-700 text-xs font-bold">${toBnDigits(count)} জন</span>
             </div>
-          `).join('');
-        }
-      } else {
-        lvl1WorkersFrame.classList.add('hidden');
-      }
-
-      // Level 5: Security & Password Management ONLY
-      if (lvl === 5) {
-        const sec = appState.security;
-        dynamicContent.innerHTML = `
-          <div class="rounded-3xl bg-white p-5 sm:p-7 border-2 border-rose-200 shadow-card max-w-2xl mx-auto space-y-5">
-            <div class="flex items-center gap-3 pb-3 border-b border-slate-100">
-              <div class="w-12 h-12 rounded-2xl bg-rose-100 text-rose-700 flex items-center justify-center">
-                <i data-lucide="key-round" class="w-6 h-6"></i>
+            ${count ? `
+              <div class="grid ${gridColsClass} gap-3 sm:gap-4">
+                ${workers.map(w => `
+                  <div
+                    onclick="openStep1WorkerDetailModal('${w.id}')"
+                    class="tap-card cursor-pointer rounded-2xl bg-gradient-to-br from-slate-50 to-indigo-50/70 border-2 border-indigo-200 p-3.5 sm:p-4 shadow-xs space-y-2.5"
+                  >
+                    <div class="flex items-center gap-3">
+                      <img src="${w.photo}" onerror="this.src='${makeAvatarFallback('কর্মী', '0d9488')}'" class="${imgSizeClass} rounded-2xl object-cover border-2 border-indigo-500 shrink-0" />
+                      <div class="min-w-0">
+                        <div class="text-sm sm:text-lg font-bold text-slate-900 truncate">${w.name}</div>
+                        <div class="text-xs text-slate-500 truncate">${w.address || toBnDigits(w.phone)}</div>
+                      </div>
+                    </div>
+                    <div class="grid grid-cols-2 gap-2 pt-2 border-t border-indigo-100 text-xs">
+                      <div class="p-2 rounded-xl bg-emerald-100/80 text-emerald-950">
+                        <div class="font-bold">ক্যাশ কালেক্ট</div>
+                        <div class="text-sm sm:text-base font-bold mt-0.5">${formatBdt(w.todayCollected)}</div>
+                      </div>
+                      <div class="p-2 rounded-xl bg-rose-100/80 text-rose-950">
+                        <div class="font-bold">ক্যাশ মাইনাস</div>
+                        <div class="text-sm sm:text-base font-bold mt-0.5">${formatBdt(w.todayMinus)}</div>
+                      </div>
+                    </div>
+                  </div>
+                `).join('')}
               </div>
-              <div>
-                <h3 class="text-lg sm:text-xl font-bold text-slate-900">পাসওয়ার্ড, ফোন নম্বর ও জিমেইল পরিবর্তন</h3>
-                <p class="text-xs text-slate-500">এখান থেকে যে তথ্য সেট করবেন, পরবর্তীবার ঠিক সেটি দিয়েই লগইন করতে হবে</p>
-              </div>
-            </div>
-
-            <form onsubmit="saveLevel5SecuritySettings(event)" class="space-y-4">
-              <div>
-                <label class="block text-xs sm:text-sm font-bold text-slate-700 mb-1">স্তর ১ পাসওয়ার্ড (প্রথম দশমিক)</label>
-                <input id="sec-l1" type="text" required value="${sec.level1Password}" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 font-bold text-sm" />
-              </div>
-              <div>
-                <label class="block text-xs sm:text-sm font-bold text-slate-700 mb-1">স্তর ২ ফোন নম্বর (দ্বিতীয় দশমিক)</label>
-                <input id="sec-l2" type="text" required value="${sec.level2Phone}" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 font-bold text-sm" />
-              </div>
-              <div>
-                <label class="block text-xs sm:text-sm font-bold text-slate-700 mb-1">স্তর ৩ জিমেইল অ্যাকাউন্ট (তৃতীয় দশমিক - Google)</label>
-                <input id="sec-l3" type="email" required value="${sec.level3Gmail}" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 font-bold text-sm" />
-              </div>
-              <div>
-                <label class="block text-xs sm:text-sm font-bold text-slate-700 mb-1">স্তর ৪ মাস্টার অ্যাডমিন পাসওয়ার্ড (চতুর্থ দশমিক)</label>
-                <input id="sec-l4" type="text" required value="${sec.level4Password}" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 font-bold text-sm" />
-              </div>
-              <div>
-                <label class="block text-xs sm:text-sm font-bold text-slate-700 mb-1">স্তর ৫ সিকিউরিটি পাসওয়ার্ড (পঞ্চম দশমিক)</label>
-                <input id="sec-l5" type="text" required value="${sec.level5Password}" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 font-bold text-sm" />
-              </div>
-
-              <button type="submit" class="w-full py-3 rounded-2xl bg-gradient-to-r from-rose-600 to-indigo-700 text-white font-bold text-sm shadow">
-                নতুন পাসওয়ার্ড ও সিকিউরিটি সেভ করুন
-              </button>
-            </form>
+            ` : `<div class="py-10 text-center text-sm text-slate-400">কোনো মাঠকর্মী নেই</div>`}
           </div>
         `;
         lucide.createIcons();
         return;
       }
 
-      // Levels 1, 2, 3, 4: Determine which numbered boxes are visible on this level
-      const isBoxVisible = (boxKey) => {
-        if (lvl === 4) return true; // Level 4 Master shows ALL boxes
-        return Array.isArray(appState.boxLevelMap[boxKey]) && appState.boxLevelMap[boxKey].includes(lvl);
-      };
-
-      const sum = getMarketSummary();
-      const pendingReqs = appState.paymentRequests.filter(r => r.status === 'pending').length;
-      let html = '';
-
-      // BOX 1 (Top Market Live Summary - Screenshot 3)
-      if (isBoxVisible('box1')) {
-        html += `
-          <div class="relative rounded-3xl bg-gradient-to-r from-rose-600 via-purple-700 to-indigo-700 text-white p-5 sm:p-6 shadow-card">
-            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
-              <div class="flex items-center gap-2">
-                <span class="px-2.5 py-0.5 rounded-full bg-amber-300 text-slate-950 text-xs font-bold">বক্স #১</span>
-                <span class="text-sm sm:text-base font-bold">মার্কেট ও আজকের লাইভ হিসাব সারসংক্ষেপ</span>
+      // STEP 2: Read-Only Summary Screen (Today's Savings, Today's Loan Collected, Today's Loan Out, Market Due, Worker Salary Due, Cash in Hand)
+      if (step === 2) {
+        const s = getFullFinancialSummary();
+        const isCashNegative = s.cashInHand < 0;
+        container.innerHTML = `
+          <div class="rounded-3xl bg-gradient-to-br from-rose-600 via-purple-700 to-indigo-800 text-white p-5 sm:p-7 shadow-card space-y-4">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+              <div class="rounded-2xl bg-white/15 border border-white/20 p-4">
+                <div class="text-xs sm:text-sm text-emerald-100 font-semibold">আজকের সঞ্চয় জমা</div>
+                <div class="text-2xl sm:text-3xl font-bold mt-1">${formatBdt(s.todaySavingsDeposit)}</div>
               </div>
-              <button onclick="openAdminSummaryBreakdownModal()" class="text-xs font-bold text-amber-200 underline">
-                সম্পূর্ণ বিবরণ দেখুন →
-              </button>
+              <div class="rounded-2xl bg-white/15 border border-white/20 p-4">
+                <div class="text-xs sm:text-sm text-cyan-100 font-semibold">আজকের লোনের টাকা জমা</div>
+                <div class="text-2xl sm:text-3xl font-bold mt-1">${formatBdt(s.todayLoanRepay)}</div>
+              </div>
+              <div class="rounded-2xl bg-white/15 border border-white/20 p-4">
+                <div class="text-xs sm:text-sm text-amber-100 font-semibold">আজকে কত টাকা লোন গেছে</div>
+                <div class="text-2xl sm:text-3xl font-bold mt-1">${formatBdt(s.todayLoanDisbursed)}</div>
+              </div>
+              <div class="rounded-2xl bg-white/15 border border-white/20 p-4">
+                <div class="text-xs sm:text-sm text-rose-100 font-semibold">মার্কেটে টোটাল কত টাকা বাকি</div>
+                <div class="text-2xl sm:text-3xl font-bold mt-1">${formatBdt(s.totalMarketLoanDue)}</div>
+              </div>
             </div>
-            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
-              <div class="rounded-2xl bg-white/15 border border-white/20 p-3.5">
-                <div class="text-xs text-rose-100">মার্কেটে মোট লোন বাকি</div>
-                <div class="text-xl sm:text-2xl font-bold mt-1">${formatBdt(sum.totalLoanDue)}</div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 pt-1">
+              <div class="rounded-2xl bg-amber-400/20 border border-amber-300/40 p-4">
+                <div class="text-xs sm:text-sm text-amber-200 font-bold">মাঠকর্মীদের বেতন বাকি</div>
+                <div class="text-2xl sm:text-3xl font-bold mt-1 text-amber-200">${formatBdt(s.totalWorkerSalaryDue)}</div>
               </div>
-              <div class="rounded-2xl bg-white/15 border border-white/20 p-3.5">
-                <div class="text-xs text-emerald-100">আজকের মোট জমা/কালেকশন</div>
-                <div class="text-xl sm:text-2xl font-bold mt-1">${formatBdt(sum.todayCollected)}</div>
-              </div>
-              <div class="rounded-2xl bg-white/15 border border-white/20 p-3.5">
-                <div class="text-xs text-amber-100">আজকের মোট লোন গেছে</div>
-                <div class="text-xl sm:text-2xl font-bold mt-1">${formatBdt(sum.todayLoanDisbursed)}</div>
-              </div>
-              <div class="rounded-2xl bg-white/15 border border-white/20 p-3.5">
-                <div class="text-xs text-indigo-100">মার্কেটে মোট পাওনা/নেট বাকি</div>
-                <div class="text-xl sm:text-2xl font-bold mt-1">${formatBdt(sum.marketNetDue)}</div>
+              <div class="rounded-2xl ${isCashNegative ? 'bg-rose-950/80 border-rose-400' : 'bg-emerald-950/60 border-emerald-300/50'} border-2 p-4">
+                <div class="text-xs sm:text-sm font-bold ${isCashNegative ? 'text-rose-200' : 'text-emerald-200'}">টোটাল হাতে ক্যাশ আছে</div>
+                <div class="text-2xl sm:text-3xl font-bold mt-1 ${isCashNegative ? 'text-rose-300' : 'text-white'}">${formatBdt(s.cashInHand)}</div>
               </div>
             </div>
           </div>
         `;
+        lucide.createIcons();
+        return;
       }
 
-      // BOX 2 & BOX 3: Two Square Side-by-Side Boxes (Field Worker Registration + Field Worker List & Live Ledger)
-      if (isBoxVisible('box2') || isBoxVisible('box3')) {
-        html += `<div class="grid grid-cols-2 gap-3.5 sm:gap-5">`;
-        if (isBoxVisible('box2')) {
-          html += `
+      // STEP 3: Member Search & Ledger Box + Digital & Cash Transaction Box
+      if (step === 3) {
+        const pendingCount = appState.paymentRequests.filter(r => r.status === 'pending').length;
+        container.innerHTML = `
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div
-              onclick="openFieldWorkerRegisterModal()"
-              class="tap-card cursor-pointer rounded-3xl bg-gradient-to-br from-cyan-600 via-teal-600 to-emerald-700 text-white p-4 sm:p-6 shadow-card flex flex-col justify-between min-h-[185px]"
+              onclick="openStep3MembersModal()"
+              class="tap-card cursor-pointer rounded-3xl bg-gradient-to-br from-emerald-600 via-teal-600 to-cyan-700 text-white p-5 sm:p-6 shadow-card flex flex-col justify-between min-h-[185px]"
             >
               <div class="flex items-center justify-between">
-                <span class="px-2.5 py-0.5 rounded-full bg-white/20 text-xs font-bold">বক্স #২</span>
-                <i data-lucide="user-plus" class="w-6 h-6 text-amber-200"></i>
+                <i data-lucide="users" class="w-7 h-7 text-amber-200"></i>
+                <span class="px-3 py-1 rounded-full bg-black/25 text-xs font-bold">${toBnDigits(appState.members.length)} জন</span>
               </div>
               <div class="my-2">
-                <h3 class="text-base sm:text-xl font-bold leading-snug">মাঠকর্মী রেজিস্ট্রেশন</h3>
-                <p class="text-xs text-teal-100 mt-1">ছবি, এনআইডি ও গ্যারান্টার ডকুমেন্টসহ নতুন মাঠকর্মী অ্যাক্টিভ করুন</p>
+                <h3 class="text-xl font-bold">সদস্য তালিকা ও সার্চ</h3>
+                <p class="text-xs text-emerald-100 mt-1">নাম, ছবি, লোন, সঞ্চয়, বাকি, সিরিয়াল, লক আনলক করে টাকা যোগ/মাইনাস বা ডিলিট</p>
               </div>
-              <span class="text-xs sm:text-sm font-bold text-amber-200">ফর্ম খুলুন →</span>
+              <span class="text-xs font-bold text-amber-200">খুলুন →</span>
             </div>
-          `;
-        }
-        if (isBoxVisible('box3')) {
-          html += `
+
             <div
-              onclick="openFieldWorkerDirectoryModal()"
-              class="tap-card cursor-pointer rounded-3xl bg-gradient-to-br from-amber-500 via-orange-600 to-rose-600 text-white p-4 sm:p-6 shadow-card flex flex-col justify-between min-h-[185px]"
+              onclick="openStep3PaymentsAndCashModal()"
+              class="tap-card cursor-pointer rounded-3xl bg-gradient-to-br from-pink-600 via-rose-600 to-purple-700 text-white p-5 sm:p-6 shadow-card flex flex-col justify-between min-h-[185px]"
             >
               <div class="flex items-center justify-between">
-                <span class="px-2.5 py-0.5 rounded-full bg-white/20 text-xs font-bold">বক্স #৩</span>
+                <i data-lucide="wallet-cards" class="w-7 h-7 text-amber-200"></i>
+                <span class="px-3 py-1 rounded-full bg-amber-300 text-slate-950 text-xs font-bold">${toBnDigits(pendingCount)} পেন্ডিং</span>
+              </div>
+              <div class="my-2">
+                <h3 class="text-xl font-bold">ডিজিটাল ও ক্যাশ লেনদেন</h3>
+                <p class="text-xs text-pink-100 mt-1">বিকাশ, নগদ ও ক্যাশ পেমেন্ট অ্যাপ্রুভ এবং সরাসরি প্লাস/মাইনাস</p>
+              </div>
+              <span class="text-xs font-bold text-amber-200">খুলুন →</span>
+            </div>
+          </div>
+        `;
+        lucide.createIcons();
+        return;
+      }
+
+      // STEP 4: Full Master Setup (Worker Reg w/ Salary, Customer Reg, Committee Setup, Main Official & Worker Box, Main Customer Box)
+      if (step === 4) {
+        container.innerHTML = `
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div onclick="openFieldWorkerRegisterModal()" class="tap-card cursor-pointer rounded-3xl bg-gradient-to-br from-cyan-600 to-teal-700 text-white p-5 shadow-card space-y-2">
+              <div class="flex items-center justify-between">
+                <h3 class="text-lg font-bold">মাঠকর্মী রেজিস্ট্রেশন</h3>
+                <i data-lucide="user-plus" class="w-5 h-5 text-amber-200"></i>
+              </div>
+              <p class="text-xs text-teal-100">ছবি, এনআইডি, গ্যারান্টার ও মাসিক স্যালারি সেটআপ</p>
+            </div>
+
+            <div onclick="openCreateMemberModal()" class="tap-card cursor-pointer rounded-3xl bg-gradient-to-br from-indigo-600 to-blue-700 text-white p-5 shadow-card space-y-2">
+              <div class="flex items-center justify-between">
+                <h3 class="text-lg font-bold">কাস্টমার রেজিস্ট্রেশন</h3>
+                <i data-lucide="user-round-plus" class="w-5 h-5 text-amber-200"></i>
+              </div>
+              <p class="text-xs text-blue-100">সিরিয়াল, ছবি, এনআইডি, গ্যারান্টার, নমিনি ও লোন/সঞ্চয়</p>
+            </div>
+
+            <div onclick="openCommitteeSetupModal()" class="tap-card cursor-pointer rounded-3xl bg-gradient-to-br from-purple-600 to-fuchsia-700 text-white p-5 shadow-card space-y-2">
+              <div class="flex items-center justify-between">
+                <h3 class="text-lg font-bold">কমিটি প্যানেল সেটআপ</h3>
+                <i data-lucide="crown" class="w-5 h-5 text-amber-200"></i>
+              </div>
+              <p class="text-xs text-purple-100">কোম্পানির নাম, ঠিকানা ও ৪ জন সদস্যের ছবি/নাম/পদবী</p>
+            </div>
+
+            <div onclick="openMainOfficialsAndWorkersModal()" class="tap-card cursor-pointer rounded-3xl bg-gradient-to-br from-amber-500 to-orange-600 text-white p-5 shadow-card space-y-2">
+              <div class="flex items-center justify-between">
+                <h3 class="text-lg font-bold">অফিসিয়াল ও মাঠকর্মী একাউন্ট</h3>
                 <span class="px-2.5 py-0.5 rounded-full bg-black/25 text-xs font-bold">${toBnDigits(appState.fieldWorkers.length)} জন</span>
               </div>
-              <div class="my-2">
-                <h3 class="text-base sm:text-xl font-bold leading-snug">মাঠকর্মী তালিকা ও হিসাব</h3>
-                <p class="text-xs text-amber-100 mt-1">সিরিয়াল তালিকা, আজকের কালেকশন, কাস্টমার বণ্টন ও আজকের হিসাব ক্লিয়ার</p>
-              </div>
-              <span class="text-xs sm:text-sm font-bold text-white">তালিকা খুলুন →</span>
+              <p class="text-xs text-amber-100">সকল ডকুমেন্ট, স্যালারি প্লাস/মাইনাস (নিয়েছেন/বাকি আছে) ও লক-ডিলিট</p>
             </div>
-          `;
-        }
-        html += `</div>`;
-      }
+          </div>
 
-      // BOXES 4, 5, 6, 7: 2x2 Square Grid (2 on Top, 2 on Bottom - Colorful & Bold, Firebase Box Removed!)
-      const gridBoxes = ['box4', 'box5', 'box6', 'box7'].filter(isBoxVisible);
-      if (gridBoxes.length > 0) {
-        html += `<div class="grid grid-cols-2 gap-3.5 sm:gap-5">`;
-        if (isBoxVisible('box4')) {
-          html += `
-            <div
-              onclick="openCreateMemberModal()"
-              class="tap-card cursor-pointer rounded-3xl bg-gradient-to-br from-indigo-600 via-blue-600 to-sky-700 text-white p-4 sm:p-6 shadow-card flex flex-col justify-between min-h-[190px]"
-            >
-              <div class="flex items-center justify-between">
-                <span class="px-2.5 py-0.5 rounded-full bg-white/20 text-xs font-bold">বক্স #৪</span>
-                <i data-lucide="user-round-plus" class="w-6 h-6 text-amber-300"></i>
-              </div>
-              <div class="my-2">
-                <h3 class="text-base sm:text-xl font-bold leading-snug">নতুন সদস্য অ্যাকাউন্ট তৈরি</h3>
-                <p class="text-xs text-blue-100 mt-1">সিরিয়াল, ছবি, এনআইডি, গ্যারান্টার ও লোন/সঞ্চয় সেটআপ</p>
-              </div>
-              <span class="text-xs sm:text-sm font-bold text-amber-200">ফর্ম খুলুন →</span>
-            </div>
-          `;
-        }
-        if (isBoxVisible('box5')) {
-          html += `
-            <div
-              onclick="openAdminMemberDirectoryModal()"
-              class="tap-card cursor-pointer rounded-3xl bg-gradient-to-br from-emerald-600 via-green-600 to-teal-700 text-white p-4 sm:p-6 shadow-card flex flex-col justify-between min-h-[190px]"
-            >
-              <div class="flex items-center justify-between">
-                <span class="px-2.5 py-0.5 rounded-full bg-white/20 text-xs font-bold">বক্স #৫</span>
-                <span class="px-2.5 py-0.5 rounded-full bg-black/25 text-xs font-bold">${toBnDigits(appState.members.length)} জন</span>
-              </div>
-              <div class="my-2">
-                <h3 class="text-base sm:text-xl font-bold leading-snug">সদস্য তালিকা ও সার্চ</h3>
-                <p class="text-xs text-emerald-100 mt-1">সদস্য সার্চ, জমা-মাইনাস, ক্যালকুলেটর ও পূর্ণ হিসাব</p>
-              </div>
-              <span class="text-xs sm:text-sm font-bold text-amber-200">তালিকা ও হিসাব →</span>
-            </div>
-          `;
-        }
-        if (isBoxVisible('box6')) {
-          html += `
-            <div
-              onclick="openAdminPaymentRequestsModal()"
-              class="tap-card cursor-pointer rounded-3xl bg-gradient-to-br from-pink-600 via-rose-600 to-red-700 text-white p-4 sm:p-6 shadow-card flex flex-col justify-between min-h-[190px]"
-            >
-              <div class="flex items-center justify-between">
-                <span class="px-2.5 py-0.5 rounded-full bg-white/20 text-xs font-bold">বক্স #৬</span>
-                <span class="px-2.5 py-0.5 rounded-full bg-amber-300 text-slate-950 text-xs font-bold">${toBnDigits(pendingReqs)} পেন্ডিং</span>
-              </div>
-              <div class="my-2">
-                <h3 class="text-base sm:text-xl font-bold leading-snug">ইউজার পেমেন্ট রিকোয়েস্ট</h3>
-                <p class="text-xs text-pink-100 mt-1">বিকাশ, নগদ ও ক্যাশ স্ক্রিনশট যাচাই করে অনুমোদন দিন</p>
-              </div>
-              <span class="text-xs sm:text-sm font-bold text-amber-200">রিকোয়েস্ট দেখুন →</span>
-            </div>
-          `;
-        }
-        if (isBoxVisible('box7')) {
-          html += `
-            <div
-              onclick="openCommitteeSetupModal()"
-              class="tap-card cursor-pointer rounded-3xl bg-gradient-to-br from-purple-600 via-violet-700 to-fuchsia-800 text-white p-4 sm:p-6 shadow-card flex flex-col justify-between min-h-[190px]"
-            >
-              <div class="flex items-center justify-between">
-                <span class="px-2.5 py-0.5 rounded-full bg-white/20 text-xs font-bold">বক্স #৭</span>
-                <i data-lucide="crown" class="w-6 h-6 text-amber-300"></i>
-              </div>
-              <div class="my-2">
-                <h3 class="text-base sm:text-xl font-bold leading-snug">কমিটি প্যানেল সেটআপ</h3>
-                <p class="text-xs text-purple-100 mt-1">কোম্পানির নাম, ঠিকানা ও ৪ জন সভাপতির তথ্য সেট করুন</p>
-              </div>
-              <span class="text-xs sm:text-sm font-bold text-amber-200">সেটআপ খুলুন →</span>
-            </div>
-          `;
-        }
-        html += `</div>`;
-      }
-
-      // LEVEL 4 EXCLUSIVE: BOX LEVEL ASSIGNMENT CONTROLLER (Assign Box #1..#7 to Level 1, 2, 3)
-      if (lvl === 4) {
-        const boxCatalog = [
-          { key: 'box1', name: 'বক্স #১ — মার্কেট ও আজকের লাইভ হিসাব সারসংক্ষেপ' },
-          { key: 'box2', name: 'বক্স #২ — মাঠকর্মী রেজিস্ট্রেশন' },
-          { key: 'box3', name: 'বক্স #৩ — মাঠকর্মী তালিকা ও হিসাব' },
-          { key: 'box4', name: 'বক্স #৪ — নতুন সদস্য অ্যাকাউন্ট তৈরি' },
-          { key: 'box5', name: 'বক্স #৫ — সদস্য তালিকা ও সার্চ' },
-          { key: 'box6', name: 'বক্স #৬ — ইউজার পেমেন্ট রিকোয়েস্ট' },
-          { key: 'box7', name: 'বক্স #৭ — কমিটি প্যানেল সেটআপ' }
-        ];
-
-        const rows = boxCatalog.map(b => {
-          const assigned = appState.boxLevelMap[b.key] || [];
-          return `
-            <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-              <span class="text-xs sm:text-sm font-bold text-slate-800">${b.name}</span>
-              <div class="flex items-center gap-3 text-xs font-bold">
-                ${[1, 2, 3].map(targetL => `
-                  <label class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-white border border-slate-200 cursor-pointer">
-                    <input
-                      type="checkbox"
-                      ${assigned.includes(targetL) ? 'checked' : ''}
-                      onchange="toggleBoxLevelAssignment('${b.key}', ${targetL}, this.checked)"
-                      class="w-4 h-4 accent-indigo-600"
-                    />
-                    <span>স্তর ${toBnDigits(targetL)}</span>
-                  </label>
-                `).join('')}
-              </div>
-            </div>
-          `;
-        }).join('');
-
-        html += `
-          <div class="rounded-3xl bg-white p-5 sm:p-6 border-2 border-indigo-200 shadow-card space-y-3">
+          <div onclick="openMainCustomersVaultModal()" class="tap-card cursor-pointer rounded-3xl bg-gradient-to-r from-emerald-600 via-teal-600 to-indigo-700 text-white p-5 shadow-card flex items-center justify-between">
             <div>
-              <h3 class="text-base sm:text-lg font-bold text-slate-900 flex items-center gap-2">
-                <i data-lucide="sliders" class="w-5 h-5 text-indigo-600"></i>
-                <span>স্তর অনুযায়ী বক্স বণ্টন নিয়ন্ত্রণ (স্তর ৪ মাস্টার কন্ট্রোল)</span>
-              </h3>
-              <p class="text-xs text-slate-500">
-                টিক (✓) দিয়ে নির্ধারণ করুন কোন বক্সটি স্তর ১, স্তর ২ অথবা স্তর ৩ পাসওয়ার্ডে দেখা যাবে। স্তর ৪-এ সব বক্স সবসময় থাকবে।
-              </p>
+              <h3 class="text-lg sm:text-xl font-bold">সদস্য তালিকা (মেইন ডকুমেন্ট ও ডিলিট কন্ট্রোল)</h3>
+              <p class="text-xs text-emerald-100 mt-0.5">সকল কাস্টমারের নমিনি, গ্যারান্টার, এনআইডি ও লক আনলক করে ডিলিট</p>
             </div>
-            <div class="space-y-2.5">${rows}</div>
+            <span class="px-3.5 py-1.5 rounded-xl bg-white text-slate-900 text-xs font-bold shrink-0">${toBnDigits(appState.members.length)} জন</span>
           </div>
         `;
+        lucide.createIcons();
+        return;
       }
 
-      if (!html) {
-        html = `
-          <div class="rounded-3xl bg-white p-8 text-center border border-slate-200 text-sm text-slate-500">
-            এই স্তরে এখনো কোনো অতিরিক্ত বক্স নির্ধারণ করা হয়নি। চতুর্থ স্তর থেকে বক্স বণ্টন করুন।
+      // STEP 5: Master Security & Vault Credentials Setup (Syncs with Firebase)
+      if (step === 5) {
+        const v = appState.vaultAuth || {};
+        container.innerHTML = `
+          <div class="rounded-3xl bg-white p-5 sm:p-7 border-2 border-rose-200 shadow-card max-w-2xl mx-auto space-y-5">
+            <div class="flex items-center gap-3 pb-3 border-b border-slate-100">
+              <div class="w-12 h-12 rounded-2xl bg-rose-100 text-rose-700 flex items-center justify-center">
+                <i data-lucide="shield-alert" class="w-6 h-6"></i>
+              </div>
+              <div>
+                <h3 class="text-lg sm:text-xl font-bold text-slate-900">সিকিউরিটি ও ভল্ট সেটআপ</h3>
+                <p class="text-xs text-slate-500">এখান থেকে সেট করলে লোকাল ও Firebase ডাটাবেসে সংরক্ষিত হবে</p>
+              </div>
+            </div>
+
+            <form onsubmit="saveStep5VaultSettings(event)" class="space-y-3.5">
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1">প্রথম ধাপ পাসওয়ার্ড</label>
+                <input id="va-s1" type="text" value="${v.step1Pass || ''}" placeholder="নতুন পাসওয়ার্ড" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 font-bold text-sm" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1">দ্বিতীয় ধাপ পাসওয়ার্ড</label>
+                <input id="va-s2" type="text" value="${v.step2Pass || ''}" placeholder="নতুন পাসওয়ার্ড" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 font-bold text-sm" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1">তৃতীয় ধাপ পাসওয়ার্ড</label>
+                <input id="va-s3" type="text" value="${v.step3Pass || ''}" placeholder="নতুন পাসওয়ার্ড" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 font-bold text-sm" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1">চতুর্থ ধাপ (Continue with Google জিমেইল)</label>
+                <input id="va-s4" type="email" value="${v.step4GoogleEmail || ''}" placeholder="example@gmail.com" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 font-bold text-sm" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1">পঞ্চম ধাপ (ফোন নম্বর)</label>
+                <input id="va-s5" type="text" value="${v.step5Phone || ''}" placeholder="017XXXXXXXX" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 font-bold text-sm" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-rose-700 mb-1">অ্যাকাউন্ট ডিলিট মাস্টার পাসওয়ার্ড (কাস্টমার ও মাঠকর্মী)</label>
+                <input id="va-del" type="text" value="${v.deleteMasterPass || ''}" placeholder="ডিলিট মাস্টার পাসওয়ার্ড" class="w-full px-4 py-2.5 rounded-xl border border-rose-300 font-bold text-sm" />
+              </div>
+              <button type="submit" class="w-full py-3 rounded-2xl bg-gradient-to-r from-rose-600 to-indigo-700 text-white font-bold text-sm shadow">
+                সেভ করুন
+              </button>
+            </form>
           </div>
         `;
+        lucide.createIcons();
       }
-
-      dynamicContent.innerHTML = html;
-      lucide.createIcons();
     }
 
-    function toggleBoxLevelAssignment(boxKey, targetLevel, isChecked) {
-      if (!Array.isArray(appState.boxLevelMap[boxKey])) appState.boxLevelMap[boxKey] = [];
-      const arr = appState.boxLevelMap[boxKey];
-      if (isChecked && !arr.includes(targetLevel)) {
-        arr.push(targetLevel);
-      } else if (!isChecked) {
-        appState.boxLevelMap[boxKey] = arr.filter(x => x !== targetLevel);
-      }
-      saveState(true);
-      showToast(`বক্স বণ্টন আপডেট হয়েছে!`, 'success');
-    }
-
-    function saveLevel5SecuritySettings(e) {
+    function saveStep5VaultSettings(e) {
       e.preventDefault();
-      appState.security = {
-        level1Password: document.getElementById('sec-l1').value.trim(),
-        level2Phone: toEnDigits(document.getElementById('sec-l2').value).trim(),
-        level3Gmail: document.getElementById('sec-l3').value.trim(),
-        level4Password: document.getElementById('sec-l4').value.trim(),
-        level5Password: document.getElementById('sec-l5').value.trim()
+      appState.vaultAuth = {
+        step1Pass: document.getElementById('va-s1').value.trim(),
+        step2Pass: document.getElementById('va-s2').value.trim(),
+        step3Pass: document.getElementById('va-s3').value.trim(),
+        step4GoogleEmail: document.getElementById('va-s4').value.trim(),
+        step5Phone: toEnDigits(document.getElementById('va-s5').value).trim(),
+        deleteMasterPass: document.getElementById('va-del').value.trim()
       };
       saveState(true);
-      showToast('সকল স্তরের পাসওয়ার্ড, ফোন নম্বর ও জিমেইল সফলভাবে পরিবর্তিত হয়েছে!', 'success');
+      showToast('সিকিউরিটি সেটিংস সংরক্ষিত হয়েছে!', 'success');
     }
 
-    // =========================================================================
-    // 10. FIELD WORKER REGISTRATION (MANDATORY DOCS) & FIELD WORKER DIRECTORY
-    // =========================================================================
-    function openFieldWorkerRegisterModal() {
-      openModalShell(
-        `<i data-lucide="user-plus" class="w-5 h-5"></i> <span>নতুন মাঠকর্মী রেজিস্ট্রেশন (বাধ্যতামূলক ডকুমেন্ট)</span>`,
-        `
-        <form onsubmit="submitFieldWorkerRegistration(event)" class="space-y-4">
-          <div class="p-3 rounded-2xl bg-amber-50 border border-amber-200 text-xs text-amber-950 font-semibold">
-            সতর্কতা: মাঠকর্মীর ছবি, ফোন, এনআইডি সামনে-পেছনে এবং গ্যারান্টারের ছবি, ফোন ও এনআইডি সামনে-পেছনের ছবি বাধ্যতামূলক দিতে হবে, নতুবা রেজিস্ট্রেশন সম্পন্ন হবে না।
+    // =======================================================================
+    // 10. STEP 1 WORKER DETAIL + LOCKED REPLACE (LEAVE) BUTTON
+    // =======================================================================
+    let step1ReplaceUnlocked = {};
+
+    function openStep1WorkerDetailModal(workerId) {
+      const w = appState.fieldWorkers.find(x => x.id === workerId);
+      if (!w) return;
+      const isUnlocked = !!step1ReplaceUnlocked[workerId];
+      const logsHtml = (w.todayLogs || []).length
+        ? [...w.todayLogs].reverse().map(l => `
+          <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200 flex items-center justify-between text-xs">
+            <span>#${toBnDigits(l.serialNo)} <strong>${l.memberName}</strong> • ${formatBnDateTime(l.timestamp)}</span>
+            <strong class="${l.type === 'minus' ? 'text-rose-700' : 'text-emerald-700'}">
+              ${l.type === 'minus' ? '−' : '+'} ${formatBdt(l.amount)}
+            </strong>
           </div>
-
-          <div class="p-4 rounded-2xl bg-teal-50/70 border border-teal-200 space-y-3">
-            <h4 class="font-bold text-teal-900 text-sm">১. মাঠকর্মীর তথ্য ও বাধ্যতামূলক ডকুমেন্ট</h4>
-            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-              <div>
-                <label class="block text-xs font-bold text-slate-700 mb-1">মাঠকর্মীর নাম *</label>
-                <input id="fw-name" type="text" required placeholder="পূর্ণ নাম" class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-white text-sm" />
-              </div>
-              <div>
-                <label class="block text-xs font-bold text-slate-700 mb-1">ফোন নম্বর *</label>
-                <input id="fw-phone" type="text" required placeholder="017XXXXXXXX" class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-white text-sm" />
-              </div>
-              <div>
-                <label class="block text-xs font-bold text-slate-700 mb-1">এনআইডি কার্ড নম্বর *</label>
-                <input id="fw-nid" type="text" required placeholder="এনআইডি নম্বর" class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-white text-sm" />
-              </div>
-            </div>
-            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-              <div>
-                <label class="block text-xs font-bold text-slate-700 mb-1">মাঠকর্মীর ছবি *</label>
-                <input id="fw-photo" type="file" accept="image/*" required class="w-full text-xs" />
-                <img id="fw-photo-prev" class="hidden mt-1.5 w-16 h-16 rounded-xl object-cover border" />
-              </div>
-              <div>
-                <label class="block text-xs font-bold text-slate-700 mb-1">এনআইডি সামনের ছবি *</label>
-                <input id="fw-nid-front" type="file" accept="image/*" required class="w-full text-xs" />
-                <img id="fw-nid-front-prev" class="hidden mt-1.5 w-full h-14 rounded-lg object-cover border" />
-              </div>
-              <div>
-                <label class="block text-xs font-bold text-slate-700 mb-1">এনআইডি পেছনের ছবি *</label>
-                <input id="fw-nid-back" type="file" accept="image/*" required class="w-full text-xs" />
-                <img id="fw-nid-back-prev" class="hidden mt-1.5 w-full h-14 rounded-lg object-cover border" />
-              </div>
-            </div>
-          </div>
-
-          <div class="p-4 rounded-2xl bg-indigo-50/70 border border-indigo-200 space-y-3">
-            <h4 class="font-bold text-indigo-900 text-sm">২. গ্যারান্টারের তথ্য ও বাধ্যতামূলক ডকুমেন্ট</h4>
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              <div>
-                <label class="block text-xs font-bold text-slate-700 mb-1">গ্যারান্টারের নাম *</label>
-                <input id="fwg-name" type="text" required placeholder="গ্যারান্টারের নাম" class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-white text-sm" />
-              </div>
-              <div>
-                <label class="block text-xs font-bold text-slate-700 mb-1">গ্যারান্টারের ফোন নম্বর *</label>
-                <input id="fwg-phone" type="text" required placeholder="018XXXXXXXX" class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-white text-sm" />
-              </div>
-            </div>
-            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-              <div>
-                <label class="block text-xs font-bold text-slate-700 mb-1">গ্যারান্টারের ছবি *</label>
-                <input id="fwg-photo" type="file" accept="image/*" required class="w-full text-xs" />
-                <img id="fwg-photo-prev" class="hidden mt-1.5 w-16 h-16 rounded-xl object-cover border" />
-              </div>
-              <div>
-                <label class="block text-xs font-bold text-slate-700 mb-1">গ্যারান্টার এনআইডি সামনে *</label>
-                <input id="fwg-nid-front" type="file" accept="image/*" required class="w-full text-xs" />
-                <img id="fwg-nid-front-prev" class="hidden mt-1.5 w-full h-14 rounded-lg object-cover border" />
-              </div>
-              <div>
-                <label class="block text-xs font-bold text-slate-700 mb-1">গ্যারান্টার এনআইডি পেছনে *</label>
-                <input id="fwg-nid-back" type="file" accept="image/*" required class="w-full text-xs" />
-                <img id="fwg-nid-back-prev" class="hidden mt-1.5 w-full h-14 rounded-lg object-cover border" />
-              </div>
-            </div>
-          </div>
-
-          <button type="submit" class="w-full py-3 rounded-2xl bg-gradient-to-r from-teal-600 to-emerald-600 text-white font-bold text-sm shadow">
-            সাবমিট ও মাঠকর্মী অ্যাক্টিভ করুন
-          </button>
-        </form>
-        `
-      );
-      [
-        ['fw-photo', 'fw-photo-prev'],
-        ['fw-nid-front', 'fw-nid-front-prev'],
-        ['fw-nid-back', 'fw-nid-back-prev'],
-        ['fwg-photo', 'fwg-photo-prev'],
-        ['fwg-nid-front', 'fwg-nid-front-prev'],
-        ['fwg-nid-back', 'fwg-nid-back-prev']
-      ].forEach(([a, b]) => bindImagePreview(a, b));
-    }
-
-    async function submitFieldWorkerRegistration(e) {
-      e.preventDefault();
-      const name = document.getElementById('fw-name').value.trim();
-      const phone = toEnDigits(document.getElementById('fw-phone').value).trim();
-      const nidNumber = toEnDigits(document.getElementById('fw-nid').value).trim();
-      const gName = document.getElementById('fwg-name').value.trim();
-      const gPhone = toEnDigits(document.getElementById('fwg-phone').value).trim();
-
-      const photo = await readImageFile(document.getElementById('fw-photo'));
-      const nidFront = await readImageFile(document.getElementById('fw-nid-front'));
-      const nidBack = await readImageFile(document.getElementById('fw-nid-back'));
-      const gPhoto = await readImageFile(document.getElementById('fwg-photo'));
-      const gNidFront = await readImageFile(document.getElementById('fwg-nid-front'));
-      const gNidBack = await readImageFile(document.getElementById('fwg-nid-back'));
-
-      if (!name || !phone || !nidNumber || !gName || !gPhone || !photo || !nidFront || !nidBack || !gPhoto || !gNidFront || !gNidBack) {
-        showToast('সবগুলো বাধ্যতামূলক ছবি, এনআইডি এবং গ্যারান্টার ডকুমেন্ট আপলোড করুন!', 'error');
-        return;
-      }
-
-      if (appState.fieldWorkers.some(w => w.phone === phone)) {
-        showToast('এই ফোন নম্বরে ইতিমধ্যে একজন মাঠকর্মী নিবন্ধিত আছেন।', 'error');
-        return;
-      }
-
-      appState.fieldWorkers.push({
-        id: 'fw-' + Date.now(),
-        name,
-        phone,
-        nidNumber,
-        photo,
-        nidFront,
-        nidBack,
-        guarantor: {
-          name: gName,
-          phone: gPhone,
-          photo: gPhoto,
-          nidFront: gNidFront,
-          nidBack: gNidBack
-        },
-        active: true,
-        todayCollected: 0,
-        todayMinus: 0,
-        todayTarget: 0,
-        todayLoanDisbursed: 0,
-        todayLogs: []
-      });
-
-      saveState(true);
-      closeAppModal();
-      showToast(`মাঠকর্মী ${name} সফলভাবে রেজিস্ট্রেশন ও অ্যাক্টিভ হয়েছেন!`, 'success');
-    }
-
-    function openFieldWorkerDirectoryModal() {
-      const workersHtml = appState.fieldWorkers.length
-        ? appState.fieldWorkers.map((w, idx) => {
-            const assignedCount = appState.members.filter(m => m.assignedWorkerId === w.id).length;
-            return `
-              <div class="rounded-3xl bg-white border-2 border-slate-200 p-4 sm:p-5 shadow-xs space-y-3">
-                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                  <div onclick="openSingleWorkerDetailModal('${w.id}')" class="cursor-pointer flex items-center gap-3.5">
-                    <img src="${w.photo}" onerror="this.src='${makeAvatarFallback('কর্মী', '0d9488')}'" class="w-16 h-16 rounded-2xl object-cover border-2 border-indigo-500 shrink-0" />
-                    <div>
-                      <div class="flex items-center gap-2">
-                        <span class="px-2.5 py-0.5 rounded-full bg-indigo-600 text-white text-xs font-bold">#${toBnDigits(idx + 1)}</span>
-                        <span class="text-xs font-semibold text-slate-500">${toBnDigits(w.phone)}</span>
-                      </div>
-                      <h4 class="text-lg sm:text-xl font-bold text-slate-900 mt-0.5">${w.name}</h4>
-                      <div class="text-xs font-semibold text-indigo-700">নির্ধারিত সদস্য: ${toBnDigits(assignedCount)} জন (বিস্তারিত দেখতে টাচ করুন)</div>
-                    </div>
-                  </div>
-
-                  <div class="flex flex-wrap items-center gap-2">
-                    <button
-                      onclick="clearWorkerTodayAccount('${w.id}')"
-                      class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow"
-                    >
-                      আজকের হিসাব ক্লিয়ার (০০)
-                    </button>
-                    <button
-                      onclick="deleteFieldWorkerSafely('${w.id}')"
-                      class="px-3 py-2 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-xs font-bold"
-                    >
-                      ডিলিট / বাতিল
-                    </button>
-                  </div>
-                </div>
-
-                <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 pt-2 border-t border-slate-100 text-xs sm:text-sm">
-                  <div class="p-2.5 rounded-xl bg-emerald-50 border border-emerald-200">
-                    <div class="text-[11px] text-emerald-700 font-bold">আজকের কালেকশন (+)</div>
-                    <div class="text-base sm:text-lg font-bold text-emerald-950">${formatBdt(w.todayCollected)}</div>
-                  </div>
-                  <div class="p-2.5 rounded-xl bg-rose-50 border border-rose-200">
-                    <div class="text-[11px] text-rose-700 font-bold">আজকের মাইনাস (−)</div>
-                    <div class="text-base sm:text-lg font-bold text-rose-950">${formatBdt(w.todayMinus)}</div>
-                  </div>
-                  <div class="p-2.5 rounded-xl bg-amber-50 border border-amber-200">
-                    <div class="text-[11px] text-amber-700 font-bold">কালেকশন টার্গেট</div>
-                    <div class="text-base sm:text-lg font-bold text-amber-950">${formatBdt(w.todayTarget)}</div>
-                  </div>
-                  <div class="p-2.5 rounded-xl bg-indigo-50 border border-indigo-200">
-                    <div class="text-[11px] text-indigo-700 font-bold">আজকে লোন দিয়েছেন</div>
-                    <div class="text-base sm:text-lg font-bold text-indigo-950">${formatBdt(w.todayLoanDisbursed)}</div>
-                  </div>
-                </div>
-              </div>
-            `;
-          }).join('')
-        : `<div class="py-10 text-center text-sm text-slate-400">এখনো কোনো মাঠকর্মী যুক্ত করা হয়নি।</div>`;
+        `).join('')
+        : `<p class="text-xs text-slate-400">আজকের কোনো লেনদেন নেই।</p>`;
 
       openModalShell(
-        `<i data-lucide="users" class="w-5 h-5"></i> <span>মাঠকর্মী সিরিয়াল তালিকা ও আজকের হিসাব</span>`,
-        `<div class="space-y-4">${workersHtml}</div>`
+        `<i data-lucide="clipboard-list" class="w-5 h-5"></i> <span>${w.name} — আজকের হিসাব</span>`,
+        `
+        <div class="space-y-4">
+          <div class="grid grid-cols-2 gap-3">
+            <div class="p-3.5 rounded-2xl bg-emerald-50 border border-emerald-200">
+              <div class="text-xs text-emerald-700 font-bold">আজকের ক্যাশ কালেক্ট (+)</div>
+              <div class="text-xl font-bold text-emerald-950 mt-0.5">${formatBdt(w.todayCollected)}</div>
+            </div>
+            <div class="p-3.5 rounded-2xl bg-rose-50 border border-rose-200">
+              <div class="text-xs text-rose-700 font-bold">আজকের ক্যাশ মাইনাস (−)</div>
+              <div class="text-xl font-bold text-rose-950 mt-0.5">${formatBdt(w.todayMinus)}</div>
+            </div>
+          </div>
+
+          <div class="p-3.5 rounded-2xl bg-amber-50 border border-amber-200 flex flex-wrap items-center justify-between gap-2">
+            <div class="text-xs font-bold text-amber-950">হিসাব বুঝে পেলে রিপ্লেস (ছুটি) করুন</div>
+            <div class="flex items-center gap-2">
+              <button
+                type="button"
+                onclick="toggleStep1ReplaceLock('${w.id}')"
+                class="px-3 py-2 rounded-xl border text-xs font-bold flex items-center gap-1 ${isUnlocked ? 'bg-amber-400 text-slate-950 border-amber-500' : 'bg-white text-slate-700 border-slate-300'}"
+              >
+                <i data-lucide="${isUnlocked ? 'unlock' : 'lock'}" class="w-3.5 h-3.5"></i>
+                <span>${isUnlocked ? 'লক করুন' : 'আনলক'}</span>
+              </button>
+              <button
+                type="button"
+                ${isUnlocked ? `onclick="executeWorkerDayReplace('${w.id}')"` : 'disabled'}
+                class="px-4 py-2 rounded-xl text-xs font-bold shadow ${isUnlocked ? 'bg-indigo-600 hover:bg-indigo-700 text-white cursor-pointer' : 'bg-slate-200 text-slate-400 cursor-not-allowed'}"
+              >
+                রিপ্লেস (ছুটি)
+              </button>
+            </div>
+          </div>
+
+          <div class="space-y-2">
+            <h4 class="text-sm font-bold text-slate-800">কার বই থেকে কত কালেক্ট / মাইনাস হয়েছে</h4>
+            <div class="space-y-1.5">${logsHtml}</div>
+          </div>
+        </div>
+        `
       );
     }
 
-    function clearWorkerTodayAccount(workerId) {
+    function toggleStep1ReplaceLock(workerId) {
+      step1ReplaceUnlocked[workerId] = !step1ReplaceUnlocked[workerId];
+      openStep1WorkerDetailModal(workerId);
+    }
+
+    function executeWorkerDayReplace(workerId) {
       const w = appState.fieldWorkers.find(x => x.id === workerId);
       if (!w) return;
       w.todayCollected = 0;
       w.todayMinus = 0;
       w.todayLoanDisbursed = 0;
       w.todayLogs = [];
+      step1ReplaceUnlocked[workerId] = false;
       saveState(true);
-      openFieldWorkerDirectoryModal();
-      showToast(`${w.name}-এর আজকের হিসাব ক্লিয়ার করে ৳০০ করা হয়েছে!`, 'success');
+      openStep1WorkerDetailModal(workerId);
+      showToast(`${w.name}-এর আজকের হিসাব ক্লিয়ার ও রিপ্লেস সম্পন্ন হয়েছে!`, 'success');
     }
 
-    function deleteFieldWorkerSafely(workerId) {
-      const w = appState.fieldWorkers.find(x => x.id === workerId);
-      if (!w) return;
-      // Unassign members from deleted worker without touching any member money or main wallet!
-      appState.members.forEach(m => {
-        if (m.assignedWorkerId === workerId) {
-          m.assignedWorkerId = '';
-        }
-      });
-      appState.fieldWorkers = appState.fieldWorkers.filter(x => x.id !== workerId);
-      saveState(true);
-      openFieldWorkerDirectoryModal();
-      showToast(`মাঠকর্মী ${w.name} বাতিল করা হয়েছে (মেইন ওয়ালেট ও সদস্যদের হিসাব সম্পূর্ণ অক্ষত আছে)।`, 'info');
-    }
+    // =======================================================================
+    // 11. STEP 3 MEMBERS, LOCKED ADJUST/DELETE & DIGITAL/CASH TRANSACTIONS
+    // =======================================================================
+    let step3UnlockedMemberId = null;
 
-    function openSingleWorkerDetailModal(workerId) {
-      const w = appState.fieldWorkers.find(x => x.id === workerId);
-      if (!w) return;
-      const assignedMembers = appState.members.filter(m => m.assignedWorkerId === w.id);
-      const unassignedOrOtherMembers = appState.members.filter(m => m.assignedWorkerId !== w.id);
-
+    function openStep3MembersModal() {
       openModalShell(
-        `<i data-lucide="user-cog" class="w-5 h-5"></i> <span>${w.name} — কাস্টমার বণ্টন ও আজকের লেনদেন</span>`,
-        `
-        <div class="space-y-5">
-          <!-- Set Today's Collection Target -->
-          <form onsubmit="updateWorkerTarget(event, '${w.id}')" class="p-4 rounded-2xl bg-amber-50 border border-amber-200 flex flex-col sm:flex-row sm:items-end gap-3">
-            <div class="flex-1">
-              <label class="block text-xs font-bold text-amber-950 mb-1">আজকে কত টাকা কালেক্ট করার টার্গেট (৳)</label>
-              <input id="wt-input" type="number" min="0" value="${w.todayTarget}" class="w-full px-3.5 py-2 rounded-xl border border-amber-300 bg-white font-bold text-sm" />
-            </div>
-            <button type="submit" class="px-5 py-2.5 rounded-xl bg-amber-600 text-white font-bold text-xs sm:text-sm">টার্গেট সেভ</button>
-          </form>
-
-          <!-- Assign / Transfer Customer (Exclusive 1-to-1 rule: 1 customer -> 1 field worker at a time) -->
-          <div class="p-4 rounded-2xl bg-indigo-50 border border-indigo-200 space-y-3">
-            <h4 class="text-sm font-bold text-indigo-950">নতুন কাস্টমার দিন বা অন্য কর্মী থেকে ঘুরিয়ে দিন</h4>
-            <p class="text-xs text-indigo-800">একজন কাস্টমারকে একই সময়ে কেবল একজন মাঠকর্মীকেই দেওয়া যাবে। এখান থেকে নির্বাচন করলে স্বয়ংক্রিয়ভাবে এই কর্মীর অধীনে চলে আসবে।</p>
-            <div class="flex flex-col sm:flex-row gap-2">
-              <select id="assign-cust-select" class="flex-1 px-3 py-2.5 rounded-xl border border-indigo-200 bg-white text-xs sm:text-sm font-bold">
-                ${unassignedOrOtherMembers.map(m => {
-                  const prevW = appState.fieldWorkers.find(x => x.id === m.assignedWorkerId);
-                  return `<option value="${m.id}">#${toBnDigits(m.serialNo)} ${m.name} (${prevW ? 'বর্তমানে: ' + prevW.name : 'খালি আছে'})</option>`;
-                }).join('') || '<option value="">সব কাস্টমার ইতিমধ্যে এই কর্মীর অধীনে আছেন</option>'}
-              </select>
-              <button onclick="assignCustomerToWorker('${w.id}')" class="px-5 py-2.5 rounded-xl bg-indigo-600 text-white font-bold text-xs sm:text-sm shrink-0">
-                কাস্টমার যুক্ত করুন
-              </button>
-            </div>
-          </div>
-
-          <!-- List of Customers Assigned to This Worker -->
-          <div class="space-y-2">
-            <h4 class="text-sm font-bold text-slate-800">এই মাঠকর্মীর নির্ধারিত কাস্টমার লিস্ট (${toBnDigits(assignedMembers.length)} জন)</h4>
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-              ${assignedMembers.map(m => `
-                <div class="p-3 rounded-2xl bg-slate-50 border border-slate-200 flex items-center justify-between gap-2">
-                  <div class="flex items-center gap-2.5 min-w-0">
-                    <img src="${m.photo}" onerror="this.src='${makeAvatarFallback('সদস্য')}'" class="w-11 h-11 rounded-xl object-cover border shrink-0" />
-                    <div class="min-w-0">
-                      <div class="text-xs font-bold text-slate-900 truncate">#${toBnDigits(m.serialNo)} ${m.name}</div>
-                      <div class="text-[11px] text-emerald-700 font-semibold">সঞ্চয়: ${formatBdt(m.savingsBalance)}</div>
-                    </div>
-                  </div>
-                  <button onclick="unassignCustomerFromWorker('${m.id}', '${w.id}')" class="px-2.5 py-1 rounded-lg bg-rose-50 text-rose-700 text-[11px] font-bold">সরান</button>
-                </div>
-              `).join('') || '<p class="text-xs text-slate-400">কোনো কাস্টমার দেওয়া হয়নি।</p>'}
-            </div>
-          </div>
-
-          <!-- Today's Collection & Minus Logs by This Worker -->
-          <div class="space-y-2">
-            <h4 class="text-sm font-bold text-slate-800">আজকে কার কাছ থেকে কত টাকা এনেছেন / মাইনাস করেছেন</h4>
-            <div class="space-y-1.5">
-              ${(w.todayLogs || []).map(l => `
-                <div class="p-2.5 rounded-xl bg-white border border-slate-200 flex items-center justify-between text-xs">
-                  <span>#${toBnDigits(l.serialNo)} <strong>${l.memberName}</strong> • ${formatBnDateTime(l.timestamp)}</span>
-                  <strong class="${l.type === 'minus' ? 'text-rose-700' : 'text-emerald-700'}">
-                    ${l.type === 'minus' ? '−' : '+'} ${formatBdt(l.amount)}
-                  </strong>
-                </div>
-              `).join('') || '<p class="text-xs text-slate-400">আজকে এখনো কোনো কালেকশন এন্ট্রি নেই।</p>'}
-            </div>
-          </div>
-        </div>
-        `
-      );
-    }
-
-    function updateWorkerTarget(e, workerId) {
-      e.preventDefault();
-      const w = appState.fieldWorkers.find(x => x.id === workerId);
-      if (!w) return;
-      w.todayTarget = Math.max(0, Number(toEnDigits(document.getElementById('wt-input').value)) || 0);
-      saveState(true);
-      showToast('আজকের কালেকশন টার্গেট সেভ হয়েছে!', 'success');
-    }
-
-    function assignCustomerToWorker(workerId) {
-      const sel = document.getElementById('assign-cust-select');
-      const memberId = sel?.value;
-      const member = appState.members.find(m => m.id === memberId);
-      if (!member) return;
-      member.assignedWorkerId = workerId;
-      saveState(true);
-      openSingleWorkerDetailModal(workerId);
-      showToast(`${member.name}-কে এই মাঠকর্মীর অধীনে দেওয়া হয়েছে!`, 'success');
-    }
-
-    function unassignCustomerFromWorker(memberId, workerId) {
-      const member = appState.members.find(m => m.id === memberId);
-      if (!member) return;
-      member.assignedWorkerId = '';
-      saveState(true);
-      openSingleWorkerDetailModal(workerId);
-      showToast('কাস্টমারকে তালিকা থেকে সরানো হয়েছে।', 'info');
-    }
-
-    // =========================================================================
-    // 11. ADMIN MEMBER CREATION, DIRECTORY, LEDGER & APPROVALS
-    // =========================================================================
-    function openAdminSummaryBreakdownModal() {
-      const sum = getMarketSummary();
-      openModalShell(
-        `<i data-lucide="bar-chart-3" class="w-5 h-5"></i> <span>মার্কেট ও আজকের বিস্তারিত হিসাব</span>`,
+        `<i data-lucide="users" class="w-5 h-5"></i> <span>সদস্য তালিকা ও সার্চ</span>`,
         `
         <div class="space-y-4">
-          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
-            <div class="p-3.5 rounded-2xl bg-rose-50 border border-rose-200">
-              <div class="text-xs text-rose-700 font-bold">মার্কেটে মোট লোন বাকি</div>
-              <div class="text-lg font-bold text-rose-950 mt-1">${formatBdt(sum.totalLoanDue)}</div>
-            </div>
-            <div class="p-3.5 rounded-2xl bg-emerald-50 border border-emerald-200">
-              <div class="text-xs text-emerald-700 font-bold">আজকের মোট জমা</div>
-              <div class="text-lg font-bold text-emerald-950 mt-1">${formatBdt(sum.todayCollected)}</div>
-            </div>
-            <div class="p-3.5 rounded-2xl bg-amber-50 border border-amber-200">
-              <div class="text-xs text-amber-700 font-bold">আজকের লোন গেছে</div>
-              <div class="text-lg font-bold text-amber-950 mt-1">${formatBdt(sum.todayLoanDisbursed)}</div>
-            </div>
-            <div class="p-3.5 rounded-2xl bg-indigo-50 border border-indigo-200">
-              <div class="text-xs text-indigo-700 font-bold">মার্কেটে মোট পাওনা</div>
-              <div class="text-lg font-bold text-indigo-950 mt-1">${formatBdt(sum.marketNetDue)}</div>
-            </div>
-          </div>
-          <div class="overflow-x-auto rounded-2xl border border-slate-200">
-            <table class="w-full text-left border-collapse text-xs">
-              <thead class="bg-slate-100 text-slate-700">
-                <tr>
-                  <th class="py-2.5 px-3">সিরিয়াল</th>
-                  <th class="py-2.5 px-3">নাম</th>
-                  <th class="py-2.5 px-3 text-right">সঞ্চয়</th>
-                  <th class="py-2.5 px-3 text-right">লোন বাকি</th>
-                  <th class="py-2.5 px-3 text-right">নেট পাওনা</th>
-                </tr>
-              </thead>
-              <tbody>
-                ${appState.members.map(m => `
-                  <tr class="border-b border-slate-100">
-                    <td class="py-2 px-3 font-bold">#${toBnDigits(m.serialNo)}</td>
-                    <td class="py-2 px-3 font-semibold">${m.name}</td>
-                    <td class="py-2 px-3 text-right font-bold text-emerald-700">${formatBdt(m.savingsBalance)}</td>
-                    <td class="py-2 px-3 text-right font-bold text-rose-700">${formatBdt(m.loanRemaining)}</td>
-                    <td class="py-2 px-3 text-right font-bold text-indigo-700">${formatBdt(m.loanRemaining - m.savingsBalance)}</td>
-                  </tr>
-                `).join('') || '<tr><td colspan="5" class="py-6 text-center text-slate-400">কোনো সদস্য নেই</td></tr>'}
-              </tbody>
-            </table>
-          </div>
-        </div>
-        `
-      );
-    }
-
-    function openCreateMemberModal() {
-      const nextSerial = String(101 + appState.members.length);
-      openModalShell(
-        `<i data-lucide="user-plus" class="w-5 h-5"></i> <span>নতুন সদস্য অ্যাকাউন্ট তৈরি</span>`,
-        `
-        <form onsubmit="submitCreateMember(event)" class="space-y-4">
-          <div class="p-4 rounded-2xl bg-sky-50 border border-sky-200 space-y-3">
-            <h4 class="font-bold text-sky-950 text-sm">১. সদস্যের তথ্য ও ছবি</h4>
-            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-              <div>
-                <label class="block text-xs font-bold mb-1">সিরিয়াল নম্বর *</label>
-                <input id="cm-serial" type="text" required value="${nextSerial}" class="w-full px-3 py-2 rounded-xl border bg-white text-sm font-bold" />
-              </div>
-              <div>
-                <label class="block text-xs font-bold mb-1">সদস্যের নাম *</label>
-                <input id="cm-name" type="text" required placeholder="পূর্ণ নাম" class="w-full px-3 py-2 rounded-xl border bg-white text-sm" />
-              </div>
-              <div>
-                <label class="block text-xs font-bold mb-1">ফোন নম্বর *</label>
-                <input id="cm-phone" type="text" required placeholder="017XXXXXXXX" class="w-full px-3 py-2 rounded-xl border bg-white text-sm" />
-              </div>
-            </div>
-            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-              <div>
-                <label class="block text-xs font-bold mb-1">এনআইডি নম্বর</label>
-                <input id="cm-nid" type="text" placeholder="এনআইডি নম্বর" class="w-full px-3 py-2 rounded-xl border bg-white text-sm" />
-              </div>
-              <div>
-                <label class="block text-xs font-bold mb-1">সদস্যের ছবি</label>
-                <input id="cm-photo" type="file" accept="image/*" class="w-full text-xs" />
-              </div>
-              <div>
-                <label class="block text-xs font-bold mb-1">মাঠকর্মী নির্ধারণ (ঐচ্ছিক)</label>
-                <select id="cm-worker" class="w-full px-3 py-2 rounded-xl border bg-white text-xs font-bold">
-                  <option value="">-- নির্বাচন করুন --</option>
-                  ${appState.fieldWorkers.map(w => `<option value="${w.id}">${w.name} (${toBnDigits(w.phone)})</option>`).join('')}
-                </select>
-              </div>
-            </div>
-            <div class="grid grid-cols-2 gap-3">
-              <div>
-                <label class="block text-xs font-bold mb-1">এনআইডি সামনে</label>
-                <input id="cm-nid-front" type="file" accept="image/*" class="w-full text-xs" />
-              </div>
-              <div>
-                <label class="block text-xs font-bold mb-1">এনআইডি পেছনে</label>
-                <input id="cm-nid-back" type="file" accept="image/*" class="w-full text-xs" />
-              </div>
-            </div>
-          </div>
-
-          <div class="p-4 rounded-2xl bg-teal-50 border border-teal-200 space-y-3">
-            <h4 class="font-bold text-teal-950 text-sm">২. গ্যারান্টার ও নমিনির তথ্য</h4>
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              <input id="cm-g-name" type="text" required placeholder="গ্যারান্টারের নাম *" class="px-3 py-2 rounded-xl border bg-white text-sm" />
-              <input id="cm-g-phone" type="text" required placeholder="গ্যারান্টারের ফোন *" class="px-3 py-2 rounded-xl border bg-white text-sm" />
-              <input id="cm-n-name" type="text" required placeholder="নমিনির নাম *" class="px-3 py-2 rounded-xl border bg-white text-sm" />
-              <input id="cm-n-phone" type="text" placeholder="নমিনির ফোন" class="px-3 py-2 rounded-xl border bg-white text-sm" />
-            </div>
-          </div>
-
-          <div class="p-4 rounded-2xl bg-amber-50 border border-amber-200 space-y-3">
-            <h4 class="font-bold text-amber-950 text-sm">৩. প্রাথমিক সঞ্চয় ও লোন হিসাব</h4>
-            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
-              <div>
-                <label class="block text-xs font-bold mb-1">শুরুর সঞ্চয় (৳)</label>
-                <input id="cm-sav" type="number" min="0" value="0" class="w-full px-3 py-2 rounded-xl border bg-white text-sm font-bold" />
-              </div>
-              <div>
-                <label class="block text-xs font-bold mb-1">দৈনিক সঞ্চয় (৳)</label>
-                <input id="cm-dsav" type="number" min="0" value="100" class="w-full px-3 py-2 rounded-xl border bg-white text-sm font-bold" />
-              </div>
-              <div>
-                <label class="block text-xs font-bold mb-1">লোন পরিমাণ (৳)</label>
-                <input id="cm-loan" type="number" min="0" value="0" class="w-full px-3 py-2 rounded-xl border bg-white text-sm font-bold" />
-              </div>
-              <div>
-                <label class="block text-xs font-bold mb-1">দৈনিক কিস্তি (৳)</label>
-                <input id="cm-dloan" type="number" min="0" value="0" class="w-full px-3 py-2 rounded-xl border bg-white text-sm font-bold" />
-              </div>
-            </div>
-          </div>
-
-          <button type="submit" class="w-full py-3 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm shadow">
-            সদস্য অ্যাকাউন্ট সংরক্ষণ করুন
-          </button>
-        </form>
-        `
-      );
-    }
-
-    async function submitCreateMember(e) {
-      e.preventDefault();
-      const serialNo = toEnDigits(document.getElementById('cm-serial').value).trim();
-      const name = document.getElementById('cm-name').value.trim();
-      const phone = toEnDigits(document.getElementById('cm-phone').value).trim();
-      const nidNumber = toEnDigits(document.getElementById('cm-nid').value).trim();
-
-      if (appState.members.some(m => m.serialNo === serialNo || m.phone === phone)) {
-        showToast('এই সিরিয়াল বা ফোন নম্বর ইতিমধ্যে ব্যবহৃত হয়েছে।', 'error');
-        return;
-      }
-
-      const photo = (await readImageFile(document.getElementById('cm-photo'))) || makeAvatarFallback(name, '2563eb');
-      const nidFront = (await readImageFile(document.getElementById('cm-nid-front'))) || makeNidFallback('NID Front');
-      const nidBack = (await readImageFile(document.getElementById('cm-nid-back'))) || makeNidFallback('NID Back');
-
-      const savingsBalance = Math.max(0, Number(toEnDigits(document.getElementById('cm-sav').value)) || 0);
-      const dailySavingsInstallment = Math.max(0, Number(toEnDigits(document.getElementById('cm-dsav').value)) || 0);
-      const loanTaken = Math.max(0, Number(toEnDigits(document.getElementById('cm-loan').value)) || 0);
-      const dailyLoanInstallment = Math.max(0, Number(toEnDigits(document.getElementById('cm-dloan').value)) || 0);
-
-      const now = Date.now();
-      const txs = [];
-      if (savingsBalance > 0) {
-        txs.push({
-          id: 'tx-' + now + '-s',
-          timestamp: now,
-          dateStr: todayISO(),
-          type: 'savings_deposit',
-          label: 'প্রাথমিক সঞ্চয় জমা',
-          amount: savingsBalance,
-          savingsAfter: savingsBalance,
-          loanAfter: loanTaken
-        });
-      }
-      if (loanTaken > 0) {
-        txs.push({
-          id: 'tx-' + now + '-l',
-          timestamp: now + 1,
-          dateStr: todayISO(),
-          type: 'loan_disburse',
-          label: 'লোন বিতরণ',
-          amount: loanTaken,
-          savingsAfter: savingsBalance,
-          loanAfter: loanTaken
-        });
-      }
-
-      appState.members.push({
-        id: 'm-' + now,
-        serialNo,
-        name,
-        phone,
-        photo,
-        nidNumber,
-        nidFront,
-        nidBack,
-        assignedWorkerId: document.getElementById('cm-worker').value || '',
-        guarantor: {
-          name: document.getElementById('cm-g-name').value.trim(),
-          phone: toEnDigits(document.getElementById('cm-g-phone').value).trim()
-        },
-        nominee: {
-          name: document.getElementById('cm-n-name').value.trim(),
-          phone: toEnDigits(document.getElementById('cm-n-phone').value).trim()
-        },
-        savingsBalance,
-        dailySavingsInstallment,
-        loanTaken,
-        loanRemaining: loanTaken,
-        dailyLoanInstallment,
-        transactions: txs
-      });
-
-      saveState(true);
-      closeAppModal();
-      showToast(`সদস্য #${toBnDigits(serialNo)} (${name}) তৈরি হয়েছে!`, 'success');
-    }
-
-    function openAdminMemberDirectoryModal() {
-      openModalShell(
-        `<i data-lucide="users" class="w-5 h-5"></i> <span>সদস্য তালিকা, সার্চ ও লেনদেন ক্যালকুলেটর</span>`,
-        `
-        <div class="space-y-4">
-          <div class="p-4 rounded-2xl bg-amber-50 border border-amber-200 space-y-3">
-            <h4 class="text-sm font-bold text-amber-950">অ্যাডমিন সরাসরি লেনদেন (প্লাস সাথে সাথে যোগ হবে, মাইনাসে কাস্টমার Approve লাগবে)</h4>
-            <form onsubmit="submitAdminDirectMemberTx(event)" class="grid grid-cols-1 sm:grid-cols-4 gap-2.5">
-              <select id="adm-tx-member" class="px-3 py-2 rounded-xl border bg-white text-xs font-bold">
-                ${appState.members.map(m => `<option value="${m.id}">#${toBnDigits(m.serialNo)} ${m.name}</option>`).join('') || '<option value="">সদস্য নেই</option>'}
-              </select>
-              <select id="adm-tx-type" class="px-3 py-2 rounded-xl border bg-white text-xs font-bold">
-                <option value="savings_deposit">সঞ্চয় জমা (+)</option>
-                <option value="loan_repay">লোন কিস্তি আদায় (+)</option>
-                <option value="loan_disburse">নতুন লোন বিতরণ</option>
-                <option value="savings_withdraw">সঞ্চয় মাইনাস (− কাস্টমার Approve)</option>
-              </select>
-              <input id="adm-tx-amt" type="number" min="1" required placeholder="টাকার পরিমাণ" class="px-3 py-2 rounded-xl border bg-white text-xs font-bold" />
-              <button type="submit" class="px-4 py-2 rounded-xl bg-emerald-600 text-white font-bold text-xs shadow">সম্পন্ন করুন</button>
-            </form>
-          </div>
-
           <input
-            id="adm-dir-search"
+            id="s3-member-search"
             type="text"
-            oninput="renderAdminDirMembers()"
-            placeholder="সিরিয়াল, নাম বা ফোন নম্বর লিখে সার্চ করুন..."
+            oninput="renderStep3MembersList()"
+            placeholder="সিরিয়াল, নাম বা ফোন নম্বর সার্চ করুন..."
             class="w-full px-4 py-2.5 rounded-2xl border border-slate-200 bg-slate-50 text-sm font-semibold"
           />
-          <div id="adm-dir-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+          <div id="s3-members-list" class="space-y-3"></div>
         </div>
         `
       );
-      renderAdminDirMembers();
+      renderStep3MembersList();
     }
 
-    function renderAdminDirMembers() {
-      const grid = document.getElementById('adm-dir-grid');
-      if (!grid) return;
-      const q = toEnDigits((document.getElementById('adm-dir-search')?.value || '').trim()).toLowerCase();
+    function renderStep3MembersList() {
+      const box = document.getElementById('s3-members-list');
+      if (!box) return;
+      const q = toEnDigits((document.getElementById('s3-member-search')?.value || '').trim()).toLowerCase();
       const list = appState.members.filter(m =>
         !q || String(m.serialNo).includes(q) || String(m.name).toLowerCase().includes(q) || String(m.phone).includes(q)
       );
-      grid.innerHTML = list.map(m => `
-        <div class="p-3.5 rounded-2xl bg-white border border-slate-200 flex items-center gap-3">
-          <img src="${m.photo}" onerror="this.src='${makeAvatarFallback('সদস্য')}'" class="w-14 h-14 rounded-2xl object-cover border shrink-0" />
-          <div class="min-w-0 flex-1">
-            <div class="text-xs font-bold text-indigo-700">#${toBnDigits(m.serialNo)} • ${toBnDigits(m.phone)}</div>
-            <div class="text-sm font-bold text-slate-900 truncate">${m.name}</div>
-            <div class="flex gap-3 text-xs mt-0.5">
-              <span class="text-emerald-700 font-bold">সঞ্চয়: ${formatBdt(m.savingsBalance)}</span>
-              <span class="text-rose-700 font-bold">লোন বাকি: ${formatBdt(m.loanRemaining)}</span>
-            </div>
-          </div>
-        </div>
-      `).join('') || `<div class="col-span-full py-6 text-center text-xs text-slate-400">কোনো সদস্য পাওয়া যায়নি।</div>`;
-    }
 
-    function submitAdminDirectMemberTx(e) {
-      e.preventDefault();
-      const memberId = document.getElementById('adm-tx-member').value;
-      const member = appState.members.find(m => m.id === memberId);
-      if (!member) return;
-      const type = document.getElementById('adm-tx-type').value;
-      const amount = Number(toEnDigits(document.getElementById('adm-tx-amt').value));
-      if (!amount || amount <= 0) return;
-
-      if (type === 'savings_withdraw') {
-        if (amount > member.savingsBalance) {
-          showToast('সঞ্চয় স্থিতি পর্যাপ্ত নয়।', 'error');
-          return;
-        }
-        appState.pendingApprovals.push({
-          id: 'apr-' + Date.now(),
-          memberId: member.id,
-          workerId: '',
-          initiatedByName: 'অ্যাডমিন প্যানেল',
-          amount,
-          note: 'অ্যাডমিন প্যানেল থেকে সঞ্চয় মাইনাস অনুরোধ',
-          createdAt: Date.now(),
-          status: 'pending'
-        });
-        saveState(true);
-        showToast('সদস্যের অ্যাকাউন্টে Approve রিকোয়েস্ট পাঠানো হয়েছে। সদস্য Approve করলেই মাইনাস হবে।', 'warning');
+      if (!list.length) {
+        box.innerHTML = `<div class="py-8 text-center text-sm text-slate-400">কোনো সদস্য পাওয়া যায়নি</div>`;
         return;
       }
 
-      if (type === 'savings_deposit') {
-        member.savingsBalance += amount;
-        member.transactions.push({
-          id: 'tx-' + Date.now(),
-          timestamp: Date.now(),
-          dateStr: todayISO(),
-          type: 'savings_deposit',
-          label: 'সঞ্চয় জমা (অ্যাডমিন)',
-          amount,
-          savingsAfter: member.savingsBalance,
-          loanAfter: member.loanRemaining
-        });
-      } else if (type === 'loan_repay') {
-        member.loanRemaining = Math.max(0, member.loanRemaining - amount);
-        member.transactions.push({
-          id: 'tx-' + Date.now(),
-          timestamp: Date.now(),
-          dateStr: todayISO(),
-          type: 'loan_repay',
-          label: 'লোন কিস্তি আদায় (অ্যাডমিন)',
-          amount,
-          savingsAfter: member.savingsBalance,
-          loanAfter: member.loanRemaining
-        });
-      } else if (type === 'loan_disburse') {
-        member.loanTaken += amount;
-        member.loanRemaining += amount;
-        member.transactions.push({
-          id: 'tx-' + Date.now(),
-          timestamp: Date.now(),
-          dateStr: todayISO(),
-          type: 'loan_disburse',
-          label: 'নতুন লোন বিতরণ (অ্যাডমিন)',
-          amount,
-          savingsAfter: member.savingsBalance,
-          loanAfter: member.loanRemaining
-        });
+      box.innerHTML = list.map(m => {
+        const unlocked = step3UnlockedMemberId === m.id;
+        const paidLoan = Math.max(0, (Number(m.loanTaken) || 0) - (Number(m.loanRemaining) || 0));
+        return `
+          <div class="rounded-2xl bg-white border-2 ${unlocked ? 'border-amber-400' : 'border-slate-200'} p-4 space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex items-center gap-3">
+                <img src="${m.photo}" onerror="this.src='${makeAvatarFallback('সদস্য')}'" class="w-14 h-14 rounded-2xl object-cover border shrink-0" />
+                <div>
+                  <span class="px-2 py-0.5 rounded-full bg-indigo-100 text-indigo-800 text-xs font-bold">#${toBnDigits(m.serialNo)}</span>
+                  <span class="text-xs text-slate-500 ml-1">${toBnDigits(m.phone)}</span>
+                  <div class="text-base font-bold text-slate-900">${m.name}</div>
+                </div>
+              </div>
+
+              <div class="flex items-center gap-2">
+                <button
+                  type="button"
+                  onclick="toggleStep3MemberLock('${m.id}')"
+                  class="px-3 py-2 rounded-xl border text-xs font-bold flex items-center gap-1 ${unlocked ? 'bg-amber-400 text-slate-950 border-amber-500' : 'bg-slate-100 text-slate-700 border-slate-200'}"
+                >
+                  <i data-lucide="${unlocked ? 'unlock' : 'lock'}" class="w-3.5 h-3.5"></i>
+                  <span>${unlocked ? 'লক করুন' : 'আনলক'}</span>
+                </button>
+                <button
+                  type="button"
+                  ${unlocked ? `onclick="requestDeleteWithMasterPass('member', '${m.id}')"` : 'disabled'}
+                  class="px-3 py-2 rounded-xl text-xs font-bold ${unlocked ? 'bg-rose-600 text-white cursor-pointer' : 'bg-slate-100 text-slate-400 cursor-not-allowed'}"
+                >
+                  ডিলিট
+                </button>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs">
+              <div class="p-2 rounded-xl bg-amber-50 border border-amber-100">লোন নিয়েছেন: <strong>${formatBdt(m.loanTaken)}</strong></div>
+              <div class="p-2 rounded-xl bg-sky-50 border border-sky-100">লোন পরিশোধ: <strong>${formatBdt(paidLoan)}</strong></div>
+              <div class="p-2 rounded-xl bg-emerald-50 border border-emerald-100">সঞ্চয়: <strong>${formatBdt(m.savingsBalance)}</strong></div>
+              <div class="p-2 rounded-xl bg-rose-50 border border-rose-100">বাকি আছে: <strong>${formatBdt(m.loanRemaining)}</strong></div>
+            </div>
+
+            ${unlocked ? `
+              <form onsubmit="submitStep3UnlockedAdjust(event, '${m.id}')" class="pt-2 border-t border-slate-100 grid grid-cols-1 sm:grid-cols-3 gap-2">
+                <select id="s3-adj-type-${m.id}" class="px-3 py-2 rounded-xl border text-xs font-bold bg-slate-50">
+                  <option value="savings_plus">সঞ্চয় জমা (+)</option>
+                  <option value="savings_minus">সঞ্চয় মাইনাস (−)</option>
+                  <option value="loan_repay">লোন জমা (+)</option>
+                  <option value="loan_disburse">নতুন লোন (+)</option>
+                </select>
+                <input id="s3-adj-amt-${m.id}" type="number" min="1" required placeholder="টাকার পরিমাণ" class="px-3 py-2 rounded-xl border text-xs font-bold" />
+                <button type="submit" class="px-4 py-2 rounded-xl bg-indigo-600 text-white text-xs font-bold">আপডেট করুন</button>
+              </form>
+            ` : ''}
+          </div>
+        `;
+      }).join('');
+      lucide.createIcons();
+    }
+
+    function toggleStep3MemberLock(memberId) {
+      step3UnlockedMemberId = step3UnlockedMemberId === memberId ? null : memberId;
+      renderStep3MembersList();
+    }
+
+    function submitStep3UnlockedAdjust(e, memberId) {
+      e.preventDefault();
+      const m = appState.members.find(x => x.id === memberId);
+      if (!m) return;
+      const mode = document.getElementById(`s3-adj-type-${memberId}`).value;
+      const amt = Number(toEnDigits(document.getElementById(`s3-adj-amt-${memberId}`).value));
+      if (!amt || amt <= 0) return;
+
+      if (mode === 'savings_plus') {
+        m.savingsBalance += amt;
+        m.transactions.push({ id: 'tx-' + Date.now(), timestamp: Date.now(), dateStr: todayISO(), type: 'savings_deposit', label: 'সঞ্চয় জমা', amount: amt, savingsAfter: m.savingsBalance, loanAfter: m.loanRemaining });
+      } else if (mode === 'savings_minus') {
+        m.savingsBalance = Math.max(0, m.savingsBalance - amt);
+        m.transactions.push({ id: 'tx-' + Date.now(), timestamp: Date.now(), dateStr: todayISO(), type: 'savings_withdraw', label: 'সঞ্চয় মাইনাস', amount: amt, savingsAfter: m.savingsBalance, loanAfter: m.loanRemaining });
+      } else if (mode === 'loan_repay') {
+        m.loanRemaining = Math.max(0, m.loanRemaining - amt);
+        m.transactions.push({ id: 'tx-' + Date.now(), timestamp: Date.now(), dateStr: todayISO(), type: 'loan_repay', label: 'লোন জমা', amount: amt, savingsAfter: m.savingsBalance, loanAfter: m.loanRemaining });
+      } else if (mode === 'loan_disburse') {
+        m.loanTaken += amt;
+        m.loanRemaining += amt;
+        m.transactions.push({ id: 'tx-' + Date.now(), timestamp: Date.now(), dateStr: todayISO(), type: 'loan_disburse', label: 'লোন বিতরণ', amount: amt, savingsAfter: m.savingsBalance, loanAfter: m.loanRemaining });
       }
 
       saveState(true);
-      renderAdminDirMembers();
-      document.getElementById('adm-tx-amt').value = '';
-      showToast('লেনদেন সফলভাবে সম্পন্ন হয়েছে!', 'success');
+      renderStep3MembersList();
+      showToast('হিসাব আপডেট হয়েছে!', 'success');
     }
 
-    function openAdminPaymentRequestsModal() {
+    function openStep3PaymentsAndCashModal() {
       const reqs = [...appState.paymentRequests].reverse();
       openModalShell(
-        `<i data-lucide="receipt" class="w-5 h-5"></i> <span>ইউজার পেমেন্ট রিকোয়েস্ট</span>`,
+        `<i data-lucide="wallet-cards" class="w-5 h-5"></i> <span>ডিজিটাল ও ক্যাশ লেনদেন</span>`,
         `
-        <div class="space-y-3">
-          ${reqs.map(r => `
-            <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-              <div class="space-y-1 text-xs sm:text-sm">
-                <div class="font-bold text-slate-900">#${toBnDigits(r.serialNo)} ${r.memberName} • <span class="text-pink-700">${r.method}</span></div>
-                <div>প্রেরক: <strong>${toBnDigits(r.senderNumber)}</strong> • পরিমাণ: <strong class="text-emerald-700">${formatBdt(r.amount)}</strong></div>
-                <div class="text-xs text-slate-500">${formatBnDateTime(r.createdAt)}</div>
+        <div class="space-y-5">
+          <div class="p-4 rounded-2xl bg-emerald-50 border border-emerald-200 space-y-3">
+            <h4 class="text-sm font-bold text-emerald-950">সরাসরি ক্যাশ বা ডিজিটাল লেনদেন যুক্ত/মাইনাস</h4>
+            <form onsubmit="submitStep3ManualLedger(event)" class="grid grid-cols-1 sm:grid-cols-4 gap-2.5">
+              <select id="s3-m-sel" class="px-3 py-2 rounded-xl border bg-white text-xs font-bold">
+                ${appState.members.map(m => `<option value="${m.id}">#${toBnDigits(m.serialNo)} ${m.name}</option>`).join('') || '<option value="">সদস্য নেই</option>'}
+              </select>
+              <select id="s3-m-cat" class="px-3 py-2 rounded-xl border bg-white text-xs font-bold">
+                <option value="savings_deposit">সঞ্চয় জমা (+)</option>
+                <option value="savings_withdraw">সঞ্চয় মাইনাস (−)</option>
+                <option value="loan_repay">লোন জমা (+)</option>
+                <option value="loan_disburse">লোন বিতরণ</option>
+              </select>
+              <input id="s3-m-amt" type="number" min="1" required placeholder="টাকার পরিমাণ" class="px-3 py-2 rounded-xl border bg-white text-xs font-bold" />
+              <button type="submit" class="px-4 py-2 rounded-xl bg-emerald-600 text-white text-xs font-bold">সাবমিট</button>
+            </form>
+          </div>
+
+          <div class="space-y-2.5">
+            <h4 class="text-sm font-bold text-slate-800">ইউজার পেমেন্ট রিকোয়েস্ট (বিকাশ / নগদ / ক্যাশ)</h4>
+            ${reqs.map(r => `
+              <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div class="text-xs space-y-0.5">
+                  <div class="font-bold text-slate-900">#${toBnDigits(r.serialNo)} ${r.memberName} • <span class="text-pink-700">${r.method}</span> (${r.targetType === 'loan_repay' ? 'লোন' : 'সঞ্চয়'})</div>
+                  <div>প্রেরক: <strong>${toBnDigits(r.senderNumber)}</strong> • পরিমাণ: <strong class="text-emerald-700">${formatBdt(r.amount)}</strong></div>
+                  <div class="text-slate-500">${formatBnDateTime(r.createdAt)}</div>
+                </div>
+                <div class="flex items-center gap-2">
+                  <img src="${r.screenshot}" class="w-14 h-14 rounded-xl object-cover border" />
+                  ${r.status === 'pending' ? `
+                    <button onclick="decidePaymentReq('${r.id}', true)" class="px-3 py-2 rounded-xl bg-emerald-600 text-white text-xs font-bold">Approve</button>
+                    <button onclick="decidePaymentReq('${r.id}', false)" class="px-3 py-2 rounded-xl bg-rose-100 text-rose-700 text-xs font-bold">বাতিল</button>
+                  ` : `<span class="px-2.5 py-1 rounded-full text-xs font-bold ${r.status === 'approved' ? 'bg-emerald-100 text-emerald-800' : 'bg-rose-100 text-rose-800'}">${r.status === 'approved' ? 'অনুমোদিত' : 'বাতিল'}</span>`}
+                </div>
               </div>
-              <div class="flex items-center gap-2">
-                <img src="${r.screenshot}" class="w-16 h-16 rounded-xl object-cover border" />
-                ${r.status === 'pending' ? `
-                  <button onclick="decidePaymentReq('${r.id}', true)" class="px-3.5 py-2 rounded-xl bg-emerald-600 text-white text-xs font-bold">অনুমোদন</button>
-                  <button onclick="decidePaymentReq('${r.id}', false)" class="px-3 py-2 rounded-xl bg-rose-100 text-rose-700 text-xs font-bold">বাতিল</button>
-                ` : `<span class="px-2.5 py-1 rounded-full text-xs font-bold ${r.status === 'approved' ? 'bg-emerald-100 text-emerald-800' : 'bg-rose-100 text-rose-800'}">${r.status === 'approved' ? 'অনুমোদিত' : 'বাতিল'}</span>`}
-              </div>
-            </div>
-          `).join('') || '<p class="py-8 text-center text-sm text-slate-400">কোনো পেমেন্ট রিকোয়েস্ট নেই।</p>'}
+            `).join('') || '<p class="py-6 text-center text-xs text-slate-400">কোনো রিকোয়েস্ট নেই</p>'}
+          </div>
         </div>
         `
       );
+    }
+
+    function submitStep3ManualLedger(e) {
+      e.preventDefault();
+      const m = appState.members.find(x => x.id === document.getElementById('s3-m-sel').value);
+      if (!m) return;
+      const cat = document.getElementById('s3-m-cat').value;
+      const amt = Number(toEnDigits(document.getElementById('s3-m-amt').value));
+      if (!amt || amt <= 0) return;
+
+      if (cat === 'savings_deposit') {
+        m.savingsBalance += amt;
+        m.transactions.push({ id: 'tx-' + Date.now(), timestamp: Date.now(), dateStr: todayISO(), type: 'savings_deposit', label: 'সঞ্চয় জমা', amount: amt, savingsAfter: m.savingsBalance, loanAfter: m.loanRemaining });
+      } else if (cat === 'savings_withdraw') {
+        m.savingsBalance = Math.max(0, m.savingsBalance - amt);
+        m.transactions.push({ id: 'tx-' + Date.now(), timestamp: Date.now(), dateStr: todayISO(), type: 'savings_withdraw', label: 'সঞ্চয় মাইনাস', amount: amt, savingsAfter: m.savingsBalance, loanAfter: m.loanRemaining });
+      } else if (cat === 'loan_repay') {
+        m.loanRemaining = Math.max(0, m.loanRemaining - amt);
+        m.transactions.push({ id: 'tx-' + Date.now(), timestamp: Date.now(), dateStr: todayISO(), type: 'loan_repay', label: 'লোন জমা', amount: amt, savingsAfter: m.savingsBalance, loanAfter: m.loanRemaining });
+      } else if (cat === 'loan_disburse') {
+        m.loanTaken += amt;
+        m.loanRemaining += amt;
+        m.transactions.push({ id: 'tx-' + Date.now(), timestamp: Date.now(), dateStr: todayISO(), type: 'loan_disburse', label: 'লোন বিতরণ', amount: amt, savingsAfter: m.savingsBalance, loanAfter: m.loanRemaining });
+      }
+      saveState(true);
+      openStep3PaymentsAndCashModal();
+      showToast('লেনদেন সম্পন্ন হয়েছে!', 'success');
     }
 
     function decidePaymentReq(reqId, approve) {
@@ -2575,8 +2093,468 @@
         r.status = 'rejected';
       }
       saveState(true);
-      openAdminPaymentRequestsModal();
-      showToast(approve ? 'পেমেন্ট অনুমোদিত হয়েছে!' : 'রিকোয়েস্ট বাতিল হয়েছে।', 'info');
+      openStep3PaymentsAndCashModal();
+      showToast(approve ? 'পেমেন্ট অনুমোদিত হয়েছে!' : 'বাতিল হয়েছে', 'info');
+    }
+
+    // =======================================================================
+    // 12. STEP 4 REGISTRATIONS, COMMITTEE, SALARY LEDGER & MASTER DELETE VAULT
+    // =======================================================================
+    let step4UnlockedIds = {};
+
+    function openFieldWorkerRegisterModal() {
+      openModalShell(
+        `<i data-lucide="user-plus" class="w-5 h-5"></i> <span>মাঠকর্মী রেজিস্ট্রেশন</span>`,
+        `
+        <form onsubmit="submitFieldWorkerRegistration(event)" class="space-y-4">
+          <div class="p-4 rounded-2xl bg-teal-50/70 border border-teal-200 space-y-3">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label class="block text-xs font-bold mb-1">নাম *</label>
+                <input id="fw-name" type="text" required placeholder="পূর্ণ নাম" class="w-full px-3 py-2 rounded-xl border bg-white text-sm" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold mb-1">ফোন নম্বর *</label>
+                <input id="fw-phone" type="text" required placeholder="017XXXXXXXX" class="w-full px-3 py-2 rounded-xl border bg-white text-sm" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold mb-1">ঠিকানা *</label>
+                <input id="fw-addr" type="text" required placeholder="বর্তমান ঠিকানা" class="w-full px-3 py-2 rounded-xl border bg-white text-sm" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold mb-1">মাসিক স্যালারি (৳) *</label>
+                <input id="fw-salary" type="number" min="0" required placeholder="12000" class="w-full px-3 py-2 rounded-xl border bg-white text-sm font-bold" />
+              </div>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <div>
+                <label class="block text-xs font-bold mb-1">এনআইডি নম্বর *</label>
+                <input id="fw-nid" type="text" required placeholder="NID নম্বর" class="w-full px-3 py-2 rounded-xl border bg-white text-sm" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold mb-1">ছবি *</label>
+                <input id="fw-photo" type="file" accept="image/*" required class="w-full text-xs" />
+                <img id="fw-photo-prev" class="hidden mt-1.5 w-14 h-14 rounded-xl object-cover border" />
+              </div>
+              <div class="grid grid-cols-2 gap-1.5">
+                <div>
+                  <label class="block text-[11px] font-bold mb-1">এনআইডি সামনে *</label>
+                  <input id="fw-nid-front" type="file" accept="image/*" required class="w-full text-[11px]" />
+                </div>
+                <div>
+                  <label class="block text-[11px] font-bold mb-1">এনআইডি পেছনে *</label>
+                  <input id="fw-nid-back" type="file" accept="image/*" required class="w-full text-[11px]" />
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="p-4 rounded-2xl bg-indigo-50/70 border border-indigo-200 space-y-3">
+            <h4 class="font-bold text-indigo-900 text-sm">গ্যারান্টারের তথ্য ও ডকুমেন্ট</h4>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <input id="fwg-name" type="text" required placeholder="গ্যারান্টারের নাম *" class="px-3 py-2 rounded-xl border bg-white text-sm" />
+              <input id="fwg-phone" type="text" required placeholder="গ্যারান্টারের ফোন *" class="px-3 py-2 rounded-xl border bg-white text-sm" />
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <div>
+                <label class="block text-xs font-bold mb-1">গ্যারান্টারের ছবি *</label>
+                <input id="fwg-photo" type="file" accept="image/*" required class="w-full text-xs" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold mb-1">গ্যারান্টার এনআইডি সামনে *</label>
+                <input id="fwg-nid-front" type="file" accept="image/*" required class="w-full text-xs" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold mb-1">গ্যারান্টার এনআইডি পেছনে *</label>
+                <input id="fwg-nid-back" type="file" accept="image/*" required class="w-full text-xs" />
+              </div>
+            </div>
+          </div>
+
+          <button type="submit" class="w-full py-3 rounded-2xl bg-teal-600 hover:bg-teal-700 text-white font-bold text-sm shadow">
+            রেজিস্ট্রেশন সম্পন্ন করুন
+          </button>
+        </form>
+        `
+      );
+      bindImagePreview('fw-photo', 'fw-photo-prev');
+    }
+
+    async function submitFieldWorkerRegistration(e) {
+      e.preventDefault();
+      const name = document.getElementById('fw-name').value.trim();
+      const phone = toEnDigits(document.getElementById('fw-phone').value).trim();
+      const address = document.getElementById('fw-addr').value.trim();
+      const monthlySalary = Math.max(0, Number(toEnDigits(document.getElementById('fw-salary').value)) || 0);
+      const nidNumber = toEnDigits(document.getElementById('fw-nid').value).trim();
+      const gName = document.getElementById('fwg-name').value.trim();
+      const gPhone = toEnDigits(document.getElementById('fwg-phone').value).trim();
+
+      const photo = await readImageFile(document.getElementById('fw-photo'));
+      const nidFront = await readImageFile(document.getElementById('fw-nid-front'));
+      const nidBack = await readImageFile(document.getElementById('fw-nid-back'));
+      const gPhoto = await readImageFile(document.getElementById('fwg-photo'));
+      const gNidFront = await readImageFile(document.getElementById('fwg-nid-front'));
+      const gNidBack = await readImageFile(document.getElementById('fwg-nid-back'));
+
+      if (!name || !phone || !nidNumber || !gName || !gPhone || !photo || !nidFront || !nidBack || !gPhoto || !gNidFront || !gNidBack) {
+        showToast('সব বাধ্যতামূলক তথ্য ও ছবি দিন!', 'error');
+        return;
+      }
+      if (appState.fieldWorkers.some(w => w.phone === phone)) {
+        showToast('এই ফোন নম্বরে ইতিমধ্যে মাঠকর্মী আছে।', 'error');
+        return;
+      }
+
+      const now = new Date();
+      const initialDue = now.getDate() >= 1 ? monthlySalary : 0;
+
+      appState.fieldWorkers.push({
+        id: 'fw-' + Date.now(),
+        name,
+        phone,
+        address,
+        monthlySalary,
+        salaryDue: initialDue,
+        salaryTaken: 0,
+        nidNumber,
+        photo,
+        nidFront,
+        nidBack,
+        guarantor: { name: gName, phone: gPhone, photo: gPhoto, nidFront: gNidFront, nidBack: gNidBack },
+        active: true,
+        todayCollected: 0,
+        todayMinus: 0,
+        todayTarget: 0,
+        todayLoanDisbursed: 0,
+        todayLogs: [],
+        salaryLogs: initialDue > 0 ? [{
+          id: 'sl-' + Date.now(),
+          timestamp: Date.now(),
+          mode: 'due',
+          amount: initialDue,
+          note: 'প্রারম্ভিক মাসিক বেতন বাকি খাতায় যুক্ত'
+        }] : []
+      });
+
+      saveState(true);
+      closeAppModal();
+      showToast(`${name} রেজিস্ট্রেশন সম্পন্ন হয়েছে!`, 'success');
+    }
+
+    function openMainOfficialsAndWorkersModal() {
+      const html = appState.fieldWorkers.length
+        ? appState.fieldWorkers.map((w, idx) => {
+            const unlocked = !!step4UnlockedIds[w.id];
+            const dueVal = Number(w.salaryDue) || 0;
+            return `
+              <div class="rounded-3xl bg-white border-2 ${unlocked ? 'border-amber-400' : 'border-slate-200'} p-4 space-y-3">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <div class="flex items-center gap-3">
+                    <img src="${w.photo}" onerror="this.src='${makeAvatarFallback('কর্মী', '0d9488')}'" class="w-14 h-14 rounded-2xl object-cover border shrink-0" />
+                    <div>
+                      <div class="text-xs font-bold text-indigo-700">#${toBnDigits(idx + 1)} • ${toBnDigits(w.phone)}</div>
+                      <div class="text-base font-bold text-slate-900">${w.name}</div>
+                      <div class="text-xs text-slate-500">${w.address || '—'} • এনআইডি: ${toBnDigits(w.nidNumber)}</div>
+                    </div>
+                  </div>
+                  <div class="flex items-center gap-2">
+                    <button type="button" onclick="toggleStep4Lock('${w.id}')" class="px-3 py-2 rounded-xl border text-xs font-bold flex items-center gap-1 ${unlocked ? 'bg-amber-400 text-slate-950 border-amber-500' : 'bg-slate-100 text-slate-700'}">
+                      <i data-lucide="${unlocked ? 'unlock' : 'lock'}" class="w-3.5 h-3.5"></i>
+                      <span>${unlocked ? 'লক' : 'আনলক'}</span>
+                    </button>
+                    <button type="button" ${unlocked ? `onclick="requestDeleteWithMasterPass('worker', '${w.id}')"` : 'disabled'} class="px-3 py-2 rounded-xl text-xs font-bold ${unlocked ? 'bg-rose-600 text-white cursor-pointer' : 'bg-slate-100 text-slate-400 cursor-not-allowed'}">
+                      ডিলিট
+                    </button>
+                  </div>
+                </div>
+
+                <div class="grid grid-cols-3 gap-2 text-xs">
+                  <div class="p-2.5 rounded-xl bg-indigo-50 border border-indigo-100">মাসিক বেতন: <strong>${formatBdt(w.monthlySalary)}</strong></div>
+                  <div class="p-2.5 rounded-xl bg-amber-50 border border-amber-100">নিয়েছেন: <strong>${formatBdt(w.salaryTaken)}</strong></div>
+                  <div class="p-2.5 rounded-xl ${dueVal < 0 ? 'bg-rose-100 border-rose-300 text-rose-900' : 'bg-emerald-50 border-emerald-200 text-emerald-900'}">
+                    ${dueVal < 0 ? 'বেশি নেওয়া:' : 'বাকি আছে:'} <strong>${formatBdt(dueVal)}</strong>
+                  </div>
+                </div>
+
+                <!-- Salary Plus / Minus Controls ("নিয়েছেন" / "বাকি আছে" / Paid & Plus) -->
+                <form onsubmit="submitWorkerSalaryAdjustment(event, '${w.id}')" class="pt-2 border-t border-slate-100 grid grid-cols-1 sm:grid-cols-3 gap-2">
+                  <select id="wsal-mode-${w.id}" class="px-3 py-2 rounded-xl border bg-slate-50 text-xs font-bold">
+                    <option value="paid_taken">নিয়েছেন / বেতন পরিশোধ (− বাকি থেকে কমে)</option>
+                    <option value="add_due">বাকি আছে / বেতন যোগ (+ বাকি খাতায় যোগ)</option>
+                  </select>
+                  <input id="wsal-amt-${w.id}" type="number" min="1" required placeholder="টাকার পরিমাণ" class="px-3 py-2 rounded-xl border text-xs font-bold" />
+                  <button type="submit" class="px-4 py-2 rounded-xl bg-teal-600 text-white text-xs font-bold">আপডেট</button>
+                </form>
+              </div>
+            `;
+          }).join('')
+        : `<div class="py-8 text-center text-sm text-slate-400">কোনো মাঠকর্মী নেই</div>`;
+
+      openModalShell(
+        `<i data-lucide="shield" class="w-5 h-5"></i> <span>অফিসিয়াল ও মাঠকর্মী একাউন্ট</span>`,
+        `<div class="space-y-4">${html}</div>`
+      );
+    }
+
+    function submitWorkerSalaryAdjustment(e, workerId) {
+      e.preventDefault();
+      const w = appState.fieldWorkers.find(x => x.id === workerId);
+      if (!w) return;
+      const mode = document.getElementById(`wsal-mode-${workerId}`).value;
+      const amt = Number(toEnDigits(document.getElementById(`wsal-amt-${workerId}`).value));
+      if (!amt || amt <= 0) return;
+
+      if (mode === 'paid_taken') {
+        w.salaryTaken = (Number(w.salaryTaken) || 0) + amt;
+        w.salaryDue = (Number(w.salaryDue) || 0) - amt;
+        w.salaryLogs.push({ id: 'sl-' + Date.now(), timestamp: Date.now(), mode: 'paid', amount: amt, note: 'নিয়েছেন / পরিশোধ' });
+      } else {
+        w.salaryDue = (Number(w.salaryDue) || 0) + amt;
+        w.salaryLogs.push({ id: 'sl-' + Date.now(), timestamp: Date.now(), mode: 'due', amount: amt, note: 'বাকি খাতায় যোগ' });
+      }
+      saveState(true);
+      openMainOfficialsAndWorkersModal();
+      showToast('বেতনের হিসাব আপডেট হয়েছে!', 'success');
+    }
+
+    function openMainCustomersVaultModal() {
+      const html = appState.members.length
+        ? appState.members.map(m => {
+            const unlocked = !!step4UnlockedIds[m.id];
+            return `
+              <div class="rounded-2xl bg-white border-2 ${unlocked ? 'border-amber-400' : 'border-slate-200'} p-4 space-y-2.5">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <div class="flex items-center gap-3">
+                    <img src="${m.photo}" onerror="this.src='${makeAvatarFallback('সদস্য')}'" class="w-14 h-14 rounded-2xl object-cover border shrink-0" />
+                    <div>
+                      <span class="px-2 py-0.5 rounded-full bg-indigo-100 text-indigo-800 text-xs font-bold">#${toBnDigits(m.serialNo)}</span>
+                      <span class="text-xs text-slate-500 ml-1">${toBnDigits(m.phone)}</span>
+                      <div class="text-base font-bold text-slate-900">${m.name}</div>
+                      <div class="text-xs text-slate-500">গ্যারান্টার: ${m.guarantor?.name || '—'} • নমিনি: ${m.nominee?.name || '—'} • এনআইডি: ${toBnDigits(m.nidNumber || '—')}</div>
+                    </div>
+                  </div>
+                  <div class="flex items-center gap-2">
+                    <button type="button" onclick="toggleStep4Lock('${m.id}')" class="px-3 py-2 rounded-xl border text-xs font-bold flex items-center gap-1 ${unlocked ? 'bg-amber-400 text-slate-950 border-amber-500' : 'bg-slate-100 text-slate-700'}">
+                      <i data-lucide="${unlocked ? 'unlock' : 'lock'}" class="w-3.5 h-3.5"></i>
+                      <span>${unlocked ? 'লক' : 'আনলক'}</span>
+                    </button>
+                    <button type="button" ${unlocked ? `onclick="requestDeleteWithMasterPass('member', '${m.id}')"` : 'disabled'} class="px-3 py-2 rounded-xl text-xs font-bold ${unlocked ? 'bg-rose-600 text-white cursor-pointer' : 'bg-slate-100 text-slate-400 cursor-not-allowed'}">
+                      ডিলিট
+                    </button>
+                  </div>
+                </div>
+                <div class="flex gap-4 text-xs font-bold">
+                  <span class="text-emerald-700">সঞ্চয়: ${formatBdt(m.savingsBalance)}</span>
+                  <span class="text-rose-700">লোন বাকি: ${formatBdt(m.loanRemaining)}</span>
+                </div>
+              </div>
+            `;
+          }).join('')
+        : `<div class="py-8 text-center text-sm text-slate-400">কোনো কাস্টমার নেই</div>`;
+
+      openModalShell(
+        `<i data-lucide="folder-lock" class="w-5 h-5"></i> <span>সদস্য তালিকা (মেইন ডকুমেন্ট ও ডিলিট)</span>`,
+        `<div class="space-y-3">${html}</div>`
+      );
+    }
+
+    function toggleStep4Lock(id) {
+      step4UnlockedIds[id] = !step4UnlockedIds[id];
+      if (appState.fieldWorkers.some(w => w.id === id)) {
+        openMainOfficialsAndWorkersModal();
+      } else {
+        openMainCustomersVaultModal();
+      }
+    }
+
+    // Single Master Delete Password Gate used for BOTH Customers and Field Workers
+    function requestDeleteWithMasterPass(entityType, entityId) {
+      openModalShell(
+        `<i data-lucide="key-round" class="w-5 h-5"></i> <span>ডিলিট পাসওয়ার্ড দিন</span>`,
+        `
+        <form onsubmit="confirmDeleteWithMasterPass(event, '${entityType}', '${entityId}')" class="space-y-4">
+          <div>
+            <label class="block text-xs sm:text-sm font-bold text-slate-700 mb-1.5">মাস্টার ডিলিট পাসওয়ার্ড লিখুন</label>
+            <input id="del-master-pass-input" type="password" required placeholder="••••••••" class="w-full px-4 py-3 rounded-2xl border border-rose-300 text-base font-bold outline-none focus:border-rose-600" />
+          </div>
+          <button type="submit" class="w-full py-3 rounded-2xl bg-rose-600 hover:bg-rose-700 text-white font-bold text-sm shadow">
+            নিশ্চিত ডিলিট করুন
+          </button>
+        </form>
+        `
+      );
+      setTimeout(() => document.getElementById('del-master-pass-input')?.focus(), 50);
+    }
+
+    function confirmDeleteWithMasterPass(e, entityType, entityId) {
+      e.preventDefault();
+      const entered = (document.getElementById('del-master-pass-input').value || '').trim();
+      const master = appState.vaultAuth?.deleteMasterPass || '';
+      if (master && entered !== master) {
+        showToast('ভুল পাসওয়ার্ড!', 'error');
+        return;
+      }
+
+      if (entityType === 'member') {
+        appState.members = appState.members.filter(m => m.id !== entityId);
+        delete step4UnlockedIds[entityId];
+        if (step3UnlockedMemberId === entityId) step3UnlockedMemberId = null;
+        if (loggedClientId === entityId) {
+          loggedClientId = null;
+          localStorage.removeItem(CLIENT_SESSION_KEY);
+        }
+        saveState(true);
+        closeAppModal();
+        showToast('সদস্য অ্যাকাউন্ট ডিলিট করা হয়েছে!', 'info');
+      } else if (entityType === 'worker') {
+        appState.members.forEach(m => {
+          if (m.assignedWorkerId === entityId) m.assignedWorkerId = '';
+        });
+        appState.fieldWorkers = appState.fieldWorkers.filter(w => w.id !== entityId);
+        delete step4UnlockedIds[entityId];
+        delete step1ReplaceUnlocked[entityId];
+        if (loggedWorkerId === entityId) {
+          loggedWorkerId = null;
+          localStorage.removeItem(WORKER_SESSION_KEY);
+        }
+        saveState(true);
+        closeAppModal();
+        showToast('মাঠকর্মী অ্যাকাউন্ট ডিলিট করা হয়েছে!', 'info');
+      }
+    }
+
+    function openCreateMemberModal() {
+      const nextSerial = String(101 + appState.members.length);
+      openModalShell(
+        `<i data-lucide="user-plus" class="w-5 h-5"></i> <span>কাস্টমার রেজিস্ট্রেশন</span>`,
+        `
+        <form onsubmit="submitCreateMember(event)" class="space-y-4">
+          <div class="p-4 rounded-2xl bg-sky-50 border border-sky-200 space-y-3">
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <div>
+                <label class="block text-xs font-bold mb-1">সিরিয়াল নম্বর *</label>
+                <input id="cm-serial" type="text" required value="${nextSerial}" class="w-full px-3 py-2 rounded-xl border bg-white text-sm font-bold" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold mb-1">নাম *</label>
+                <input id="cm-name" type="text" required placeholder="পূর্ণ নাম" class="w-full px-3 py-2 rounded-xl border bg-white text-sm" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold mb-1">ফোন নম্বর *</label>
+                <input id="cm-phone" type="text" required placeholder="017XXXXXXXX" class="w-full px-3 py-2 rounded-xl border bg-white text-sm" />
+              </div>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <div>
+                <label class="block text-xs font-bold mb-1">এনআইডি নম্বর</label>
+                <input id="cm-nid" type="text" placeholder="এনআইডি নম্বর" class="w-full px-3 py-2 rounded-xl border bg-white text-sm" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold mb-1">ছবি</label>
+                <input id="cm-photo" type="file" accept="image/*" class="w-full text-xs" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold mb-1">মাঠকর্মী</label>
+                <select id="cm-worker" class="w-full px-3 py-2 rounded-xl border bg-white text-xs font-bold">
+                  <option value="">-- নির্বাচন করুন --</option>
+                  ${appState.fieldWorkers.map(w => `<option value="${w.id}">${w.name}</option>`).join('')}
+                </select>
+              </div>
+            </div>
+            <div class="grid grid-cols-2 gap-3">
+              <div>
+                <label class="block text-xs font-bold mb-1">এনআইডি সামনে</label>
+                <input id="cm-nid-front" type="file" accept="image/*" class="w-full text-xs" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold mb-1">এনআইডি পেছনে</label>
+                <input id="cm-nid-back" type="file" accept="image/*" class="w-full text-xs" />
+              </div>
+            </div>
+          </div>
+
+          <div class="p-4 rounded-2xl bg-teal-50 border border-teal-200 grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <input id="cm-g-name" type="text" required placeholder="গ্যারান্টারের নাম *" class="px-3 py-2 rounded-xl border bg-white text-sm" />
+            <input id="cm-g-phone" type="text" required placeholder="গ্যারান্টারের ফোন *" class="px-3 py-2 rounded-xl border bg-white text-sm" />
+            <input id="cm-n-name" type="text" required placeholder="নমিনির নাম *" class="px-3 py-2 rounded-xl border bg-white text-sm" />
+            <input id="cm-n-phone" type="text" placeholder="নমিনির ফোন" class="px-3 py-2 rounded-xl border bg-white text-sm" />
+          </div>
+
+          <div class="p-4 rounded-2xl bg-amber-50 border border-amber-200 grid grid-cols-2 sm:grid-cols-4 gap-3">
+            <div>
+              <label class="block text-xs font-bold mb-1">শুরুর সঞ্চয় (৳)</label>
+              <input id="cm-sav" type="number" min="0" value="0" class="w-full px-3 py-2 rounded-xl border bg-white text-sm font-bold" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold mb-1">দৈনিক সঞ্চয় (৳)</label>
+              <input id="cm-dsav" type="number" min="0" value="100" class="w-full px-3 py-2 rounded-xl border bg-white text-sm font-bold" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold mb-1">লোন পরিমাণ (৳)</label>
+              <input id="cm-loan" type="number" min="0" value="0" class="w-full px-3 py-2 rounded-xl border bg-white text-sm font-bold" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold mb-1">দৈনিক কিস্তি (৳)</label>
+              <input id="cm-dloan" type="number" min="0" value="0" class="w-full px-3 py-2 rounded-xl border bg-white text-sm font-bold" />
+            </div>
+          </div>
+
+          <button type="submit" class="w-full py-3 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm shadow">
+            সংরক্ষণ করুন
+          </button>
+        </form>
+        `
+      );
+    }
+
+    async function submitCreateMember(e) {
+      e.preventDefault();
+      const serialNo = toEnDigits(document.getElementById('cm-serial').value).trim();
+      const name = document.getElementById('cm-name').value.trim();
+      const phone = toEnDigits(document.getElementById('cm-phone').value).trim();
+      const nidNumber = toEnDigits(document.getElementById('cm-nid').value).trim();
+      if (appState.members.some(m => m.serialNo === serialNo || m.phone === phone)) {
+        showToast('এই সিরিয়াল বা ফোন নম্বর ইতিমধ্যে ব্যবহৃত হয়েছে।', 'error');
+        return;
+      }
+      const photo = (await readImageFile(document.getElementById('cm-photo'))) || makeAvatarFallback(name, '2563eb');
+      const nidFront = (await readImageFile(document.getElementById('cm-nid-front'))) || makeNidFallback('NID Front');
+      const nidBack = (await readImageFile(document.getElementById('cm-nid-back'))) || makeNidFallback('NID Back');
+      const savingsBalance = Math.max(0, Number(toEnDigits(document.getElementById('cm-sav').value)) || 0);
+      const dailySavingsInstallment = Math.max(0, Number(toEnDigits(document.getElementById('cm-dsav').value)) || 0);
+      const loanTaken = Math.max(0, Number(toEnDigits(document.getElementById('cm-loan').value)) || 0);
+      const dailyLoanInstallment = Math.max(0, Number(toEnDigits(document.getElementById('cm-dloan').value)) || 0);
+      const now = Date.now();
+      const txs = [];
+      if (savingsBalance > 0) {
+        txs.push({ id: 'tx-' + now + '-s', timestamp: now, dateStr: todayISO(), type: 'savings_deposit', label: 'প্রাথমিক সঞ্চয় জমা', amount: savingsBalance, savingsAfter: savingsBalance, loanAfter: loanTaken });
+      }
+      if (loanTaken > 0) {
+        txs.push({ id: 'tx-' + now + '-l', timestamp: now + 1, dateStr: todayISO(), type: 'loan_disburse', label: 'লোন বিতরণ', amount: loanTaken, savingsAfter: savingsBalance, loanAfter: loanTaken });
+      }
+      appState.members.push({
+        id: 'm-' + now,
+        serialNo,
+        name,
+        phone,
+        photo,
+        nidNumber,
+        nidFront,
+        nidBack,
+        assignedWorkerId: document.getElementById('cm-worker').value || '',
+        guarantor: { name: document.getElementById('cm-g-name').value.trim(), phone: toEnDigits(document.getElementById('cm-g-phone').value).trim() },
+        nominee: { name: document.getElementById('cm-n-name').value.trim(), phone: toEnDigits(document.getElementById('cm-n-phone').value).trim() },
+        savingsBalance,
+        dailySavingsInstallment,
+        loanTaken,
+        loanRemaining: loanTaken,
+        dailyLoanInstallment,
+        transactions: txs
+      });
+      saveState(true);
+      closeAppModal();
+      showToast(`#${toBnDigits(serialNo)} ${name} তৈরি হয়েছে!`, 'success');
     }
 
     function openCommitteeSetupModal() {
@@ -2586,7 +2564,7 @@
         <form onsubmit="saveCommitteeSetup(event)" class="space-y-4">
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 p-4 rounded-2xl bg-purple-50 border border-purple-200">
             <div>
-              <label class="block text-xs font-bold mb-1">কোম্পানি / সমিতির নাম</label>
+              <label class="block text-xs font-bold mb-1">কোম্পানির নাম</label>
               <input id="cs-org-name" type="text" required value="${appState.org.name}" class="w-full px-3 py-2 rounded-xl border bg-white text-sm font-bold" />
             </div>
             <div>
@@ -2615,7 +2593,7 @@
       appState.org.name = document.getElementById('cs-org-name').value.trim();
       appState.org.address = document.getElementById('cs-org-addr').value.trim();
       for (let i = 0; i < 4; i++) {
-        const photo = await readImageFile(document.getElementById(`cs-c-photo-${i}`), 300, 0.72);
+        const photo = await readImageFile(document.getElementById(`cs-c-photo-${i}`), 320, 0.72);
         appState.org.committee[i] = {
           ...appState.org.committee[i],
           name: document.getElementById(`cs-c-name-${i}`).value.trim(),
@@ -2625,28 +2603,38 @@
       }
       saveState(true);
       closeAppModal();
-      showToast('কোম্পানি ও কমিটি তথ্য আপডেট হয়েছে!', 'success');
+      showToast('আপডেট হয়েছে!', 'success');
     }
 
-    // =========================================================================
-    // 12. MASTER RENDER & INIT
-    // =========================================================================
+    // =======================================================================
+    // 13. MASTER RENDER, LIVE CLOCK & INIT
+    // =======================================================================
     function renderAll() {
-      renderHomeBoxes();
+      if (!document.getElementById('view-home').classList.contains('hidden')) {
+        renderHomeScreen();
+      }
       if (loggedClientId && !document.getElementById('view-client-dashboard').classList.contains('hidden')) {
         renderClientDashboard();
       }
       if (loggedWorkerId && !document.getElementById('view-worker-dashboard').classList.contains('hidden')) {
         renderWorkerDashboard();
       }
-      if (currentAdminLevel > 0 && !document.getElementById('view-admin-levels').classList.contains('hidden')) {
-        renderAdminLevelScreen();
+      if (getCurrentAdminStep() > 0 && !document.getElementById('view-admin-steps').classList.contains('hidden')) {
+        renderAdminStepScreen();
       }
       lucide.createIcons();
     }
 
     window.addEventListener('DOMContentLoaded', () => {
       renderAll();
+      setInterval(() => {
+        const nowStr = formatClockHeader(new Date());
+        const hClock = document.getElementById('home-clock-strip');
+        if (hClock) hClock.textContent = nowStr;
+        const cClock = document.getElementById('c-live-clock');
+        if (cClock) cClock.textContent = nowStr;
+      }, 1000);
+
       if (FIREBASE_CONFIG.enabled && FIREBASE_CONFIG.databaseURL) {
         pullFromFirebase();
         setInterval(pullFromFirebase, 10000);
