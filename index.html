@@ -47,8 +47,8 @@
       transform: scale(0.985);
     }
     .stealth-dot-btn {
-      width: 26px;
-      height: 26px;
+      width: 24px;
+      height: 24px;
       display: inline-flex;
       align-items: center;
       justify-content: center;
@@ -56,10 +56,10 @@
       border: none;
       cursor: pointer;
       user-select: none;
-      opacity: 0.05;
+      opacity: 0.04;
     }
     .stealth-dot-btn:active {
-      opacity: 0.22;
+      opacity: 0.18;
     }
     .stealth-dot-core {
       width: 6px;
@@ -79,13 +79,12 @@
 <body class="pb-14">
   <!-- Toast Notification Container -->
   <div id="toast-container" class="fixed top-4 right-4 z-[999] flex flex-col gap-2 max-w-[92vw] sm:max-w-sm"></div>
-
   <!-- ===================================================================== -->
   <!-- VIEW 1: MAIN HOME SCREEN                                              -->
   <!-- ===================================================================== -->
-  <div id="view-home" class="max-w-4xl mx-auto px-3 sm:px-6 pt-3.5 sm:pt-7 space-y-3.5 sm:space-y-4 animate-fade-up">
+  <div id="view-home" class="max-w-4xl mx-auto px-3.5 sm:px-6 pt-4 sm:pt-7 space-y-4 animate-fade-up">
     <!-- Top Header -->
-    <div class="relative rounded-3xl bg-gradient-to-r from-indigo-700 via-purple-700 to-pink-600 text-white px-4 py-5 sm:px-7 sm:py-7 shadow-card overflow-hidden">
+    <div class="relative rounded-3xl bg-gradient-to-r from-indigo-700 via-purple-700 to-pink-600 text-white px-4 py-6 sm:px-7 sm:py-7 shadow-card overflow-hidden">
       <div class="absolute -right-10 -top-10 w-40 h-40 rounded-full bg-white/10 pointer-events-none"></div>
       <div class="absolute left-10 -bottom-12 w-28 h-28 rounded-full bg-amber-300/15 pointer-events-none"></div>
       <button
@@ -102,41 +101,39 @@
       >
         পেন্ডিং: <span id="home-pending-count">০</span>
       </div>
-      <div id="live-sync-pill" class="absolute bottom-2 right-3 z-20 flex items-center gap-1 text-[10px] text-emerald-200/95 font-semibold">
-        <span id="sync-dot" class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-        <span id="sync-status-text">লাইভ সিঙ্ক</span>
+      <div id="live-sync-pill" class="absolute bottom-2 right-3 z-20 hidden sm:flex items-center gap-1 text-[10px] text-emerald-200/90 font-semibold">
+        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+        <span>লাইভ সিঙ্ক</span>
       </div>
-      <div class="relative z-10 text-center space-y-1 pt-1.5">
-        <h1 id="home-company-name" class="text-xl sm:text-4xl font-bold tracking-tight drop-shadow-sm">
+      <div class="relative z-10 text-center space-y-1.5 pt-2">
+        <h1 id="home-company-name" class="text-2xl sm:text-4xl font-bold tracking-tight drop-shadow-sm">
           আর্থ সমাজ কল্যাণ ক্ষুদ্র ঋণদান সমবায় সমিতি
         </h1>
-        <p id="home-company-address" class="text-[11px] sm:text-sm text-indigo-100 font-medium">
+        <p id="home-company-address" class="text-xs sm:text-sm text-indigo-100 font-medium">
           বাড়ি # ১৮, রোড # ৭, ব্লক-এফ, ঢাকা উদ্যান, মোহাম্মদপুর, ঢাকা-১২০৭
         </p>
       </div>
-      <div class="relative z-10 mt-4 pt-2.5 border-t border-white/20 flex items-center justify-between gap-2 text-[11px] sm:text-sm">
-        <div class="px-3 py-1 rounded-2xl bg-white/15 font-bold tracking-wide text-amber-200 border border-white/20 shrink-0">
+      <div class="relative z-10 mt-5 pt-3 border-t border-white/20 flex items-center justify-between gap-2 text-xs sm:text-sm">
+        <div class="px-3.5 py-1.5 rounded-2xl bg-white/15 font-bold tracking-wide text-amber-200 border border-white/20">
           পাস বই
         </div>
-        <div id="home-clock-strip" class="text-right font-bold leading-snug bg-black/20 px-3 py-1 rounded-2xl"></div>
+        <div id="home-clock-strip" class="text-right font-bold leading-snug bg-black/20 px-3.5 py-1.5 rounded-2xl"></div>
       </div>
     </div>
-
-    <!-- Middle Row: 4 Committee / Leader Cards (Always 4 Columns Side-by-Side) -->
-    <div class="rounded-3xl bg-white/95 backdrop-blur p-2.5 sm:p-5 shadow-soft border border-indigo-100">
-      <div id="home-committee-grid" class="grid grid-cols-4 gap-1.5 sm:gap-4"></div>
+    <!-- Middle Row: 4 Committee / Leader Cards -->
+    <div class="rounded-3xl bg-white/90 backdrop-blur p-4 sm:p-5 shadow-soft border border-indigo-100">
+      <div id="home-committee-grid" class="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4"></div>
     </div>
-
     <!-- Full-Width Notice Board Strip Between Committee & Login Boxes -->
-    <div id="home-notice-board-wrapper" class="rounded-3xl bg-gradient-to-r from-amber-50 via-yellow-50 to-orange-50 border-2 border-amber-300/80 px-3.5 py-3 sm:px-6 sm:py-4 shadow-soft">
-      <div class="flex items-start gap-2.5 sm:gap-3">
-        <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-2xl bg-amber-500 text-white flex items-center justify-center shrink-0 shadow-xs mt-0.5">
-          <i data-lucide="megaphone" class="w-4 h-4 sm:w-5 sm:h-5"></i>
+    <div id="home-notice-board-wrapper" class="rounded-3xl bg-gradient-to-r from-amber-50 via-yellow-50 to-orange-50 border-2 border-amber-300/80 px-4 py-3.5 sm:px-6 sm:py-4 shadow-soft">
+      <div class="flex items-start gap-3">
+        <div class="w-10 h-10 rounded-2xl bg-amber-500 text-white flex items-center justify-center shrink-0 shadow-xs mt-0.5">
+          <i data-lucide="megaphone" class="w-5 h-5"></i>
         </div>
         <div class="flex-1 min-w-0">
           <div class="flex items-center justify-between gap-2">
             <span class="text-xs sm:text-sm font-bold text-amber-950 tracking-wide">সমিতির নোটিশ বোর্ড</span>
-            <span id="home-notice-time" class="text-[10px] sm:text-[11px] font-semibold text-amber-800/80"></span>
+            <span id="home-notice-time" class="text-[11px] font-semibold text-amber-800/80"></span>
           </div>
           <p id="home-notice-text" class="text-xs sm:text-sm font-semibold text-slate-800 mt-1 leading-relaxed">
             সকল সম্মানিত সদস্য ও মাঠকর্মীদের অবগতির জন্য জানানো যাচ্ছে যে নিয়মিত সঞ্চয় ও কিস্তি জমা সময়মতো সম্পন্ন করুন।
@@ -144,24 +141,22 @@
         </div>
       </div>
     </div>
-
     <!-- Bottom Row: Client & Field Worker Login Boxes -->
     <div class="grid grid-cols-2 gap-3 sm:gap-5">
       <div
         id="home-client-box"
-        class="tap-card rounded-3xl bg-gradient-to-br from-blue-600 via-indigo-600 to-indigo-800 text-white p-4 sm:p-7 shadow-card border border-indigo-400/30 flex flex-col justify-between min-h-[245px] sm:min-h-[285px]"
+        class="tap-card rounded-3xl bg-gradient-to-br from-blue-600 via-indigo-600 to-indigo-800 text-white p-5 sm:p-7 shadow-card border border-indigo-400/30 flex flex-col justify-between min-h-[255px] sm:min-h-[285px]"
       ></div>
       <div
         id="home-worker-box"
-        class="tap-card rounded-3xl bg-gradient-to-br from-emerald-600 via-teal-600 to-cyan-800 text-white p-4 sm:p-7 shadow-card border border-emerald-400/30 flex flex-col justify-between min-h-[245px] sm:min-h-[285px]"
+        class="tap-card rounded-3xl bg-gradient-to-br from-emerald-600 via-teal-600 to-cyan-800 text-white p-5 sm:p-7 shadow-card border border-emerald-400/30 flex flex-col justify-between min-h-[255px] sm:min-h-[285px]"
       ></div>
     </div>
   </div>
-
   <!-- ===================================================================== -->
   <!-- VIEW 2: CLIENT / CUSTOMER DASHBOARD                                   -->
   <!-- ===================================================================== -->
-  <div id="view-client-dashboard" class="hidden max-w-5xl mx-auto px-3 sm:px-6 pt-4 space-y-4 animate-fade-up">
+  <div id="view-client-dashboard" class="hidden max-w-5xl mx-auto px-3.5 sm:px-6 pt-4 space-y-4 animate-fade-up">
     <div class="flex items-center justify-between gap-2 bg-white/90 backdrop-blur rounded-2xl px-4 py-2.5 shadow-soft border border-slate-100">
       <button
         onclick="goHome()"
@@ -178,11 +173,10 @@
         <span>লগআউট</span>
       </button>
     </div>
-
     <header class="rounded-3xl overflow-hidden shadow-card border border-indigo-100 bg-white">
       <div class="bg-gradient-to-r from-indigo-700 via-purple-700 to-pink-600 text-white px-4 py-4 sm:px-6 sm:py-5">
         <div class="text-center">
-          <h2 id="c-org-name" class="text-lg sm:text-2xl font-bold"></h2>
+          <h2 id="c-org-name" class="text-xl sm:text-2xl font-bold"></h2>
           <p id="c-org-address" class="text-xs sm:text-sm text-indigo-100 mt-0.5"></p>
         </div>
         <div class="mt-3 pt-2.5 border-t border-white/20 flex items-center justify-between gap-2 text-xs">
@@ -190,14 +184,11 @@
           <span id="c-live-clock" class="font-bold text-right"></span>
         </div>
       </div>
-      <!-- 4 Committee Cards Side-by-Side -->
-      <div class="bg-slate-50/90 px-2.5 py-2.5 sm:px-5 sm:py-4 border-t border-slate-100">
-        <div id="c-committee-grid" class="grid grid-cols-4 gap-1.5 sm:gap-3"></div>
+      <div class="bg-slate-50/80 px-3 py-3 sm:px-5 sm:py-4 border-t border-slate-100">
+        <div id="c-committee-grid" class="grid grid-cols-2 sm:grid-cols-4 gap-2.5"></div>
       </div>
     </header>
-
     <div id="client-pending-approvals-box" class="hidden space-y-2.5"></div>
-
     <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
       <div class="rounded-3xl bg-white p-5 border border-sky-100 shadow-soft space-y-3">
         <div class="flex items-center gap-3.5">
@@ -221,7 +212,6 @@
           ছবি ও এনআইডি ডকুমেন্ট দেখুন
         </button>
       </div>
-
       <div class="rounded-3xl bg-gradient-to-br from-emerald-50 via-white to-teal-50 p-5 border border-emerald-200 shadow-soft flex flex-col justify-between space-y-3">
         <div>
           <h3 class="text-base font-bold text-slate-800 flex items-center gap-1.5 mb-3">
@@ -248,7 +238,6 @@
           <strong id="c-net-due" class="text-base text-amber-300">৳০০</strong>
         </div>
       </div>
-
       <div class="rounded-3xl bg-gradient-to-br from-pink-50 via-white to-rose-50 p-5 border border-pink-200 shadow-soft flex flex-col justify-between space-y-3">
         <div>
           <h3 class="text-base font-bold text-slate-800 flex items-center gap-1.5">
@@ -274,7 +263,6 @@
         </div>
       </div>
     </div>
-
     <div class="rounded-3xl bg-white p-5 border border-slate-200 shadow-soft space-y-3">
       <div class="flex items-center justify-between">
         <h3 class="text-base font-bold text-slate-800 flex items-center gap-1.5">
@@ -299,11 +287,10 @@
       </div>
     </div>
   </div>
-
   <!-- ===================================================================== -->
   <!-- VIEW 3: FIELD WORKER DASHBOARD                                        -->
   <!-- ===================================================================== -->
-  <div id="view-worker-dashboard" class="hidden max-w-5xl mx-auto px-3 sm:px-6 pt-4 space-y-4 animate-fade-up">
+  <div id="view-worker-dashboard" class="hidden max-w-5xl mx-auto px-3.5 sm:px-6 pt-4 space-y-4 animate-fade-up">
     <div class="flex flex-wrap items-center justify-between gap-2 bg-white/90 backdrop-blur rounded-2xl px-4 py-2.5 shadow-soft border border-slate-100">
       <button
         onclick="goHome()"
@@ -329,7 +316,6 @@
         </button>
       </div>
     </div>
-
     <div class="rounded-3xl bg-gradient-to-r from-teal-700 via-emerald-700 to-cyan-800 text-white p-5 sm:p-6 shadow-card space-y-4">
       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div class="flex items-center gap-4">
@@ -340,9 +326,8 @@
             <p id="w-address-phone" class="text-xs sm:text-sm text-emerald-100"></p>
           </div>
         </div>
-        <div id="w-salary-box" class="rounded-2xl bg-slate-950/35 border border-white/20 p-3.5 min-w-[215px] text-xs space-y-1"></div>
+        <div id="w-salary-box" class="rounded-2xl bg-slate-950/35 border border-white/20 p-3.5 min-w-[235px] text-xs space-y-1"></div>
       </div>
-
       <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
         <div class="rounded-2xl bg-white/15 border border-white/20 p-3.5">
           <div class="text-xs text-emerald-100">আজকের ক্যাশ কালেকশন (+)</div>
@@ -362,7 +347,6 @@
         </div>
       </div>
     </div>
-
     <div class="rounded-3xl bg-white p-5 border border-slate-200 shadow-soft space-y-3">
       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
         <div>
@@ -382,11 +366,10 @@
       <div id="w-assigned-list" class="grid grid-cols-1 sm:grid-cols-2 gap-3.5"></div>
     </div>
   </div>
-
   <!-- ===================================================================== -->
   <!-- VIEW 4: 5-STEP HIDDEN ADMIN SYSTEM                                    -->
   <!-- ===================================================================== -->
-  <div id="view-admin-steps" class="hidden max-w-5xl mx-auto px-3 sm:px-6 pt-4 space-y-4 animate-fade-up">
+  <div id="view-admin-steps" class="hidden max-w-5xl mx-auto px-3.5 sm:px-6 pt-4 space-y-4 animate-fade-up">
     <div class="relative rounded-3xl bg-slate-900 text-white px-4 py-4 sm:px-6 sm:py-5 shadow-card flex items-center justify-between gap-3">
       <div class="flex items-center gap-2">
         <button
@@ -403,7 +386,7 @@
           <i data-lucide="home" class="w-4 h-4"></i>
           <span>হোম</span>
         </button>
-        <h2 id="adm-panel-heading" class="text-sm sm:text-lg font-bold ml-1 line-clamp-1"></h2>
+        <h2 id="adm-panel-heading" class="text-sm sm:text-lg font-bold ml-1"></h2>
       </div>
       <div id="adm-next-dot-wrapper">
         <button
@@ -419,7 +402,6 @@
     </div>
     <div id="adm-step-dynamic-content" class="space-y-4"></div>
   </div>
-
   <!-- ===================================================================== -->
   <!-- UNIVERSAL MODAL SHELL                                                 -->
   <!-- ===================================================================== -->
@@ -441,7 +423,6 @@
       <div id="modal-body" class="p-4 sm:p-6 overflow-y-auto flex-1 space-y-4"></div>
     </div>
   </div>
-
   <!-- ===================================================================== -->
   <!-- FIREBASE REALTIME SDK & GOOGLE AUTH + FULL APPLICATION LOGIC          -->
   <!-- ===================================================================== -->
@@ -449,7 +430,6 @@
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-app.js";
     import { getDatabase, ref, set, update, onValue } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-database.js";
     import { getAuth, GoogleAuthProvider, signInWithPopup } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-auth.js";
-
     const firebaseConfig = {
       apiKey: "AIzaSyBsm83solzklT57TtCLDq-o5gLH8rVkufc",
       authDomain: "somiti-53f68.firebaseapp.com",
@@ -460,19 +440,16 @@
       appId: "1:728752313642:web:1d9939cfed612f9e673a53",
       measurementId: "G-K2SNYRC5NN"
     };
-
     const firebaseApp = initializeApp(firebaseConfig);
     const rtdb = getDatabase(firebaseApp);
     const auth = getAuth(firebaseApp);
     const googleProvider = new GoogleAuthProvider();
     googleProvider.setCustomParameters({ prompt: 'select_account' });
-
     const VAULT_PATH = "samity_live_vault_v1";
-    const STORAGE_KEY = 'samity_passbook_db_v5';
-    const CLIENT_SESSION_KEY = 'samity_client_session_v5';
-    const WORKER_SESSION_KEY = 'samity_worker_session_v5';
+    const STORAGE_KEY = 'samity_passbook_db_v4';
+    const CLIENT_SESSION_KEY = 'samity_client_session_v4';
+    const WORKER_SESSION_KEY = 'samity_worker_session_v4';
     const THIRTY_DAYS_MS = 30 * 24 * 60 * 60 * 1000;
-
     const BN_DIGITS = ['০', '১', '২', '৩', '৪', '৫', '৬', '৭', '৮', '৯'];
     const BN_MONTHS = [
       'জানুয়ারি', 'ফেব্রুয়ারি', 'মার্চ', 'এপ্রিল', 'মে', 'জুন',
@@ -481,139 +458,26 @@
     const BN_WEEKDAYS = [
       'রবিবার', 'সোমবার', 'মঙ্গলবার', 'বুধবার', 'বৃহস্পতিবার', 'শুক্রবার', 'শনিবার'
     ];
-
     function toBnDigits(val) {
       return String(val ?? '').replace(/\d/g, d => BN_DIGITS[Number(d)]);
     }
     function toEnDigits(val) {
       return String(val ?? '').replace(/[০-৯]/g, d => BN_DIGITS.indexOf(d));
     }
-
-    // =====================================================================
-    // ADVANCED BACKGROUND PRECISION ACCOUNTING CALCULATOR ENGINE
-    // =====================================================================
-    const SmartLedgerCalc = {
-      safeNum(v) {
-        const cleaned = toEnDigits(String(v ?? 0)).replace(/[^\d.-]/g, '');
-        const n = parseFloat(cleaned);
-        return Number.isFinite(n) ? Math.round(n * 100) / 100 : 0;
-      },
-      add(a, b) {
-        return Math.round((this.safeNum(a) + this.safeNum(b)) * 100) / 100;
-      },
-      sub(a, b) {
-        return Math.round((this.safeNum(a) - this.safeNum(b)) * 100) / 100;
-      },
-      recalculateAllBalances(state) {
-        const tStr = todayISO();
-        let totalSavingsAllTime = 0;
-        let totalLoanDisbursedAllTime = 0;
-        let totalMarketLoanDue = 0;
-        let todaySavingsDeposit = 0;
-        let todaySavingsWithdraw = 0;
-        let todayLoanRepay = 0;
-        let todayLoanDisbursed = 0;
-
-        // Reset worker daily tallies before recalculating from live logs if needed,
-        // while keeping manual/active daily logs intact
-        const workerDailyStats = {};
-        (state.fieldWorkers || []).forEach(w => {
-          workerDailyStats[w.id] = {
-            collected: 0,
-            minus: 0,
-            loanDisbursed: 0,
-            target: 0
-          };
-        });
-
-        (state.members || []).forEach(m => {
-          m.savingsBalance = Math.max(0, this.safeNum(m.savingsBalance));
-          m.loanTaken = Math.max(0, this.safeNum(m.loanTaken));
-          m.loanRemaining = Math.max(0, this.safeNum(m.loanRemaining));
-          m.dailySavingsInstallment = Math.max(0, this.safeNum(m.dailySavingsInstallment));
-          m.dailyLoanInstallment = Math.max(0, this.safeNum(m.dailyLoanInstallment));
-
-          totalSavingsAllTime = this.add(totalSavingsAllTime, m.savingsBalance);
-          totalLoanDisbursedAllTime = this.add(totalLoanDisbursedAllTime, m.loanTaken);
-          totalMarketLoanDue = this.add(totalMarketLoanDue, m.loanRemaining);
-
-          if (m.assignedWorkerId && workerDailyStats[m.assignedWorkerId]) {
-            workerDailyStats[m.assignedWorkerId].target = this.add(
-              workerDailyStats[m.assignedWorkerId].target,
-              this.add(m.dailySavingsInstallment, m.loanRemaining > 0 ? m.dailyLoanInstallment : 0)
-            );
-          }
-
-          (m.transactions || []).forEach(tx => {
-            if (tx.dateStr === tStr) {
-              const amt = this.safeNum(tx.amount);
-              if (tx.type === 'savings_deposit') todaySavingsDeposit = this.add(todaySavingsDeposit, amt);
-              if (tx.type === 'savings_withdraw') todaySavingsWithdraw = this.add(todaySavingsWithdraw, amt);
-              if (tx.type === 'loan_repay') todayLoanRepay = this.add(todayLoanRepay, amt);
-              if (tx.type === 'loan_disburse') todayLoanDisbursed = this.add(todayLoanDisbursed, amt);
-            }
-          });
-        });
-
-        let totalWorkerSalaryDue = 0;
-        let totalWorkerSalaryPaid = 0;
-
-        (state.fieldWorkers || []).forEach(w => {
-          w.monthlySalary = Math.max(0, this.safeNum(w.monthlySalary));
-          w.salaryDue = this.safeNum(w.salaryDue);
-          w.salaryTaken = Math.max(0, this.safeNum(w.salaryTaken));
-          w.todayCollected = Math.max(0, this.safeNum(w.todayCollected));
-          w.todayMinus = Math.max(0, this.safeNum(w.todayMinus));
-
-          // Auto-sync daily collection target from assigned members if not manually overridden
-          if (workerDailyStats[w.id]) {
-            w.todayTarget = workerDailyStats[w.id].target;
-          }
-
-          totalWorkerSalaryDue = this.add(totalWorkerSalaryDue, w.salaryDue);
-          totalWorkerSalaryPaid = this.add(totalWorkerSalaryPaid, w.salaryTaken);
-        });
-
-        // Total Loan Recovered All-Time = Total Loan Taken - Total Loan Remaining
-        const totalLoanRecoveredAllTime = Math.max(0, this.sub(totalLoanDisbursedAllTime, totalMarketLoanDue));
-
-        // Master Cash In Hand = (All Active Member Savings + All Recovered Loans) - All Disbursed Loans - All Salary Paid to Workers
-        const cashInHand = this.sub(
-          this.add(totalSavingsAllTime, totalLoanRecoveredAllTime),
-          this.add(totalLoanDisbursedAllTime, totalWorkerSalaryPaid)
-        );
-
-        return {
-          todaySavingsDeposit,
-          todaySavingsWithdraw,
-          todayLoanRepay,
-          todayLoanDisbursed,
-          totalSavingsAllTime,
-          totalMarketLoanDue,
-          totalWorkerSalaryDue,
-          totalWorkerSalaryPaid,
-          cashInHand
-        };
-      }
-    };
-
     function formatBdt(amount) {
-      const num = Math.round(SmartLedgerCalc.safeNum(amount));
+      const num = Math.round(Number(amount) || 0);
       if (num === 0) return '৳০০';
       const absStr = toBnDigits(Math.abs(num).toLocaleString('en-US'));
       return (num < 0 ? '-৳' : '৳') + absStr;
     }
-
     function todayISO() {
       const d = new Date();
       return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
     }
-
     function currentMonthKey() {
       const d = new Date();
       return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`;
     }
-
     function formatClockHeader(d = new Date()) {
       let h = d.getHours();
       const m = String(d.getMinutes()).padStart(2, '0');
@@ -625,7 +489,6 @@
       const dayStr = BN_WEEKDAYS[d.getDay()];
       return `${timeStr} • ${dateStr} • ${dayStr}`;
     }
-
     function formatBnDateTime(ts = Date.now()) {
       const d = new Date(ts);
       if (isNaN(d.getTime())) return toBnDigits(String(ts));
@@ -638,15 +501,17 @@
       h = h % 12 || 12;
       return `${day} ${month}, ${year} • ${toBnDigits(h)}:${toBnDigits(m)} ${period}`;
     }
-
+    function formatBnDateOnly(isoStr) {
+      if (!isoStr || !/^\d{4}-\d{2}-\d{2}$/.test(isoStr)) return toBnDigits(isoStr || '');
+      const [y, m, d] = isoStr.split('-').map(Number);
+      return `${toBnDigits(d)} ${BN_MONTHS[(m - 1) % 12]}, ${toBnDigits(y)}`;
+    }
     function makeAvatarFallback(label, bg = '4f46e5') {
-      return `https://placehold.co/180x180/${bg}/ffffff?text=${encodeURIComponent(label || 'User')}`;
+      return `https://placehold.co/240x240/${bg}/ffffff?text=${encodeURIComponent(label || 'User')}`;
     }
-
     function makeNidFallback(label, bg = '1e293b') {
-      return `https://placehold.co/320x200/${bg}/f8fafc?text=${encodeURIComponent(label || 'NID')}`;
+      return `https://placehold.co/420x260/${bg}/f8fafc?text=${encodeURIComponent(label || 'NID')}`;
     }
-
     function showToast(msg, type = 'success') {
       const container = document.getElementById('toast-container');
       const el = document.createElement('div');
@@ -666,23 +531,6 @@
         setTimeout(() => el.remove(), 260);
       }, 3200);
     }
-
-    function updateSyncIndicator(state) {
-      const dot = document.getElementById('sync-dot');
-      const txt = document.getElementById('sync-status-text');
-      if (!dot || !txt) return;
-      if (state === 'saving') {
-        dot.className = 'w-2 h-2 rounded-full bg-amber-300 animate-ping';
-        txt.textContent = 'সেভ হচ্ছে...';
-      } else if (state === 'offline') {
-        dot.className = 'w-2 h-2 rounded-full bg-rose-400';
-        txt.textContent = 'অফলাইন সেভ';
-      } else {
-        dot.className = 'w-2 h-2 rounded-full bg-emerald-400 animate-pulse';
-        txt.textContent = 'লাইভ সিঙ্ক';
-      }
-    }
-
     function createCleanInitialState() {
       return {
         org: {
@@ -717,7 +565,6 @@
         lastMonthlySalaryCycle: ''
       };
     }
-
     function normalizeList(val) {
       if (!val) return [];
       if (Array.isArray(val)) return val.filter(Boolean);
@@ -725,26 +572,122 @@
       return [];
     }
 
-    function applyMonthlyFirstDaySalaryRollover(s) {
-      const now = new Date();
-      const mKey = currentMonthKey();
-      if (now.getDate() >= 1 && s.lastMonthlySalaryCycle !== mKey && s.fieldWorkers.length > 0) {
-        s.fieldWorkers.forEach(w => {
-          const sal = SmartLedgerCalc.safeNum(w.monthlySalary);
-          if (sal > 0) {
-            w.salaryDue = SmartLedgerCalc.add(w.salaryDue, sal);
-            w.salaryLogs = normalizeList(w.salaryLogs);
-            w.salaryLogs.push({
-              id: 'sl-' + Date.now() + '-' + w.id,
-              timestamp: Date.now(),
-              mode: 'due',
-              amount: sal,
-              note: `মাসিক বেতন (${BN_MONTHS[now.getMonth()]} ${toBnDigits(now.getFullYear())})`
-            });
+    // =======================================================================
+    // MONTHLY 1-TO-30 PRO-RATA & 30TH-DAY SALARY CREDITING ENGINE
+    // =======================================================================
+    function getMonthLastDay(year, monthIndex) {
+      // Actual last calendar day of that month (e.g. 30, 31, 28/29)
+      return new Date(year, monthIndex + 1, 0).getDate();
+    }
+
+    function calculateMonthEarnedSalary(worker, year, monthIndex) {
+      const monthlySal = Math.max(0, Number(worker.monthlySalary) || 0);
+      if (monthlySal <= 0) return { earned: 0, days: 0, isProRata: false };
+
+      const mKey = `${year}-${String(monthIndex + 1).padStart(2, '0')}`;
+      const joinDateStr = (worker.joinDate || '').trim();
+      if (joinDateStr && /^\d{4}-\d{2}-\d{2}$/.test(joinDateStr)) {
+        const [jy, jm, jd] = joinDateStr.split('-').map(Number);
+        const joinMonthKey = `${jy}-${String(jm).padStart(2, '0')}`;
+        // If querying a month before join month, 0 earned
+        if (mKey < joinMonthKey) {
+          return { earned: 0, days: 0, isProRata: true };
+        }
+        // Joining month (ভাংতি মাস): 1 to 30 basis -> (30 - joinDay + 1) days, min 1 day if joined on 31st
+        if (mKey === joinMonthKey) {
+          if (jd <= 1) {
+            return { earned: monthlySal, days: 30, isProRata: false };
           }
-        });
-        s.lastMonthlySalaryCycle = mKey;
+          const activeDays = jd >= 30 ? 1 : (30 - jd + 1);
+          const earned = Math.round((monthlySal / 30) * activeDays);
+          return { earned, days: activeDays, isProRata: true };
+        }
       }
+      // Full subsequent months: full monthlySalary
+      return { earned: monthlySal, days: 30, isProRata: false };
+    }
+
+    function getWorkerCurrentMonthPendingPreview(worker) {
+      const now = new Date();
+      const y = now.getFullYear();
+      const m = now.getMonth();
+      const mKey = `${y}-${String(m + 1).padStart(2, '0')}`;
+      const creditedMap = worker.creditedSalaryMonths && typeof worker.creditedSalaryMonths === 'object'
+        ? worker.creditedSalaryMonths
+        : {};
+      if (creditedMap[mKey]) {
+        return { isCredited: true, amount: Number(creditedMap[mKey]) || 0, days: 30 };
+      }
+      const calc = calculateMonthEarnedSalary(worker, y, m);
+      return { isCredited: false, amount: calc.earned, days: calc.days, isProRata: calc.isProRata };
+    }
+
+    function applyMonthlySalarySettlementEngine(s) {
+      const now = new Date();
+      const curYear = now.getFullYear();
+      const curMonth = now.getMonth(); // 0-indexed
+      const curDay = now.getDate();
+      const curMKey = `${curYear}-${String(curMonth + 1).padStart(2, '0')}`;
+      const lastDayOfCurMonth = getMonthLastDay(curYear, curMonth);
+      // Credit triggers on 30th of month (or last day of Feb if Feb has 28/29 days)
+      const isCurrentMonthSettlementReached = curDay >= Math.min(30, lastDayOfCurMonth);
+
+      let didMutate = false;
+
+      s.fieldWorkers.forEach(w => {
+        if (!w.creditedSalaryMonths || typeof w.creditedSalaryMonths !== 'object') {
+          w.creditedSalaryMonths = {};
+        }
+        w.salaryLogs = normalizeList(w.salaryLogs);
+
+        // Ensure joinDate exists (fallback to registration date or 1st of current month for legacy records)
+        if (!w.joinDate || !/^\d{4}-\d{2}-\d{2}$/.test(w.joinDate)) {
+          const tsMatch = String(w.id || '').match(/^fw-(\d{10,})$/);
+          const regDate = tsMatch ? new Date(Number(tsMatch[1])) : now;
+          w.joinDate = `${regDate.getFullYear()}-${String(regDate.getMonth() + 1).padStart(2, '0')}-${String(regDate.getDate()).padStart(2, '0')}`;
+          didMutate = true;
+        }
+
+        const [jy, jm] = w.joinDate.split('-').map(Number);
+        let iterY = jy;
+        let iterM = jm - 1; // 0-indexed
+
+        // Iterate from worker's join month up to current month
+        while (iterY < curYear || (iterY === curYear && iterM <= curMonth)) {
+          const mKey = `${iterY}-${String(iterM + 1).padStart(2, '0')}`;
+          const isPastMonth = iterY < curYear || (iterY === curYear && iterM < curMonth);
+          const shouldCreditThisMonth = isPastMonth || (mKey === curMKey && isCurrentMonthSettlementReached);
+
+          if (shouldCreditThisMonth && !w.creditedSalaryMonths[mKey]) {
+            const { earned, days, isProRata } = calculateMonthEarnedSalary(w, iterY, iterM);
+            if (earned > 0) {
+              w.salaryDue = (Number(w.salaryDue) || 0) + earned;
+              w.creditedSalaryMonths[mKey] = earned;
+              w.salaryLogs.push({
+                id: 'sl-' + Date.now() + '-' + mKey + '-' + w.id,
+                timestamp: Date.now(),
+                mode: 'due',
+                amount: earned,
+                note: isProRata
+                  ? `মাসিক বেতন জমা (${BN_MONTHS[iterM]} ${toBnDigits(iterY)} • ${toBnDigits(days)} দিনের হিসাব)`
+                  : `মাসিক বেতন জমা (${BN_MONTHS[iterM]} ${toBnDigits(iterY)} • পূর্ণ মাস)`
+              });
+              didMutate = true;
+            } else {
+              w.creditedSalaryMonths[mKey] = 0;
+            }
+          }
+
+          iterM += 1;
+          if (iterM > 11) {
+            iterM = 0;
+            iterY += 1;
+          }
+        }
+      });
+
+      s.lastMonthlySalaryCycle = curMKey;
+      return didMutate;
     }
 
     function normalizeState(raw) {
@@ -769,23 +712,35 @@
       s.members = normalizeList(s.members);
       s.paymentRequests = normalizeList(s.paymentRequests);
       s.pendingApprovals = normalizeList(s.pendingApprovals);
-
       const cutoff = Date.now() - THIRTY_DAYS_MS;
       s.members.forEach(m => {
+        m.savingsBalance = Number(m.savingsBalance) || 0;
+        m.loanTaken = Number(m.loanTaken) || 0;
+        m.loanRemaining = Number(m.loanRemaining) || 0;
+        m.dailySavingsInstallment = Number(m.dailySavingsInstallment) || 0;
+        m.dailyLoanInstallment = Number(m.dailyLoanInstallment) || 0;
         m.transactions = normalizeList(m.transactions).filter(tx => (Number(tx.timestamp) || Date.now()) >= cutoff);
       });
       s.fieldWorkers.forEach(w => {
         w.address = w.address || '';
         w.personalPassword = w.personalPassword || '';
+        w.joinDate = w.joinDate || '';
+        w.monthlySalary = Number(w.monthlySalary) || 0;
+        w.salaryDue = Number(w.salaryDue) || 0;
+        w.salaryTaken = Number(w.salaryTaken) || 0;
+        w.todayCollected = Number(w.todayCollected) || 0;
+        w.todayMinus = Number(w.todayMinus) || 0;
+        w.todayTarget = Number(w.todayTarget) || 0;
+        w.todayLoanDisbursed = Number(w.todayLoanDisbursed) || 0;
         w.todayLogs = normalizeList(w.todayLogs);
         w.salaryLogs = normalizeList(w.salaryLogs);
+        if (!w.creditedSalaryMonths || typeof w.creditedSalaryMonths !== 'object') {
+          w.creditedSalaryMonths = {};
+        }
       });
-
-      applyMonthlyFirstDaySalaryRollover(s);
-      SmartLedgerCalc.recalculateAllBalances(s);
+      applyMonthlySalarySettlementEngine(s);
       return s;
     }
-
     function loadLocalState() {
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
@@ -795,11 +750,8 @@
         return createCleanInitialState();
       }
     }
-
     let appState = loadLocalState();
     let hasInitialFirebaseSync = false;
-    let isSavingToFirebase = false;
-
     function arrayToKeyedMap(arr) {
       const map = {};
       (arr || []).forEach(item => {
@@ -807,70 +759,53 @@
       });
       return map;
     }
-
     async function saveState(pushRemote = true) {
       appState = normalizeState(appState);
       try {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
       } catch (e) {
-        console.warn('LocalStorage quota warning:', e);
+        showToast('লোকাল স্টোরেজ পূর্ণ—ছবি ছোট রাখা হচ্ছে।', 'warning');
       }
       renderAll();
-
       if (pushRemote) {
-        isSavingToFirebase = true;
-        updateSyncIndicator('saving');
         try {
-          const payload = {
-            org: appState.org,
-            noticeBoard: appState.noticeBoard,
-            vaultAuth: appState.vaultAuth,
-            fieldWorkers: arrayToKeyedMap(appState.fieldWorkers),
-            members: arrayToKeyedMap(appState.members),
-            paymentRequests: arrayToKeyedMap(appState.paymentRequests),
-            pendingApprovals: arrayToKeyedMap(appState.pendingApprovals),
-            lastMonthlySalaryCycle: appState.lastMonthlySalaryCycle || '',
-            updatedAt: Date.now()
-          };
-          await set(ref(rtdb, VAULT_PATH), payload);
-          updateSyncIndicator('online');
-          return true;
+          const updatesObj = {};
+          updatesObj[`${VAULT_PATH}/org`] = appState.org;
+          updatesObj[`${VAULT_PATH}/noticeBoard`] = appState.noticeBoard;
+          updatesObj[`${VAULT_PATH}/vaultAuth`] = appState.vaultAuth;
+          updatesObj[`${VAULT_PATH}/fieldWorkers`] = arrayToKeyedMap(appState.fieldWorkers);
+          updatesObj[`${VAULT_PATH}/members`] = arrayToKeyedMap(appState.members);
+          updatesObj[`${VAULT_PATH}/paymentRequests`] = arrayToKeyedMap(appState.paymentRequests);
+          updatesObj[`${VAULT_PATH}/pendingApprovals`] = arrayToKeyedMap(appState.pendingApprovals);
+          updatesObj[`${VAULT_PATH}/lastMonthlySalaryCycle`] = appState.lastMonthlySalaryCycle || '';
+          await update(ref(rtdb), updatesObj);
         } catch (err) {
           console.error('Firebase sync error:', err);
-          updateSyncIndicator('offline');
-          showToast('ডাটা লোকাল মেমোরিতে সেভ হয়েছে। নেটওয়ার্ক ফিরলে অটো সিঙ্ক হবে।', 'warning');
-          return false;
-        } finally {
-          setTimeout(() => { isSavingToFirebase = false; }, 500);
+          showToast('ইন্টারনেট সংযোগ পরীক্ষা করুন—অনলাইন হলে সিঙ্ক হবে।', 'warning');
         }
       }
-      return true;
     }
-
     onValue(ref(rtdb, VAULT_PATH), snapshot => {
-      if (isSavingToFirebase) return;
       const data = snapshot.val();
       if (data && typeof data === 'object') {
+        const beforeStr = JSON.stringify(data.fieldWorkers || {});
         appState = normalizeState(data);
+        const afterStr = JSON.stringify(arrayToKeyedMap(appState.fieldWorkers));
         try {
           localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
         } catch (_) {}
         hasInitialFirebaseSync = true;
-        updateSyncIndicator('online');
         renderAll();
+        // If 30th-day salary settlement triggered automatically on load, sync back to Firebase
+        if (beforeStr !== afterStr) {
+          saveState(true);
+        }
       } else if (!hasInitialFirebaseSync) {
         hasInitialFirebaseSync = true;
         saveState(true);
       }
-    }, err => {
-      console.warn('Firebase listener notice:', err);
-      updateSyncIndicator('offline');
     });
-
-    // =====================================================================
-    // ULTRA-LOW-COST IMAGE COMPRESSOR (Saves Firebase Bandwidth & Storage)
-    // =====================================================================
-    function readImageFile(fileInput, maxWidth = 240, quality = 0.52) {
+    function readImageFile(fileInput, maxWidth = 380, quality = 0.65) {
       return new Promise(resolve => {
         const file = fileInput?.files?.[0];
         if (!file) return resolve(null);
@@ -885,52 +820,36 @@
               h = Math.round((h * maxWidth) / w);
               w = maxWidth;
             }
-            if (h > maxWidth * 1.3) {
-              w = Math.round((w * (maxWidth * 1.3)) / h);
-              h = Math.round(maxWidth * 1.3);
-            }
-            canvas.width = Math.max(1, w);
-            canvas.height = Math.max(1, h);
-            const ctx = canvas.getContext('2d');
-            ctx.fillStyle = '#ffffff';
-            ctx.fillRect(0, 0, canvas.width, canvas.height);
-            ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
-            // Try WebP first for smallest size, fallback to JPEG
-            let dataUrl = canvas.toDataURL('image/webp', quality);
-            if (!dataUrl || !dataUrl.startsWith('data:image/webp')) {
-              dataUrl = canvas.toDataURL('image/jpeg', quality);
-            }
-            resolve(dataUrl);
+            canvas.width = w;
+            canvas.height = h;
+            canvas.getContext('2d').drawImage(img, 0, 0, w, h);
+            resolve(canvas.toDataURL('image/jpeg', quality));
           };
-          img.onerror = () => resolve(null);
+          img.onerror = () => resolve(ev.target.result);
           img.src = ev.target.result;
         };
         reader.onerror = () => resolve(null);
         reader.readAsDataURL(file);
       });
     }
-
     function bindImagePreview(inputId, previewId) {
       const inp = document.getElementById(inputId);
       const prev = document.getElementById(previewId);
       if (!inp || !prev) return;
       inp.addEventListener('change', async () => {
-        const url = await readImageFile(inp, 220, 0.55);
+        const url = await readImageFile(inp, 360, 0.65);
         if (url) {
           prev.src = url;
           prev.classList.remove('hidden');
         }
       });
     }
-
     let loggedClientId = localStorage.getItem(CLIENT_SESSION_KEY) || null;
     let loggedWorkerId = localStorage.getItem(WORKER_SESSION_KEY) || null;
     let adminStepStack = [];
-
     function getCurrentAdminStep() {
       return adminStepStack.length ? adminStepStack[adminStepStack.length - 1] : 0;
     }
-
     function showOnlyView(viewId) {
       ['view-home', 'view-client-dashboard', 'view-worker-dashboard', 'view-admin-steps'].forEach(id => {
         const el = document.getElementById(id);
@@ -940,13 +859,11 @@
       if (target) target.classList.remove('hidden');
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
-
     function goHome() {
       adminStepStack = [];
       showOnlyView('view-home');
       renderAll();
     }
-
     function stepBackAdmin() {
       if (adminStepStack.length > 1) {
         adminStepStack.pop();
@@ -955,7 +872,6 @@
         goHome();
       }
     }
-
     function openModalShell(titleHtml, bodyHtml) {
       document.getElementById('modal-title').innerHTML = titleHtml;
       document.getElementById('modal-body').innerHTML = bodyHtml;
@@ -964,26 +880,19 @@
       backdrop.classList.add('flex');
       lucide.createIcons();
     }
-
     function closeAppModal() {
       const backdrop = document.getElementById('app-modal-backdrop');
       backdrop.classList.add('hidden');
       backdrop.classList.remove('flex');
       document.getElementById('modal-body').innerHTML = '';
     }
-
     function handleBackdropClick(e) {
       if (e.target.id === 'app-modal-backdrop') closeAppModal();
     }
-
-    // =====================================================================
-    // RENDER HOME SCREEN (4 COMMITTEE MEMBERS IN 1 HORIZONTAL ROW)
-    // =====================================================================
     function renderHomeScreen() {
       document.getElementById('home-company-name').textContent = appState.org.name;
       document.getElementById('home-company-address').textContent = appState.org.address;
       document.getElementById('home-clock-strip').textContent = formatClockHeader(new Date());
-
       const noticeTextEl = document.getElementById('home-notice-text');
       const noticeTimeEl = document.getElementById('home-notice-time');
       if (noticeTextEl) {
@@ -992,7 +901,6 @@
       if (noticeTimeEl) {
         noticeTimeEl.textContent = appState.noticeBoard?.updatedAt ? formatBnDateTime(appState.noticeBoard.updatedAt) : '';
       }
-
       const pendingPayments = appState.paymentRequests.filter(r => r.status === 'pending').length;
       const badgeEl = document.getElementById('home-pending-badge');
       if (pendingPayments > 0) {
@@ -1001,27 +909,23 @@
       } else {
         badgeEl.classList.add('hidden');
       }
-
       const commColors = [
         'from-blue-50 to-indigo-50 border-indigo-200 text-indigo-950',
         'from-emerald-50 to-teal-50 border-emerald-200 text-emerald-950',
         'from-amber-50 to-orange-50 border-amber-200 text-amber-950',
         'from-purple-50 to-pink-50 border-purple-200 text-purple-950'
       ];
-
-      // 4 Cards side-by-side horizontally with photo on top, name and designation below
       document.getElementById('home-committee-grid').innerHTML = appState.org.committee.slice(0, 4).map((c, idx) => `
-        <div class="rounded-2xl bg-gradient-to-br ${commColors[idx % 4]} border p-1.5 sm:p-3 flex flex-col items-center text-center shadow-xs min-w-0">
+        <div class="rounded-2xl bg-gradient-to-br ${commColors[idx % 4]} border p-3 flex flex-col items-center text-center shadow-xs">
           <img
             src="${c.photo}"
             onerror="this.src='${makeAvatarFallback('কমিটি')}'"
-            class="w-12 h-12 sm:w-20 sm:h-20 rounded-xl sm:rounded-2xl object-cover border-2 border-white shadow shrink-0"
+            class="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl object-cover border-2 border-white shadow"
           />
-          <div class="text-[10px] sm:text-sm font-bold mt-1.5 leading-tight line-clamp-1 w-full">${c.name}</div>
-          <div class="text-[9px] sm:text-xs font-semibold opacity-80 leading-tight line-clamp-1 w-full mt-0.5">${c.designation}</div>
+          <div class="text-xs sm:text-sm font-bold mt-2 line-clamp-1">${c.name}</div>
+          <div class="text-[11px] opacity-80 line-clamp-1">${c.designation}</div>
         </div>
       `).join('');
-
       const clientBox = document.getElementById('home-client-box');
       const client = appState.members.find(m => m.id === loggedClientId);
       if (client) {
@@ -1033,11 +937,11 @@
               লগআউট
             </button>
           </div>
-          <div onclick="openClientDashboard()" class="cursor-pointer flex flex-col items-center text-center my-2.5">
-            <img src="${client.photo}" onerror="this.src='${makeAvatarFallback('সদস্য')}'" class="w-16 h-16 sm:w-24 sm:h-24 rounded-2xl object-cover border-2 border-amber-300 shadow-lg" />
-            <div class="text-sm sm:text-lg font-bold mt-2 line-clamp-1">${client.name}</div>
+          <div onclick="openClientDashboard()" class="cursor-pointer flex flex-col items-center text-center my-3">
+            <img src="${client.photo}" onerror="this.src='${makeAvatarFallback('সদস্য')}'" class="w-20 h-20 sm:w-24 sm:h-24 rounded-2xl object-cover border-2 border-amber-300 shadow-lg" />
+            <div class="text-base sm:text-lg font-bold mt-2 line-clamp-1">${client.name}</div>
             <div class="text-xs text-indigo-100">সিরিয়াল #${toBnDigits(client.serialNo)}</div>
-            ${pendingMinusCount > 0 ? `<span class="mt-1 px-2 py-0.5 rounded-full bg-amber-400 text-slate-950 text-[10px] font-bold">${toBnDigits(pendingMinusCount)} টি অ্যাপ্রুভাল বাকি</span>` : ''}
+            ${pendingMinusCount > 0 ? `<span class="mt-1.5 px-2.5 py-0.5 rounded-full bg-amber-400 text-slate-950 text-[11px] font-bold">${toBnDigits(pendingMinusCount)} টি অ্যাপ্রুভাল বাকি</span>` : ''}
           </div>
           <button onclick="openClientDashboard()" class="w-full py-2.5 rounded-xl bg-white text-indigo-800 font-bold text-xs sm:text-sm shadow">
             ভিতরে প্রবেশ করুন →
@@ -1045,19 +949,18 @@
         `;
       } else {
         clientBox.innerHTML = `
-          <div class="w-11 h-11 sm:w-12 sm:h-12 rounded-2xl bg-white/15 flex items-center justify-center">
-            <i data-lucide="user-check" class="w-5 h-5 sm:w-6 sm:h-6 text-amber-300"></i>
+          <div class="w-12 h-12 rounded-2xl bg-white/15 flex items-center justify-center">
+            <i data-lucide="user-check" class="w-6 h-6 text-amber-300"></i>
           </div>
-          <div class="my-2.5">
-            <h2 class="text-lg sm:text-2xl font-bold">ক্লায়েন্ট লগইন</h2>
-            <p class="text-[11px] sm:text-sm text-indigo-100 mt-1">রেজিস্ট্রেশনকৃত ফোন নম্বর দিয়ে লগইন করুন</p>
+          <div class="my-3">
+            <h2 class="text-xl sm:text-2xl font-bold">ক্লায়েন্ট লগইন</h2>
+            <p class="text-xs sm:text-sm text-indigo-100 mt-1">রেজিস্ট্রেশনকৃত ফোন নম্বর দিয়ে লগইন করুন</p>
           </div>
-          <button onclick="openClientLoginModal()" class="w-full py-2.5 sm:py-3 rounded-xl bg-white text-indigo-800 font-bold text-xs sm:text-sm shadow">
+          <button onclick="openClientLoginModal()" class="w-full py-3 rounded-xl bg-white text-indigo-800 font-bold text-xs sm:text-sm shadow">
             লগইন করুন
           </button>
         `;
       }
-
       const workerBox = document.getElementById('home-worker-box');
       const worker = appState.fieldWorkers.find(w => w.id === loggedWorkerId);
       if (worker) {
@@ -1068,9 +971,9 @@
               লগআউট
             </button>
           </div>
-          <div onclick="openWorkerDashboard()" class="cursor-pointer flex flex-col items-center text-center my-2.5">
-            <img src="${worker.photo}" onerror="this.src='${makeAvatarFallback('মাঠকর্মী', '0d9488')}'" class="w-16 h-16 sm:w-24 sm:h-24 rounded-2xl object-cover border-2 border-amber-300 shadow-lg" />
-            <div class="text-sm sm:text-lg font-bold mt-2 line-clamp-1">${worker.name}</div>
+          <div onclick="openWorkerDashboard()" class="cursor-pointer flex flex-col items-center text-center my-3">
+            <img src="${worker.photo}" onerror="this.src='${makeAvatarFallback('মাঠকর্মী', '0d9488')}'" class="w-20 h-20 sm:w-24 sm:h-24 rounded-2xl object-cover border-2 border-amber-300 shadow-lg" />
+            <div class="text-base sm:text-lg font-bold mt-2 line-clamp-1">${worker.name}</div>
             <div class="text-xs text-emerald-100 line-clamp-1">${worker.address || toBnDigits(worker.phone)}</div>
           </div>
           <button onclick="openWorkerDashboard()" class="w-full py-2.5 rounded-xl bg-white text-teal-800 font-bold text-xs sm:text-sm shadow">
@@ -1079,20 +982,19 @@
         `;
       } else {
         workerBox.innerHTML = `
-          <div class="w-11 h-11 sm:w-12 sm:h-12 rounded-2xl bg-white/15 flex items-center justify-center">
-            <i data-lucide="briefcase" class="w-5 h-5 sm:w-6 sm:h-6 text-amber-300"></i>
+          <div class="w-12 h-12 rounded-2xl bg-white/15 flex items-center justify-center">
+            <i data-lucide="briefcase" class="w-6 h-6 text-amber-300"></i>
           </div>
-          <div class="my-2.5">
-            <h2 class="text-lg sm:text-2xl font-bold">মাঠকর্মী লগইন</h2>
-            <p class="text-[11px] sm:text-sm text-emerald-100 mt-1">ফোন নম্বর এবং পাসওয়ার্ড দিয়ে লগইন করুন</p>
+          <div class="my-3">
+            <h2 class="text-xl sm:text-2xl font-bold">মাঠকর্মী লগইন</h2>
+            <p class="text-xs sm:text-sm text-emerald-100 mt-1">ফোন নম্বর এবং পাসওয়ার্ড দিয়ে লগইন করুন</p>
           </div>
-          <button onclick="openWorkerLoginModal()" class="w-full py-2.5 sm:py-3 rounded-xl bg-white text-teal-800 font-bold text-xs sm:text-sm shadow">
+          <button onclick="openWorkerLoginModal()" class="w-full py-3 rounded-xl bg-white text-teal-800 font-bold text-xs sm:text-sm shadow">
             লগইন করুন
           </button>
         `;
       }
     }
-
     function openClientLoginModal() {
       openModalShell(
         `<i data-lucide="user-check" class="w-5 h-5"></i> <span>ক্লায়েন্ট লগইন</span>`,
@@ -1109,11 +1011,10 @@
         `
       );
     }
-
     function submitClientLogin(e) {
       e.preventDefault();
       const phone = toEnDigits(document.getElementById('login-client-phone').value).trim();
-      const found = appState.members.find(m => toEnDigits(String(m.phone)).trim() === phone);
+      const found = appState.members.find(m => String(m.phone).trim() === phone);
       if (!found) {
         showToast('এই ফোন নম্বরে কোনো অ্যাকাউন্ট পাওয়া যায়নি।', 'error');
         return;
@@ -1124,14 +1025,12 @@
       openClientDashboard();
       showToast(`স্বাগতম, ${found.name}!`, 'success');
     }
-
     function logoutClient() {
       loggedClientId = null;
       localStorage.removeItem(CLIENT_SESSION_KEY);
       goHome();
       showToast('লগআউট হয়েছে', 'info');
     }
-
     function openWorkerLoginModal() {
       openModalShell(
         `<i data-lucide="briefcase" class="w-5 h-5"></i> <span>মাঠকর্মী লগইন</span>`,
@@ -1152,12 +1051,11 @@
         `
       );
     }
-
     function submitWorkerLogin(e) {
       e.preventDefault();
       const phone = toEnDigits(document.getElementById('login-worker-phone').value).trim();
       const pass = (document.getElementById('login-worker-pass').value || '').trim();
-      const found = appState.fieldWorkers.find(w => toEnDigits(String(w.phone)).trim() === phone && w.active !== false);
+      const found = appState.fieldWorkers.find(w => String(w.phone).trim() === phone && w.active !== false);
       if (!found) {
         showToast('এই ফোন নম্বরে কোনো মাঠকর্মী পাওয়া যায়নি।', 'error');
         return;
@@ -1179,14 +1077,12 @@
       openWorkerDashboard();
       showToast(`স্বাগতম, ${found.name}!`, 'success');
     }
-
     function logoutWorker() {
       loggedWorkerId = null;
       localStorage.removeItem(WORKER_SESSION_KEY);
       goHome();
       showToast('লগআউট হয়েছে', 'info');
     }
-
     function openWorkerChangePasswordModal() {
       const worker = appState.fieldWorkers.find(w => w.id === loggedWorkerId);
       if (!worker) return;
@@ -1216,8 +1112,7 @@
         `
       );
     }
-
-    async function submitWorkerChangePassword(e) {
+    function submitWorkerChangePassword(e) {
       e.preventDefault();
       const worker = appState.fieldWorkers.find(w => w.id === loggedWorkerId);
       if (!worker) return;
@@ -1234,11 +1129,10 @@
         return;
       }
       worker.personalPassword = newInput;
-      await saveState(true);
+      saveState(true);
       closeAppModal();
       showToast('আপনার ব্যক্তিগত পাসওয়ার্ড সফলভাবে পরিবর্তিত হয়েছে!', 'success');
     }
-
     // =======================================================================
     // CLIENT DASHBOARD
     // =======================================================================
@@ -1251,14 +1145,12 @@
       showOnlyView('view-client-dashboard');
       renderClientDashboard();
     }
-
     function renderClientDashboard() {
       const client = appState.members.find(m => m.id === loggedClientId);
       if (!client) return;
       document.getElementById('c-org-name').textContent = appState.org.name;
       document.getElementById('c-org-address').textContent = appState.org.address;
       document.getElementById('c-live-clock').textContent = formatClockHeader(new Date());
-
       const commColors = [
         'from-blue-50 to-indigo-50 border-indigo-200 text-indigo-950',
         'from-emerald-50 to-teal-50 border-emerald-200 text-emerald-950',
@@ -1266,13 +1158,14 @@
         'from-purple-50 to-pink-50 border-purple-200 text-purple-950'
       ];
       document.getElementById('c-committee-grid').innerHTML = appState.org.committee.slice(0, 4).map((c, idx) => `
-        <div class="rounded-2xl bg-gradient-to-br ${commColors[idx % 4]} border p-1.5 sm:p-2.5 flex flex-col items-center text-center min-w-0">
-          <img src="${c.photo}" onerror="this.src='${makeAvatarFallback('কমিটি')}'" class="w-10 h-10 sm:w-12 sm:h-12 rounded-xl object-cover border border-white shadow shrink-0" />
-          <div class="text-[10px] sm:text-xs font-bold truncate w-full mt-1">${c.name}</div>
-          <div class="text-[9px] sm:text-[11px] opacity-80 truncate w-full">${c.designation}</div>
+        <div class="rounded-2xl bg-gradient-to-br ${commColors[idx % 4]} border p-2.5 flex items-center gap-2.5">
+          <img src="${c.photo}" onerror="this.src='${makeAvatarFallback('কমিটি')}'" class="w-11 h-11 rounded-xl object-cover border border-white shadow shrink-0" />
+          <div class="min-w-0">
+            <div class="text-xs font-bold truncate">${c.name}</div>
+            <div class="text-[11px] opacity-80 truncate">${c.designation}</div>
+          </div>
         </div>
       `).join('');
-
       const pendingList = appState.pendingApprovals.filter(a => a.memberId === client.id && a.status === 'pending');
       const approvalContainer = document.getElementById('client-pending-approvals-box');
       if (pendingList.length > 0) {
@@ -1300,7 +1193,6 @@
         approvalContainer.classList.add('hidden');
         approvalContainer.innerHTML = '';
       }
-
       document.getElementById('c-photo').src = client.photo;
       document.getElementById('c-serial').textContent = `সিরিয়াল #${toBnDigits(client.serialNo)}`;
       document.getElementById('c-name').textContent = client.name;
@@ -1310,12 +1202,10 @@
       document.getElementById('c-nominee').textContent = client.nominee?.name || '—';
       const worker = appState.fieldWorkers.find(w => w.id === client.assignedWorkerId);
       document.getElementById('c-assigned-worker').textContent = worker ? `${worker.name} (${toBnDigits(worker.phone)})` : 'নির্ধারিত হয়নি';
-
       document.getElementById('c-savings').textContent = formatBdt(client.savingsBalance);
       document.getElementById('c-loan-taken').textContent = formatBdt(client.loanTaken);
       document.getElementById('c-loan-rem').textContent = formatBdt(client.loanRemaining);
-      document.getElementById('c-net-due').textContent = formatBdt(SmartLedgerCalc.sub(client.loanRemaining, client.savingsBalance));
-
+      document.getElementById('c-net-due').textContent = formatBdt((client.loanRemaining || 0) - (client.savingsBalance || 0));
       const txs = [...(client.transactions || [])].reverse();
       document.getElementById('c-history-tbody').innerHTML = txs.length
         ? txs.map(tx => `
@@ -1331,27 +1221,23 @@
         `).join('')
         : `<tr><td colspan="5" class="py-6 text-center text-xs text-slate-400">কোনো লেনদেন নেই</td></tr>`;
     }
-
-    async function respondCustomerMinusApproval(approvalId, isApproved) {
+    function respondCustomerMinusApproval(approvalId, isApproved) {
       const ap = appState.pendingApprovals.find(a => a.id === approvalId);
       if (!ap || ap.status !== 'pending') return;
       const member = appState.members.find(m => m.id === ap.memberId);
       if (!member) return;
-
       if (!isApproved) {
         ap.status = 'rejected';
-        await saveState(true);
+        saveState(true);
         renderClientDashboard();
         showToast('মাইনাস অনুরোধ বাতিল করা হয়েছে।', 'info');
         return;
       }
-
       if (ap.amount > member.savingsBalance) {
         showToast('সঞ্চয় স্থিতি পর্যাপ্ত নয়।', 'error');
         return;
       }
-
-      member.savingsBalance = Math.max(0, SmartLedgerCalc.sub(member.savingsBalance, ap.amount));
+      member.savingsBalance = Math.max(0, member.savingsBalance - ap.amount);
       member.transactions.push({
         id: 'tx-' + Date.now(),
         timestamp: Date.now(),
@@ -1363,12 +1249,10 @@
         loanAfter: member.loanRemaining,
         note: ap.note || 'কাস্টমার অনুমোদিত উত্তোলন'
       });
-
-      const targetWorkerId = ap.workerId || member.assignedWorkerId;
-      if (targetWorkerId) {
-        const worker = appState.fieldWorkers.find(w => w.id === targetWorkerId);
+      if (ap.workerId) {
+        const worker = appState.fieldWorkers.find(w => w.id === ap.workerId);
         if (worker) {
-          worker.todayMinus = SmartLedgerCalc.add(worker.todayMinus, ap.amount);
+          worker.todayMinus = (Number(worker.todayMinus) || 0) + ap.amount;
           worker.todayLogs.push({
             id: 'wl-' + Date.now(),
             timestamp: Date.now(),
@@ -1380,13 +1264,11 @@
           });
         }
       }
-
       ap.status = 'approved';
-      await saveState(true);
+      saveState(true);
       renderClientDashboard();
       showToast(`${formatBdt(ap.amount)} সঞ্চয় মাইনাস অনুমোদিত হয়েছে!`, 'success');
     }
-
     function openClientDocumentsModal() {
       const m = appState.members.find(x => x.id === loggedClientId);
       if (!m) return;
@@ -1406,7 +1288,6 @@
         `
       );
     }
-
     function openClientPaymentModal() {
       const m = appState.members.find(x => x.id === loggedClientId);
       if (!m) return;
@@ -1452,14 +1333,13 @@
         `
       );
     }
-
     async function submitClientPayment(e) {
       e.preventDefault();
       const m = appState.members.find(x => x.id === loggedClientId);
       if (!m) return;
-      const amount = SmartLedgerCalc.safeNum(document.getElementById('cp-amount').value);
+      const amount = Number(toEnDigits(document.getElementById('cp-amount').value));
       if (!amount || amount <= 0) return;
-      const shot = await readImageFile(document.getElementById('cp-shot'), 260, 0.55);
+      const shot = await readImageFile(document.getElementById('cp-shot'), 420, 0.65);
       appState.paymentRequests.push({
         id: 'req-' + Date.now(),
         memberId: m.id,
@@ -1473,11 +1353,10 @@
         createdAt: Date.now(),
         status: 'pending'
       });
-      await saveState(true);
+      saveState(true);
       closeAppModal();
       showToast('পেমেন্ট রিকোয়েস্ট পাঠানো হয়েছে!', 'success');
     }
-
     // =======================================================================
     // FIELD WORKER DASHBOARD
     // =======================================================================
@@ -1490,27 +1369,31 @@
       showOnlyView('view-worker-dashboard');
       renderWorkerDashboard();
     }
-
     function renderWorkerDashboard() {
       const worker = appState.fieldWorkers.find(w => w.id === loggedWorkerId);
       if (!worker) return;
       document.getElementById('w-photo').src = worker.photo;
       document.getElementById('w-name').textContent = worker.name;
       document.getElementById('w-address-phone').textContent = `${worker.address ? worker.address + ' • ' : ''}ফোন: ${toBnDigits(worker.phone)}`;
-
-      const salDue = SmartLedgerCalc.safeNum(worker.salaryDue);
+      const salDue = Number(worker.salaryDue) || 0;
       const isOverdrawn = salDue < 0;
+      const preview = getWorkerCurrentMonthPendingPreview(worker);
       document.getElementById('w-salary-box').innerHTML = `
         <div class="font-bold text-amber-300">মাসিক স্যালারি: ${formatBdt(worker.monthlySalary)}</div>
-        <div>অ্যাডভান্স/নেওয়া: <strong>${formatBdt(worker.salaryTaken)}</strong></div>
+        <div class="text-[11px] text-emerald-100">যোগদান: ${formatBnDateOnly(worker.joinDate)}</div>
+        <div>মোট নিয়েছেন / ধার: <strong>${formatBdt(worker.salaryTaken)}</strong></div>
         <div class="pt-1 border-t border-white/15 flex items-center justify-between gap-2">
-          <span>${isOverdrawn ? 'বেশি নেওয়া (মাইনাস):' : 'বাকি পাবেন:'}</span>
+          <span>${isOverdrawn ? 'বেশি নেওয়া / ধার বাকি:' : 'জমা / বাকি পাবেন:'}</span>
           <span class="px-2 py-0.5 rounded-lg font-bold ${isOverdrawn ? 'bg-rose-600 text-white' : 'bg-emerald-400 text-slate-950'}">
             ${formatBdt(salDue)}
           </span>
         </div>
+        ${!preview.isCredited && preview.amount > 0 ? `
+          <div class="pt-1 text-[11px] text-amber-200/95">
+            চলতি মাসের হিসাব (${toBnDigits(preview.days)} দিন): <strong>${formatBdt(preview.amount)}</strong> (৩০ তারিখে জমা হবে)
+          </div>
+        ` : ''}
       `;
-
       document.getElementById('w-today-collected').textContent = formatBdt(worker.todayCollected);
       document.getElementById('w-today-minus').textContent = formatBdt(worker.todayMinus);
       document.getElementById('w-today-target').textContent = formatBdt(worker.todayTarget);
@@ -1518,7 +1401,6 @@
       document.getElementById('w-assigned-count').textContent = `${toBnDigits(assigned.length)} জন`;
       renderWorkerAssignedCustomers();
     }
-
     function renderWorkerAssignedCustomers() {
       const worker = appState.fieldWorkers.find(w => w.id === loggedWorkerId);
       const listEl = document.getElementById('w-assigned-list');
@@ -1529,12 +1411,10 @@
         if (!q) return true;
         return String(m.serialNo).toLowerCase().includes(q) || String(m.name).toLowerCase().includes(q) || String(m.phone).includes(q);
       });
-
       if (!assigned.length) {
         listEl.innerHTML = `<div class="col-span-full py-8 text-center text-sm text-slate-400">কোনো সদস্য নির্ধারণ করা হয়নি।</div>`;
         return;
       }
-
       listEl.innerHTML = assigned.map(m => `
         <div
           onclick="openWorkerCustomerActionModal('${m.id}')"
@@ -1556,7 +1436,6 @@
         </div>
       `).join('');
     }
-
     function openWorkerCustomerActionModal(memberId) {
       const worker = appState.fieldWorkers.find(w => w.id === loggedWorkerId);
       const member = appState.members.find(m => m.id === memberId);
@@ -1594,18 +1473,15 @@
         `
       );
     }
-
-    async function submitWorkerMemberTransaction(e, memberId) {
+    function submitWorkerMemberTransaction(e, memberId) {
       e.preventDefault();
       const worker = appState.fieldWorkers.find(w => w.id === loggedWorkerId);
       const member = appState.members.find(m => m.id === memberId);
       if (!worker || !member) return;
-
       const type = document.getElementById('wm-tx-type').value;
-      const amount = SmartLedgerCalc.safeNum(document.getElementById('wm-tx-amount').value);
+      const amount = Math.round(Number(toEnDigits(document.getElementById('wm-tx-amount').value)));
       const note = (document.getElementById('wm-tx-note').value || '').trim();
       if (!amount || amount <= 0) return;
-
       if (type === 'savings_withdraw') {
         if (amount > member.savingsBalance) {
           showToast('সঞ্চয় স্থিতি পর্যাপ্ত নয়।', 'error');
@@ -1621,14 +1497,13 @@
           createdAt: Date.now(),
           status: 'pending'
         });
-        await saveState(true);
+        saveState(true);
         closeAppModal();
         showToast('সদস্যের Approve রিকোয়েস্ট পাঠানো হয়েছে।', 'warning');
         return;
       }
-
       if (type === 'savings_deposit') {
-        member.savingsBalance = SmartLedgerCalc.add(member.savingsBalance, amount);
+        member.savingsBalance += amount;
         member.transactions.push({
           id: 'tx-' + Date.now(),
           timestamp: Date.now(),
@@ -1641,10 +1516,7 @@
           note
         });
       } else if (type === 'loan_repay') {
-        if (amount > member.loanRemaining && member.loanRemaining > 0) {
-          showToast(`সর্বোচ্চ ${formatBdt(member.loanRemaining)} লোন বাকি আছে।`, 'warning');
-        }
-        member.loanRemaining = Math.max(0, SmartLedgerCalc.sub(member.loanRemaining, amount));
+        member.loanRemaining = Math.max(0, member.loanRemaining - amount);
         member.transactions.push({
           id: 'tx-' + Date.now(),
           timestamp: Date.now(),
@@ -1657,8 +1529,7 @@
           note
         });
       }
-
-      worker.todayCollected = SmartLedgerCalc.add(worker.todayCollected, amount);
+      worker.todayCollected = (Number(worker.todayCollected) || 0) + amount;
       worker.todayLogs.push({
         id: 'wl-' + Date.now(),
         timestamp: Date.now(),
@@ -1668,13 +1539,11 @@
         type: 'plus',
         amount
       });
-
-      await saveState(true);
+      saveState(true);
       closeAppModal();
       renderWorkerDashboard();
       showToast(`${formatBdt(amount)} যুক্ত হয়েছে!`, 'success');
     }
-
     // =======================================================================
     // 5-STEP SECURITY GATES + GOOGLE ACCOUNT POPUP + 11-DIGIT MASTER KEY
     // =======================================================================
@@ -1688,7 +1557,6 @@
       showOnlyView('view-admin-steps');
       renderAdminStepScreen();
     }
-
     function openElevenDigitMasterKeyModal(targetStep) {
       openModalShell(
         `<i data-lucide="key-round" class="w-5 h-5"></i> <span>১১ ডিজিট মাস্টার কি</span>`,
@@ -1714,7 +1582,6 @@
       );
       setTimeout(() => document.getElementById('master-11-key-input')?.focus(), 50);
     }
-
     function verifyElevenDigitMasterKey(e, targetStep) {
       e.preventDefault();
       const entered = toEnDigits(document.getElementById('master-11-key-input').value).trim();
@@ -1726,7 +1593,6 @@
       grantAdminStepAccess(targetStep);
       showToast('মাস্টার কি যাচাই সফল হয়েছে!', 'success');
     }
-
     function openStepGate(targetStep) {
       if (targetStep === 4) {
         openModalShell(
@@ -1759,7 +1625,6 @@
         );
         return;
       }
-
       const prompts = {
         1: { label: 'পাসওয়ার্ড দিন', placeholder: '••••••••', type: 'password', btn: 'প্রবেশ করুন' },
         2: { label: 'পাসওয়ার্ড দিন', placeholder: '••••••••', type: 'password', btn: 'প্রবেশ করুন' },
@@ -1783,7 +1648,6 @@
       );
       setTimeout(() => document.getElementById('step-gate-input')?.focus(), 50);
     }
-
     async function triggerGooglePopupLogin(targetStep) {
       const configuredEmail = (appState.vaultAuth?.step4GoogleEmail || '').trim().toLowerCase();
       if (!configuredEmail) {
@@ -1804,7 +1668,6 @@
         showToast('Google লগইন বাতিল বা ব্যর্থ হয়েছে।', 'error');
       }
     }
-
     function verifyStepGate(e, step) {
       e.preventDefault();
       const raw = (document.getElementById('step-gate-input').value || '').trim();
@@ -1816,47 +1679,83 @@
         showToast('মাস্টার কি দিয়ে প্রবেশ সম্পন্ন হয়েছে!', 'success');
         return;
       }
-
       let valid = false;
       if (step === 1) valid = !!v.step1Pass && raw === v.step1Pass;
       if (step === 2) valid = !!v.step2Pass && raw === v.step2Pass;
       if (step === 3) valid = !!v.step3Pass && raw === v.step3Pass;
       if (step === 5) valid = !!v.step5Phone && rawEn === toEnDigits(v.step5Phone).trim();
-
       if (!valid) {
         showToast('সঠিক তথ্য দিন।', 'error');
         return;
       }
       grantAdminStepAccess(step);
     }
-
     function triggerNextAdminStep() {
       const cur = getCurrentAdminStep();
       if (cur >= 1 && cur < 5) {
         openStepGate(cur + 1);
       }
     }
-
     // =======================================================================
     // FINANCIAL SUMMARY & STEP RENDERERS (STEPS 1 - 5)
     // =======================================================================
     function getFullFinancialSummary() {
-      return SmartLedgerCalc.recalculateAllBalances(appState);
+      const tStr = todayISO();
+      let todaySavingsDeposit = 0;
+      let todayLoanRepay = 0;
+      let todayLoanDisbursed = 0;
+      let totalMarketLoanDue = 0;
+      let totalMemberSavings = 0;
+      appState.members.forEach(m => {
+        const loanRem = Number(m.loanRemaining) || 0;
+        totalMarketLoanDue += loanRem;
+        totalMemberSavings += Number(m.savingsBalance) || 0;
+        (m.transactions || []).forEach(tx => {
+          if (tx.dateStr === tStr) {
+            const amt = Number(tx.amount) || 0;
+            if (tx.type === 'savings_deposit') todaySavingsDeposit += amt;
+            if (tx.type === 'loan_repay') todayLoanRepay += amt;
+            if (tx.type === 'loan_disburse') todayLoanDisbursed += amt;
+          }
+        });
+      });
+      let totalWorkerSalaryDue = 0;
+      let totalWorkerAdvanceTaken = 0;
+      appState.fieldWorkers.forEach(w => {
+        const due = Number(w.salaryDue) || 0;
+        if (due > 0) {
+          totalWorkerSalaryDue += due;
+        } else if (due < 0) {
+          // If worker took extra advance beyond earned salary, track overdrawn amount
+          totalWorkerAdvanceTaken += Math.abs(due);
+        }
+      });
+      const cashInHand =
+        (todaySavingsDeposit + todayLoanRepay) -
+        todayLoanDisbursed -
+        totalWorkerAdvanceTaken -
+        totalWorkerSalaryDue;
+      return {
+        todaySavingsDeposit,
+        todayLoanRepay,
+        todayLoanDisbursed,
+        totalMarketLoanDue,
+        totalMemberSavings,
+        totalWorkerSalaryDue,
+        cashInHand
+      };
     }
-
     function renderAdminStepScreen() {
       const step = getCurrentAdminStep();
       const heading = document.getElementById('adm-panel-heading');
       const nextDotWrapper = document.getElementById('adm-next-dot-wrapper');
       const container = document.getElementById('adm-step-dynamic-content');
       heading.textContent = appState.org.name;
-
       if (step < 5) {
         nextDotWrapper.classList.remove('hidden');
       } else {
         nextDotWrapper.classList.add('hidden');
       }
-
       if (step === 1) {
         const workers = appState.fieldWorkers;
         const count = workers.length;
@@ -1869,7 +1768,6 @@
           count <= 2 ? 'w-20 h-20 sm:w-24 sm:h-24' :
           count <= 4 ? 'w-14 h-14 sm:w-16 sm:h-16' :
           'w-11 h-11 sm:w-12 sm:h-12';
-
         container.innerHTML = `
           <div class="rounded-3xl bg-white p-4 sm:p-6 border border-indigo-100 shadow-card space-y-4">
             <div class="flex items-center justify-between">
@@ -1909,12 +1807,11 @@
         lucide.createIcons();
         return;
       }
-
       if (step === 2) {
         const s = getFullFinancialSummary();
         const isCashNegative = s.cashInHand < 0;
         container.innerHTML = `
-          <div class="rounded-3xl bg-gradient-to-br from-rose-600 via-purple-700 to-indigo-800 text-white p-4 sm:p-6 shadow-card space-y-4">
+          <div class="rounded-3xl bg-gradient-to-br from-rose-600 via-purple-700 to-indigo-800 text-white p-4 sm:p-6 shadow-card">
             <div class="grid grid-cols-2 gap-3 sm:gap-4">
               <div class="rounded-2xl bg-white/15 border border-white/20 p-3.5 sm:p-4">
                 <div class="text-xs sm:text-sm text-emerald-100 font-semibold">আজকের সঞ্চয় জমা</div>
@@ -1932,20 +1829,13 @@
                 <div class="text-xs sm:text-sm text-rose-100 font-semibold">মার্কেটে টোটাল কত টাকা বাকি</div>
                 <div class="text-xl sm:text-3xl font-bold mt-1">${formatBdt(s.totalMarketLoanDue)}</div>
               </div>
-              <div class="rounded-2xl bg-sky-400/20 border border-sky-300/40 p-3.5 sm:p-4">
-                <div class="text-xs sm:text-sm text-sky-100 font-bold">সদস্যদের মোট সঞ্চয় তহবিল</div>
-                <div class="text-xl sm:text-3xl font-bold mt-1 text-sky-200">${formatBdt(s.totalSavingsAllTime)}</div>
-              </div>
               <div class="rounded-2xl bg-amber-400/20 border border-amber-300/40 p-3.5 sm:p-4">
                 <div class="text-xs sm:text-sm text-amber-200 font-bold">মাঠকর্মীদের বেতন বাকি</div>
                 <div class="text-xl sm:text-3xl font-bold mt-1 text-amber-200">${formatBdt(s.totalWorkerSalaryDue)}</div>
               </div>
-              <div class="col-span-2 rounded-2xl ${isCashNegative ? 'bg-rose-950/80 border-rose-400' : 'bg-emerald-950/60 border-emerald-300/50'} border-2 p-4 sm:p-5 flex items-center justify-between">
-                <div>
-                  <div class="text-xs sm:text-sm font-bold ${isCashNegative ? 'text-rose-200' : 'text-emerald-200'}">টোটাল হাতে ক্যাশ আছে (সর্বমোট ব্যালেন্স)</div>
-                  <div class="text-[11px] text-white/75 mt-0.5">মোট সঞ্চয় + লোন আদায় − লোন বিতরণ − পরিশোধিত বেতন</div>
-                </div>
-                <div class="text-2xl sm:text-4xl font-bold ${isCashNegative ? 'text-rose-300' : 'text-white'}">${formatBdt(s.cashInHand)}</div>
+              <div class="rounded-2xl ${isCashNegative ? 'bg-rose-950/80 border-rose-400' : 'bg-emerald-950/60 border-emerald-300/50'} border-2 p-3.5 sm:p-4">
+                <div class="text-xs sm:text-sm font-bold ${isCashNegative ? 'text-rose-200' : 'text-emerald-200'}">টোটাল হাতে ক্যাশ আছে</div>
+                <div class="text-xl sm:text-3xl font-bold mt-1 ${isCashNegative ? 'text-rose-300' : 'text-white'}">${formatBdt(s.cashInHand)}</div>
               </div>
             </div>
           </div>
@@ -1953,7 +1843,6 @@
         lucide.createIcons();
         return;
       }
-
       if (step === 3) {
         const pendingCount = appState.paymentRequests.filter(r => r.status === 'pending').length;
         container.innerHTML = `
@@ -1991,7 +1880,6 @@
         lucide.createIcons();
         return;
       }
-
       if (step === 4) {
         container.innerHTML = `
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -2000,7 +1888,7 @@
                 <h3 class="text-lg font-bold">মাঠকর্মী রেজিস্ট্রেশন</h3>
                 <i data-lucide="user-plus" class="w-5 h-5 text-amber-200"></i>
               </div>
-              <p class="text-xs text-teal-100">ছবি, এনআইডি, গ্যারান্টার ও মাসিক স্যালারি সেটআপ</p>
+              <p class="text-xs text-teal-100">ছবি, এনআইডি, গ্যারান্টার, যোগদান তারিখ ও মাসিক স্যালারি সেটআপ</p>
             </div>
             <div onclick="openCreateMemberModal()" class="tap-card cursor-pointer rounded-3xl bg-gradient-to-br from-indigo-600 to-blue-700 text-white p-5 shadow-card space-y-2">
               <div class="flex items-center justify-between">
@@ -2024,15 +1912,13 @@
               <p class="text-xs text-amber-100">পাসওয়ার্ড দেখা/সেট, স্যালারি প্লাস/মাইনাস ও লক-ডিলিট</p>
             </div>
           </div>
-
           <div onclick="openMainCustomersVaultModal()" class="tap-card cursor-pointer rounded-3xl bg-gradient-to-r from-emerald-600 via-teal-600 to-indigo-700 text-white p-5 shadow-card flex items-center justify-between">
             <div>
               <h3 class="text-lg sm:text-xl font-bold">সদস্য তালিকা (মেইন ডকুমেন্ট ও ডিলিট কন্ট্রোল)</h3>
-              <p class="text-xs text-emerald-100 mt-0.5">সকল কাস্টমারের নমিনি, গ্যারান্টার, এনআইডি, মাঠকর্মী পরিবর্তন ও ডিলিট</p>
+              <p class="text-xs text-emerald-100 mt-0.5">সকল কাস্টমারের নমিনি, গ্যারান্টার, এনআইডি ও লক আনলক করে ডিলিট</p>
             </div>
             <span class="px-3.5 py-1.5 rounded-xl bg-white text-slate-900 text-xs font-bold shrink-0">${toBnDigits(appState.members.length)} জন</span>
           </div>
-
           <!-- Admin Notice Board Publisher -->
           <div class="rounded-3xl bg-white p-5 sm:p-6 border-2 border-amber-300 shadow-card space-y-3">
             <div class="flex items-center justify-between">
@@ -2059,7 +1945,6 @@
         lucide.createIcons();
         return;
       }
-
       if (step === 5) {
         const v = appState.vaultAuth || {};
         const isMasterKeySet = !!(v.masterKeyLocked && v.elevenDigitMasterKey && String(v.elevenDigitMasterKey).length === 11);
@@ -2132,8 +2017,7 @@
         lucide.createIcons();
       }
     }
-
-    async function saveAdminNoticeBoard(e) {
+    function saveAdminNoticeBoard(e) {
       e.preventDefault();
       const text = (document.getElementById('adm-notice-input').value || '').trim();
       if (!text) return;
@@ -2141,11 +2025,10 @@
         text,
         updatedAt: Date.now()
       };
-      await saveState(true);
+      saveState(true);
       showToast('নোটিশ বোর্ড সফলভাবে আপডেট হয়েছে!', 'success');
     }
-
-    async function saveStep5VaultSettings(e) {
+    function saveStep5VaultSettings(e) {
       e.preventDefault();
       const prevAuth = appState.vaultAuth || {};
       let elevenDigitMasterKey = prevAuth.elevenDigitMasterKey || '';
@@ -2173,10 +2056,9 @@
         elevenDigitMasterKey,
         masterKeyLocked
       };
-      await saveState(true);
+      saveState(true);
       showToast('সিকিউরিটি সেটিংস সরাসরি Firebase-এ সংরক্ষিত হয়েছে!', 'success');
     }
-
     // =======================================================================
     // STEP 1 WORKER DETAIL + LOCKED REPLACE
     // =======================================================================
@@ -2195,7 +2077,6 @@
           </div>
         `).join('')
         : `<p class="text-xs text-slate-400">আজকের কোনো লেনদেন নেই।</p>`;
-
       openModalShell(
         `<i data-lucide="clipboard-list" class="w-5 h-5"></i> <span>${w.name} — আজকের হিসাব</span>`,
         `
@@ -2238,13 +2119,11 @@
         `
       );
     }
-
     function toggleStep1ReplaceLock(workerId) {
       step1ReplaceUnlocked[workerId] = !step1ReplaceUnlocked[workerId];
       openStep1WorkerDetailModal(workerId);
     }
-
-    async function executeWorkerDayReplace(workerId) {
+    function executeWorkerDayReplace(workerId) {
       const w = appState.fieldWorkers.find(x => x.id === workerId);
       if (!w) return;
       w.todayCollected = 0;
@@ -2252,110 +2131,10 @@
       w.todayLoanDisbursed = 0;
       w.todayLogs = [];
       step1ReplaceUnlocked[workerId] = false;
-      await saveState(true);
+      saveState(true);
       openStep1WorkerDetailModal(workerId);
       showToast(`${w.name}-এর আজকের হিসাব ক্লিয়ার ও রিপ্লেস সম্পন্ন হয়েছে!`, 'success');
     }
-
-    // =======================================================================
-    // UNIFIED TRANSACTION PROCESSOR (Synchronizes Member, Worker & Cash)
-    // =======================================================================
-    function applyMemberTransactionLinked(member, mode, amt, note = 'অ্যাডমিন এন্ট্রি') {
-      const assignedWorker = appState.fieldWorkers.find(w => w.id === member.assignedWorkerId);
-
-      if (mode === 'savings_plus' || mode === 'savings_deposit') {
-        member.savingsBalance = SmartLedgerCalc.add(member.savingsBalance, amt);
-        member.transactions.push({
-          id: 'tx-' + Date.now(),
-          timestamp: Date.now(),
-          dateStr: todayISO(),
-          type: 'savings_deposit',
-          label: `সঞ্চয় জমা (${note})`,
-          amount: amt,
-          savingsAfter: member.savingsBalance,
-          loanAfter: member.loanRemaining
-        });
-        if (assignedWorker) {
-          assignedWorker.todayCollected = SmartLedgerCalc.add(assignedWorker.todayCollected, amt);
-          assignedWorker.todayLogs.push({
-            id: 'wl-' + Date.now(),
-            timestamp: Date.now(),
-            memberId: member.id,
-            memberName: member.name,
-            serialNo: member.serialNo,
-            type: 'plus',
-            amount: amt
-          });
-        }
-      } else if (mode === 'savings_minus' || mode === 'savings_withdraw') {
-        if (amt > member.savingsBalance) {
-          showToast('সদস্যের সঞ্চয় ব্যালেন্স পর্যাপ্ত নয়!', 'error');
-          return false;
-        }
-        member.savingsBalance = Math.max(0, SmartLedgerCalc.sub(member.savingsBalance, amt));
-        member.transactions.push({
-          id: 'tx-' + Date.now(),
-          timestamp: Date.now(),
-          dateStr: todayISO(),
-          type: 'savings_withdraw',
-          label: `সঞ্চয় মাইনাস (${note})`,
-          amount: amt,
-          savingsAfter: member.savingsBalance,
-          loanAfter: member.loanRemaining
-        });
-        if (assignedWorker) {
-          assignedWorker.todayMinus = SmartLedgerCalc.add(assignedWorker.todayMinus, amt);
-          assignedWorker.todayLogs.push({
-            id: 'wl-' + Date.now(),
-            timestamp: Date.now(),
-            memberId: member.id,
-            memberName: member.name,
-            serialNo: member.serialNo,
-            type: 'minus',
-            amount: amt
-          });
-        }
-      } else if (mode === 'loan_repay') {
-        member.loanRemaining = Math.max(0, SmartLedgerCalc.sub(member.loanRemaining, amt));
-        member.transactions.push({
-          id: 'tx-' + Date.now(),
-          timestamp: Date.now(),
-          dateStr: todayISO(),
-          type: 'loan_repay',
-          label: `লোন জমা (${note})`,
-          amount: amt,
-          savingsAfter: member.savingsBalance,
-          loanAfter: member.loanRemaining
-        });
-        if (assignedWorker) {
-          assignedWorker.todayCollected = SmartLedgerCalc.add(assignedWorker.todayCollected, amt);
-          assignedWorker.todayLogs.push({
-            id: 'wl-' + Date.now(),
-            timestamp: Date.now(),
-            memberId: member.id,
-            memberName: member.name,
-            serialNo: member.serialNo,
-            type: 'plus',
-            amount: amt
-          });
-        }
-      } else if (mode === 'loan_disburse') {
-        member.loanTaken = SmartLedgerCalc.add(member.loanTaken, amt);
-        member.loanRemaining = SmartLedgerCalc.add(member.loanRemaining, amt);
-        member.transactions.push({
-          id: 'tx-' + Date.now(),
-          timestamp: Date.now(),
-          dateStr: todayISO(),
-          type: 'loan_disburse',
-          label: `নতুন লোন বিতরণ (${note})`,
-          amount: amt,
-          savingsAfter: member.savingsBalance,
-          loanAfter: member.loanRemaining
-        });
-      }
-      return true;
-    }
-
     // =======================================================================
     // STEP 3 MEMBERS & DIGITAL/CASH TRANSACTIONS
     // =======================================================================
@@ -2378,7 +2157,6 @@
       );
       renderStep3MembersList();
     }
-
     function renderStep3MembersList() {
       const box = document.getElementById('s3-members-list');
       if (!box) return;
@@ -2392,8 +2170,7 @@
       }
       box.innerHTML = list.map(m => {
         const unlocked = step3UnlockedMemberId === m.id;
-        const paidLoan = Math.max(0, SmartLedgerCalc.sub(m.loanTaken, m.loanRemaining));
-        const worker = appState.fieldWorkers.find(w => w.id === m.assignedWorkerId);
+        const paidLoan = Math.max(0, (Number(m.loanTaken) || 0) - (Number(m.loanRemaining) || 0));
         return `
           <div class="rounded-2xl bg-white border-2 ${unlocked ? 'border-amber-400' : 'border-slate-200'} p-4 space-y-3">
             <div class="flex flex-wrap items-center justify-between gap-2">
@@ -2403,7 +2180,6 @@
                   <span class="px-2 py-0.5 rounded-full bg-indigo-100 text-indigo-800 text-xs font-bold">#${toBnDigits(m.serialNo)}</span>
                   <span class="text-xs text-slate-500 ml-1">${toBnDigits(m.phone)}</span>
                   <div class="text-base font-bold text-slate-900">${m.name}</div>
-                  <div class="text-[11px] text-teal-700 font-semibold">মাঠকর্মী: ${worker ? worker.name : 'নির্ধারিত নেই'}</div>
                 </div>
               </div>
               <div class="flex items-center gap-2">
@@ -2447,28 +2223,35 @@
       }).join('');
       lucide.createIcons();
     }
-
     function toggleStep3MemberLock(memberId) {
       step3UnlockedMemberId = step3UnlockedMemberId === memberId ? null : memberId;
       renderStep3MembersList();
     }
-
-    async function submitStep3UnlockedAdjust(e, memberId) {
+    function submitStep3UnlockedAdjust(e, memberId) {
       e.preventDefault();
       const m = appState.members.find(x => x.id === memberId);
       if (!m) return;
       const mode = document.getElementById(`s3-adj-type-${memberId}`).value;
-      const amt = SmartLedgerCalc.safeNum(document.getElementById(`s3-adj-amt-${memberId}`).value);
+      const amt = Math.round(Number(toEnDigits(document.getElementById(`s3-adj-amt-${memberId}`).value)));
       if (!amt || amt <= 0) return;
-
-      const ok = applyMemberTransactionLinked(m, mode, amt, 'অ্যাডমিন প্যানেল');
-      if (!ok) return;
-
-      await saveState(true);
+      if (mode === 'savings_plus') {
+        m.savingsBalance += amt;
+        m.transactions.push({ id: 'tx-' + Date.now(), timestamp: Date.now(), dateStr: todayISO(), type: 'savings_deposit', label: 'সঞ্চয় জমা', amount: amt, savingsAfter: m.savingsBalance, loanAfter: m.loanRemaining });
+      } else if (mode === 'savings_minus') {
+        m.savingsBalance = Math.max(0, m.savingsBalance - amt);
+        m.transactions.push({ id: 'tx-' + Date.now(), timestamp: Date.now(), dateStr: todayISO(), type: 'savings_withdraw', label: 'সঞ্চয় মাইনাস', amount: amt, savingsAfter: m.savingsBalance, loanAfter: m.loanRemaining });
+      } else if (mode === 'loan_repay') {
+        m.loanRemaining = Math.max(0, m.loanRemaining - amt);
+        m.transactions.push({ id: 'tx-' + Date.now(), timestamp: Date.now(), dateStr: todayISO(), type: 'loan_repay', label: 'লোন জমা', amount: amt, savingsAfter: m.savingsBalance, loanAfter: m.loanRemaining });
+      } else if (mode === 'loan_disburse') {
+        m.loanTaken += amt;
+        m.loanRemaining += amt;
+        m.transactions.push({ id: 'tx-' + Date.now(), timestamp: Date.now(), dateStr: todayISO(), type: 'loan_disburse', label: 'লোন বিতরণ', amount: amt, savingsAfter: m.savingsBalance, loanAfter: m.loanRemaining });
+      }
+      saveState(true);
       renderStep3MembersList();
       showToast('হিসাব রিয়েল-টাইম আপডেট হয়েছে!', 'success');
     }
-
     function openStep3PaymentsAndCashModal() {
       const reqs = [...appState.paymentRequests].reverse();
       openModalShell(
@@ -2514,47 +2297,89 @@
         `
       );
     }
-
-    async function submitStep3ManualLedger(e) {
+    function submitStep3ManualLedger(e) {
       e.preventDefault();
       const m = appState.members.find(x => x.id === document.getElementById('s3-m-sel').value);
       if (!m) return;
       const cat = document.getElementById('s3-m-cat').value;
-      const amt = SmartLedgerCalc.safeNum(document.getElementById('s3-m-amt').value);
+      const amt = Math.round(Number(toEnDigits(document.getElementById('s3-m-amt').value)));
       if (!amt || amt <= 0) return;
-
-      const ok = applyMemberTransactionLinked(m, cat, amt, 'ক্যাশ/অফিস এন্ট্রি');
-      if (!ok) return;
-
-      await saveState(true);
+      if (cat === 'savings_deposit') {
+        m.savingsBalance += amt;
+        m.transactions.push({ id: 'tx-' + Date.now(), timestamp: Date.now(), dateStr: todayISO(), type: 'savings_deposit', label: 'সঞ্চয় জমা', amount: amt, savingsAfter: m.savingsBalance, loanAfter: m.loanRemaining });
+      } else if (cat === 'savings_withdraw') {
+        m.savingsBalance = Math.max(0, m.savingsBalance - amt);
+        m.transactions.push({ id: 'tx-' + Date.now(), timestamp: Date.now(), dateStr: todayISO(), type: 'savings_withdraw', label: 'সঞ্চয় মাইনাস', amount: amt, savingsAfter: m.savingsBalance, loanAfter: m.loanRemaining });
+      } else if (cat === 'loan_repay') {
+        m.loanRemaining = Math.max(0, m.loanRemaining - amt);
+        m.transactions.push({ id: 'tx-' + Date.now(), timestamp: Date.now(), dateStr: todayISO(), type: 'loan_repay', label: 'লোন জমা', amount: amt, savingsAfter: m.savingsBalance, loanAfter: m.loanRemaining });
+      } else if (cat === 'loan_disburse') {
+        m.loanTaken += amt;
+        m.loanRemaining += amt;
+        m.transactions.push({ id: 'tx-' + Date.now(), timestamp: Date.now(), dateStr: todayISO(), type: 'loan_disburse', label: 'লোন বিতরণ', amount: amt, savingsAfter: m.savingsBalance, loanAfter: m.loanRemaining });
+      }
+      saveState(true);
       openStep3PaymentsAndCashModal();
       showToast('লেনদেন সম্পন্ন হয়েছে!', 'success');
     }
-
-    async function decidePaymentReq(reqId, approve) {
+    function decidePaymentReq(reqId, approve) {
       const r = appState.paymentRequests.find(x => x.id === reqId);
       if (!r || r.status !== 'pending') return;
       if (approve) {
         const m = appState.members.find(x => x.id === r.memberId);
         if (m) {
-          applyMemberTransactionLinked(m, r.targetType, r.amount, `${r.method} অনুমোদিত`);
+          if (r.targetType === 'loan_repay') {
+            m.loanRemaining = Math.max(0, m.loanRemaining - r.amount);
+          } else {
+            m.savingsBalance += r.amount;
+          }
+          m.transactions.push({
+            id: 'tx-' + Date.now(),
+            timestamp: Date.now(),
+            dateStr: todayISO(),
+            type: r.targetType === 'loan_repay' ? 'loan_repay' : 'savings_deposit',
+            label: `${r.method} পেমেন্ট অনুমোদিত`,
+            amount: r.amount,
+            savingsAfter: m.savingsBalance,
+            loanAfter: m.loanRemaining
+          });
         }
         r.status = 'approved';
       } else {
         r.status = 'rejected';
       }
-      await saveState(true);
+      saveState(true);
       openStep3PaymentsAndCashModal();
       showToast(approve ? 'পেমেন্ট অনুমোদিত হয়েছে!' : 'বাতিল হয়েছে', 'info');
     }
-
     // =======================================================================
     // STEP 4 REGISTRATIONS, WORKER PASSWORD VIEWER, COMMITTEE & VAULT
     // =======================================================================
     let step4UnlockedIds = {};
     let revealedWorkerPassIds = {};
 
+    function updateFieldWorkerSalaryPreview() {
+      const salInput = document.getElementById('fw-salary');
+      const joinInput = document.getElementById('fw-join-date');
+      const previewEl = document.getElementById('fw-salary-pro-rata-preview');
+      if (!salInput || !joinInput || !previewEl) return;
+
+      const monthlySal = Math.max(0, Number(toEnDigits(salInput.value)) || 0);
+      const joinStr = (joinInput.value || '').trim();
+      if (!monthlySal || !/^\d{4}-\d{2}-\d{2}$/.test(joinStr)) {
+        previewEl.innerHTML = 'মাসিক বেতন ও যোগদান তারিখ দিলে চলতি মাসের ১-৩০ দিনের হিসাব দেখাবে।';
+        return;
+      }
+      const [jy, jm, jd] = joinStr.split('-').map(Number);
+      const activeDays = jd <= 1 ? 30 : (jd >= 30 ? 1 : (30 - jd + 1));
+      const firstMonthEarned = jd <= 1 ? monthlySal : Math.round((monthlySal / 30) * activeDays);
+      previewEl.innerHTML = `
+        <strong>${BN_MONTHS[(jm - 1) % 12]} মাসের বেতন হিসাব:</strong> ${toBnDigits(jd)} তারিখে যোগদান করলে (${toBnDigits(activeDays)} দিন) ৩০ তারিখে জমা হবে <strong class="text-emerald-800">${formatBdt(firstMonthEarned)}</strong> এবং পরের মাস থেকে প্রতি ৩০ তারিখে <strong class="text-indigo-800">${formatBdt(monthlySal)}</strong> জমা হবে।
+      `;
+    }
+
     function openFieldWorkerRegisterModal() {
+      const defToday = todayISO();
       openModalShell(
         `<i data-lucide="user-plus" class="w-5 h-5"></i> <span>মাঠকর্মী রেজিস্ট্রেশন</span>`,
         `
@@ -2575,14 +2400,21 @@
               </div>
               <div>
                 <label class="block text-xs font-bold mb-1">মাসিক স্যালারি (৳) *</label>
-                <input id="fw-salary" type="number" min="0" required placeholder="12000" class="w-full px-3 py-2 rounded-xl border bg-white text-sm font-bold" />
+                <input id="fw-salary" type="number" min="0" required placeholder="10000" oninput="updateFieldWorkerSalaryPreview()" class="w-full px-3 py-2 rounded-xl border bg-white text-sm font-bold" />
               </div>
-            </div>
-            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <div>
+                <label class="block text-xs font-bold mb-1">যোগদানের তারিখ *</label>
+                <input id="fw-join-date" type="date" required value="${defToday}" onchange="updateFieldWorkerSalaryPreview()" class="w-full px-3 py-2 rounded-xl border bg-white text-sm font-bold" />
+              </div>
               <div>
                 <label class="block text-xs font-bold mb-1">এনআইডি নম্বর *</label>
                 <input id="fw-nid" type="text" required placeholder="NID নম্বর" class="w-full px-3 py-2 rounded-xl border bg-white text-sm" />
               </div>
+            </div>
+            <div id="fw-salary-pro-rata-preview" class="p-3 rounded-xl bg-white border border-teal-200 text-xs text-slate-700 leading-relaxed">
+              মাসিক বেতন ও যোগদান তারিখ দিলে চলতি মাসের ১-৩০ দিনের হিসাব দেখাবে।
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div>
                 <label class="block text-xs font-bold mb-1">ছবি *</label>
                 <input id="fw-photo" type="file" accept="image/*" required class="w-full text-xs" />
@@ -2608,110 +2440,86 @@
             </div>
             <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
               <div>
-                <label class="block text-xs font-bold mb-1">গ্যারান্টারের ছবি</label>
-                <input id="fwg-photo" type="file" accept="image/*" class="w-full text-xs" />
+                <label class="block text-xs font-bold mb-1">গ্যারান্টারের ছবি *</label>
+                <input id="fwg-photo" type="file" accept="image/*" required class="w-full text-xs" />
               </div>
               <div>
-                <label class="block text-xs font-bold mb-1">গ্যারান্টার এনআইডি সামনে</label>
-                <input id="fwg-nid-front" type="file" accept="image/*" class="w-full text-xs" />
+                <label class="block text-xs font-bold mb-1">গ্যারান্টার এনআইডি সামনে *</label>
+                <input id="fwg-nid-front" type="file" accept="image/*" required class="w-full text-xs" />
               </div>
               <div>
-                <label class="block text-xs font-bold mb-1">গ্যারান্টার এনআইডি পেছনে</label>
-                <input id="fwg-nid-back" type="file" accept="image/*" class="w-full text-xs" />
+                <label class="block text-xs font-bold mb-1">গ্যারান্টার এনআইডি পেছনে *</label>
+                <input id="fwg-nid-back" type="file" accept="image/*" required class="w-full text-xs" />
               </div>
             </div>
           </div>
-          <button id="fw-submit-btn" type="submit" class="w-full py-3 rounded-2xl bg-teal-600 hover:bg-teal-700 text-white font-bold text-sm shadow">
+          <button type="submit" class="w-full py-3 rounded-2xl bg-teal-600 hover:bg-teal-700 text-white font-bold text-sm shadow">
             রেজিস্ট্রেশন সম্পন্ন করুন
           </button>
         </form>
         `
       );
       bindImagePreview('fw-photo', 'fw-photo-prev');
+      updateFieldWorkerSalaryPreview();
     }
-
     async function submitFieldWorkerRegistration(e) {
       e.preventDefault();
-      const btn = document.getElementById('fw-submit-btn');
-      if (btn) {
-        btn.disabled = true;
-        btn.textContent = 'সংরক্ষণ হচ্ছে...';
+      const name = document.getElementById('fw-name').value.trim();
+      const phone = toEnDigits(document.getElementById('fw-phone').value).trim();
+      const address = document.getElementById('fw-addr').value.trim();
+      const monthlySalary = Math.max(0, Number(toEnDigits(document.getElementById('fw-salary').value)) || 0);
+      const joinDate = (document.getElementById('fw-join-date').value || todayISO()).trim();
+      const nidNumber = toEnDigits(document.getElementById('fw-nid').value).trim();
+      const gName = document.getElementById('fwg-name').value.trim();
+      const gPhone = toEnDigits(document.getElementById('fwg-phone').value).trim();
+      const photo = await readImageFile(document.getElementById('fw-photo'), 360, 0.65);
+      const nidFront = await readImageFile(document.getElementById('fw-nid-front'), 420, 0.65);
+      const nidBack = await readImageFile(document.getElementById('fw-nid-back'), 420, 0.65);
+      const gPhoto = await readImageFile(document.getElementById('fwg-photo'), 360, 0.65);
+      const gNidFront = await readImageFile(document.getElementById('fwg-nid-front'), 420, 0.65);
+      const gNidBack = await readImageFile(document.getElementById('fwg-nid-back'), 420, 0.65);
+      if (!name || !phone || !nidNumber || !gName || !gPhone || !photo || !nidFront || !nidBack || !gPhoto || !gNidFront || !gNidBack) {
+        showToast('সব বাধ্যতামূলক তথ্য ও ছবি দিন!', 'error');
+        return;
       }
-      try {
-        const name = document.getElementById('fw-name').value.trim();
-        const phone = toEnDigits(document.getElementById('fw-phone').value).trim();
-        const address = document.getElementById('fw-addr').value.trim();
-        const monthlySalary = Math.max(0, SmartLedgerCalc.safeNum(document.getElementById('fw-salary').value));
-        const nidNumber = toEnDigits(document.getElementById('fw-nid').value).trim();
-        const gName = document.getElementById('fwg-name').value.trim();
-        const gPhone = toEnDigits(document.getElementById('fwg-phone').value).trim();
-
-        const photo = await readImageFile(document.getElementById('fw-photo'), 220, 0.52);
-        const nidFront = await readImageFile(document.getElementById('fw-nid-front'), 280, 0.50);
-        const nidBack = await readImageFile(document.getElementById('fw-nid-back'), 280, 0.50);
-        const gPhoto = (await readImageFile(document.getElementById('fwg-photo'), 220, 0.52)) || makeAvatarFallback(gName, '4f46e5');
-        const gNidFront = (await readImageFile(document.getElementById('fwg-nid-front'), 280, 0.50)) || makeNidFallback('Guarantor NID Front');
-        const gNidBack = (await readImageFile(document.getElementById('fwg-nid-back'), 280, 0.50)) || makeNidFallback('Guarantor NID Back');
-
-        if (!name || !phone || !nidNumber || !gName || !gPhone || !photo || !nidFront || !nidBack) {
-          showToast('সব বাধ্যতামূলক তথ্য ও ছবি দিন!', 'error');
-          if (btn) { btn.disabled = false; btn.textContent = 'রেজিস্ট্রেশন সম্পন্ন করুন'; }
-          return;
-        }
-
-        if (appState.fieldWorkers.some(w => toEnDigits(String(w.phone)).trim() === phone)) {
-          showToast('এই ফোন নম্বরে ইতিমধ্যে মাঠকর্মী আছে।', 'error');
-          if (btn) { btn.disabled = false; btn.textContent = 'রেজিস্ট্রেশন সম্পন্ন করুন'; }
-          return;
-        }
-
-        const now = new Date();
-        const initialDue = now.getDate() >= 1 ? monthlySalary : 0;
-        appState.fieldWorkers.push({
-          id: 'fw-' + Date.now(),
-          name,
-          phone,
-          address,
-          personalPassword: '',
-          monthlySalary,
-          salaryDue: initialDue,
-          salaryTaken: 0,
-          nidNumber,
-          photo,
-          nidFront,
-          nidBack,
-          guarantor: { name: gName, phone: gPhone, photo: gPhoto, nidFront: gNidFront, nidBack: gNidBack },
-          active: true,
-          todayCollected: 0,
-          todayMinus: 0,
-          todayTarget: 0,
-          todayLoanDisbursed: 0,
-          todayLogs: [],
-          salaryLogs: initialDue > 0 ? [{
-            id: 'sl-' + Date.now(),
-            timestamp: Date.now(),
-            mode: 'due',
-            amount: initialDue,
-            note: 'প্রারম্ভিক মাসিক বেতন বাকি খাতায় যুক্ত'
-          }] : []
-        });
-
-        await saveState(true);
-        closeAppModal();
-        showToast(`${name} রেজিস্ট্রেশন সম্পন্ন হয়েছে!`, 'success');
-      } catch (err) {
-        console.error(err);
-        showToast('রেজিস্ট্রেশনে ত্রুটি হয়েছে, আবার চেষ্টা করুন।', 'error');
-        if (btn) { btn.disabled = false; btn.textContent = 'রেজিস্ট্রেশন সম্পন্ন করুন'; }
+      if (appState.fieldWorkers.some(w => w.phone === phone)) {
+        showToast('এই ফোন নম্বরে ইতিমধ্যে মাঠকর্মী আছে।', 'error');
+        return;
       }
+      // Salary starts at 0 due on registration; monthly settlement credits on 30th of each month based on 1-30 pro-rata days
+      appState.fieldWorkers.push({
+        id: 'fw-' + Date.now(),
+        name,
+        phone,
+        address,
+        joinDate,
+        personalPassword: '',
+        monthlySalary,
+        salaryDue: 0,
+        salaryTaken: 0,
+        creditedSalaryMonths: {},
+        nidNumber,
+        photo,
+        nidFront,
+        nidBack,
+        guarantor: { name: gName, phone: gPhone, photo: gPhoto, nidFront: gNidFront, nidBack: gNidBack },
+        active: true,
+        todayCollected: 0,
+        todayMinus: 0,
+        todayTarget: 0,
+        todayLoanDisbursed: 0,
+        todayLogs: [],
+        salaryLogs: []
+      });
+      await saveState(true);
+      closeAppModal();
+      showToast(`${name} রেজিস্ট্রেশন সম্পন্ন হয়েছে!`, 'success');
     }
-
     function toggleWorkerPassVisibility(workerId) {
       revealedWorkerPassIds[workerId] = !revealedWorkerPassIds[workerId];
       openMainOfficialsAndWorkersModal();
     }
-
-    async function saveAdminWorkerPassword(e, workerId) {
+    function saveAdminWorkerPassword(e, workerId) {
       e.preventDefault();
       const w = appState.fieldWorkers.find(x => x.id === workerId);
       if (!w) return;
@@ -2721,30 +2529,43 @@
         return;
       }
       w.personalPassword = newPass;
-      await saveState(true);
+      saveState(true);
       showToast(`${w.name}-এর পাসওয়ার্ড আপডেট হয়েছে!`, 'success');
     }
-
+    function updateWorkerMonthlySalaryFromAdmin(e, workerId) {
+      e.preventDefault();
+      const w = appState.fieldWorkers.find(x => x.id === workerId);
+      if (!w) return;
+      const newSal = Math.max(0, Math.round(Number(toEnDigits(document.getElementById(`wsal-base-${workerId}`).value)) || 0));
+      const newJoin = (document.getElementById(`wsal-join-${workerId}`).value || w.joinDate).trim();
+      w.monthlySalary = newSal;
+      if (/^\d{4}-\d{2}-\d{2}$/.test(newJoin)) {
+        w.joinDate = newJoin;
+      }
+      saveState(true);
+      openMainOfficialsAndWorkersModal();
+      showToast(`${w.name}-এর মাসিক বেতন ও যোগদান তারিখ আপডেট হয়েছে!`, 'success');
+    }
     function openMainOfficialsAndWorkersModal() {
       const defaultPass = appState.vaultAuth?.workerDefaultPass || '—';
       const html = appState.fieldWorkers.length
         ? appState.fieldWorkers.map((w, idx) => {
             const unlocked = !!step4UnlockedIds[w.id];
-            const dueVal = SmartLedgerCalc.safeNum(w.salaryDue);
+            const dueVal = Number(w.salaryDue) || 0;
             const activePass = (w.personalPassword || '').trim() || defaultPass;
             const isShown = !!revealedWorkerPassIds[w.id];
-            const assignedMembersCount = appState.members.filter(m => m.assignedWorkerId === w.id).length;
-
+            const preview = getWorkerCurrentMonthPendingPreview(w);
+            const recentSalLogs = [...(w.salaryLogs || [])].reverse().slice(0, 6);
             return `
               <div class="rounded-3xl bg-white border-2 ${unlocked ? 'border-amber-400' : 'border-slate-200'} p-4 space-y-3">
                 <div class="flex flex-wrap items-center justify-between gap-2">
                   <div class="flex items-center gap-3">
                     <img src="${w.photo}" onerror="this.src='${makeAvatarFallback('কর্মী', '0d9488')}'" class="w-14 h-14 rounded-2xl object-cover border shrink-0" />
                     <div>
-                      <div class="text-xs font-bold text-indigo-700">#${toBnDigits(idx + 1)} • ${toBnDigits(w.phone)} • সদস্য: ${toBnDigits(assignedMembersCount)} জন</div>
+                      <div class="text-xs font-bold text-indigo-700">#${toBnDigits(idx + 1)} • ${toBnDigits(w.phone)}</div>
                       <div class="text-base font-bold text-slate-900">${w.name}</div>
                       <div class="text-xs text-slate-500">${w.address || '—'} • এনআইডি: ${toBnDigits(w.nidNumber)}</div>
-                      <div class="text-[11px] text-slate-500">গ্যারান্টার: ${w.guarantor?.name || '—'} (${toBnDigits(w.guarantor?.phone || '—')})</div>
+                      <div class="text-[11px] font-semibold text-teal-700">যোগদানের তারিখ: ${formatBnDateOnly(w.joinDate)}</div>
                     </div>
                   </div>
                   <div class="flex items-center gap-2">
@@ -2757,7 +2578,6 @@
                     </button>
                   </div>
                 </div>
-
                 <!-- Worker Password Viewer & Reset Box (Admin Only) -->
                 <div class="p-3 rounded-2xl bg-slate-900 text-white space-y-2">
                   <div class="flex items-center justify-between gap-2 text-xs">
@@ -2774,60 +2594,87 @@
                     <button type="submit" class="px-3.5 py-1.5 rounded-xl bg-teal-500 hover:bg-teal-600 text-white text-xs font-bold shrink-0">পাসওয়ার্ড সেভ</button>
                   </form>
                 </div>
-
                 <div class="grid grid-cols-3 gap-2 text-xs">
                   <div class="p-2.5 rounded-xl bg-indigo-50 border border-indigo-100">মাসিক বেতন: <strong>${formatBdt(w.monthlySalary)}</strong></div>
-                  <div class="p-2.5 rounded-xl bg-amber-50 border border-amber-100">নিয়েছেন: <strong>${formatBdt(w.salaryTaken)}</strong></div>
+                  <div class="p-2.5 rounded-xl bg-amber-50 border border-amber-100">নিয়েছেন / ধার: <strong>${formatBdt(w.salaryTaken)}</strong></div>
                   <div class="p-2.5 rounded-xl ${dueVal < 0 ? 'bg-rose-100 border-rose-300 text-rose-900' : 'bg-emerald-50 border-emerald-200 text-emerald-900'}">
-                    ${dueVal < 0 ? 'বেশি নেওয়া:' : 'বাকি আছে:'} <strong>${formatBdt(dueVal)}</strong>
+                    ${dueVal < 0 ? 'বেশি নেওয়া / ধার:' : 'বাকি / জমা আছে:'} <strong>${formatBdt(dueVal)}</strong>
                   </div>
                 </div>
-
+                <div class="p-2.5 rounded-xl bg-sky-50 border border-sky-200 text-[11px] text-sky-950 flex flex-wrap items-center justify-between gap-2">
+                  ${preview.isCredited
+                    ? `<span>চলতি মাসের বেতন (<strong>${formatBdt(preview.amount)}</strong>) ইতিমধ্যে জমা খাতায় যুক্ত হয়েছে।</span>`
+                    : `<span>চলতি মাসের প্রাপ্য (${toBnDigits(preview.days)} দিন): <strong>${formatBdt(preview.amount)}</strong> (মাসের ৩০ তারিখে অটোমেটিক জমা হবে)</span>`
+                  }
+                </div>
+                ${unlocked ? `
+                  <form onsubmit="updateWorkerMonthlySalaryFromAdmin(event, '${w.id}')" class="p-3 rounded-2xl bg-amber-50/70 border border-amber-200 grid grid-cols-1 sm:grid-cols-3 gap-2">
+                    <div>
+                      <label class="block text-[11px] font-bold text-slate-700 mb-0.5">মাসিক বেতন নির্ধারণ (৳)</label>
+                      <input id="wsal-base-${w.id}" type="number" min="0" required value="${w.monthlySalary}" class="w-full px-3 py-1.5 rounded-xl border bg-white text-xs font-bold" />
+                    </div>
+                    <div>
+                      <label class="block text-[11px] font-bold text-slate-700 mb-0.5">যোগদান তারিখ</label>
+                      <input id="wsal-join-${w.id}" type="date" required value="${w.joinDate}" class="w-full px-3 py-1.5 rounded-xl border bg-white text-xs font-bold" />
+                    </div>
+                    <div class="flex items-end">
+                      <button type="submit" class="w-full px-3 py-1.5 rounded-xl bg-indigo-600 text-white text-xs font-bold">বেতন/তারিখ সেট করুন</button>
+                    </div>
+                  </form>
+                ` : ''}
                 <form onsubmit="submitWorkerSalaryAdjustment(event, '${w.id}')" class="pt-2 border-t border-slate-100 grid grid-cols-1 sm:grid-cols-3 gap-2">
                   <select id="wsal-mode-${w.id}" class="px-3 py-2 rounded-xl border bg-slate-50 text-xs font-bold">
-                    <option value="paid_taken">নিয়েছেন / বেতন পরিশোধ (− বাকি থেকে কমে)</option>
+                    <option value="paid_taken">নিয়েছেন / ধার / পরিশোধ (− বাকি থেকে কমে)</option>
                     <option value="add_due">বাকি আছে / বেতন যোগ (+ বাকি খাতায় যোগ)</option>
                   </select>
                   <input id="wsal-amt-${w.id}" type="number" min="1" required placeholder="টাকার পরিমাণ" class="px-3 py-2 rounded-xl border text-xs font-bold" />
                   <button type="submit" class="px-4 py-2 rounded-xl bg-teal-600 text-white text-xs font-bold">আপডেট</button>
                 </form>
+                ${recentSalLogs.length ? `
+                  <div class="pt-2 border-t border-slate-100 space-y-1">
+                    <div class="text-[11px] font-bold text-slate-500">সাম্প্রতিক বেতন ও লেনদেন ইতিহাস:</div>
+                    ${recentSalLogs.map(sl => `
+                      <div class="flex items-center justify-between text-[11px] px-2.5 py-1.5 rounded-lg bg-slate-50 border border-slate-100">
+                        <span class="text-slate-700">${sl.note} • ${formatBnDateTime(sl.timestamp)}</span>
+                        <strong class="${sl.mode === 'paid' ? 'text-rose-700' : 'text-emerald-700'}">
+                          ${sl.mode === 'paid' ? '−' : '+'} ${formatBdt(sl.amount)}
+                        </strong>
+                      </div>
+                    `).join('')}
+                  </div>
+                ` : ''}
               </div>
             `;
           }).join('')
         : `<div class="py-8 text-center text-sm text-slate-400">কোনো মাঠকর্মী নেই</div>`;
-
       openModalShell(
         `<i data-lucide="shield" class="w-5 h-5"></i> <span>অফিসিয়াল ও মাঠকর্মী একাউন্ট</span>`,
         `<div class="space-y-4">${html}</div>`
       );
     }
-
-    async function submitWorkerSalaryAdjustment(e, workerId) {
+    function submitWorkerSalaryAdjustment(e, workerId) {
       e.preventDefault();
       const w = appState.fieldWorkers.find(x => x.id === workerId);
       if (!w) return;
       const mode = document.getElementById(`wsal-mode-${workerId}`).value;
-      const amt = SmartLedgerCalc.safeNum(document.getElementById(`wsal-amt-${workerId}`).value);
+      const amt = Math.round(Number(toEnDigits(document.getElementById(`wsal-amt-${workerId}`).value)));
       if (!amt || amt <= 0) return;
-
       if (mode === 'paid_taken') {
-        w.salaryTaken = SmartLedgerCalc.add(w.salaryTaken, amt);
-        w.salaryDue = SmartLedgerCalc.sub(w.salaryDue, amt);
-        w.salaryLogs.push({ id: 'sl-' + Date.now(), timestamp: Date.now(), mode: 'paid', amount: amt, note: 'নিয়েছেন / পরিশোধ' });
+        w.salaryTaken = (Number(w.salaryTaken) || 0) + amt;
+        w.salaryDue = (Number(w.salaryDue) || 0) - amt;
+        w.salaryLogs.push({ id: 'sl-' + Date.now(), timestamp: Date.now(), mode: 'paid', amount: amt, note: 'নিয়েছেন / ধার / পরিশোধ' });
       } else {
-        w.salaryDue = SmartLedgerCalc.add(w.salaryDue, amt);
+        w.salaryDue = (Number(w.salaryDue) || 0) + amt;
         w.salaryLogs.push({ id: 'sl-' + Date.now(), timestamp: Date.now(), mode: 'due', amount: amt, note: 'বাকি খাতায় যোগ' });
       }
-      await saveState(true);
+      saveState(true);
       openMainOfficialsAndWorkersModal();
       showToast('বেতনের হিসাব আপডেট হয়েছে!', 'success');
     }
-
     function openMainCustomersVaultModal() {
       const html = appState.members.length
         ? appState.members.map(m => {
             const unlocked = !!step4UnlockedIds[m.id];
-            const assignedWorker = appState.fieldWorkers.find(w => w.id === m.assignedWorkerId);
             return `
               <div class="rounded-2xl bg-white border-2 ${unlocked ? 'border-amber-400' : 'border-slate-200'} p-4 space-y-2.5">
                 <div class="flex flex-wrap items-center justify-between gap-2">
@@ -2838,7 +2685,6 @@
                       <span class="text-xs text-slate-500 ml-1">${toBnDigits(m.phone)}</span>
                       <div class="text-base font-bold text-slate-900">${m.name}</div>
                       <div class="text-xs text-slate-500">গ্যারান্টার: ${m.guarantor?.name || '—'} • নমিনি: ${m.nominee?.name || '—'} • এনআইডি: ${toBnDigits(m.nidNumber || '—')}</div>
-                      <div class="text-xs text-teal-700 font-bold">মাঠকর্মী: ${assignedWorker ? assignedWorker.name : 'নির্ধারিত নেই'}</div>
                     </div>
                   </div>
                   <div class="flex items-center gap-2">
@@ -2855,35 +2701,15 @@
                   <span class="text-emerald-700">সঞ্চয়: ${formatBdt(m.savingsBalance)}</span>
                   <span class="text-rose-700">লোন বাকি: ${formatBdt(m.loanRemaining)}</span>
                 </div>
-                ${unlocked ? `
-                  <div class="pt-2 border-t border-slate-100 flex flex-wrap items-center gap-2">
-                    <select id="re-worker-${m.id}" class="flex-1 px-3 py-2 rounded-xl border bg-slate-50 text-xs font-bold">
-                      <option value="">-- মাঠকর্মী পরিবর্তন করুন --</option>
-                      ${appState.fieldWorkers.map(w => `<option value="${w.id}" ${w.id === m.assignedWorkerId ? 'selected' : ''}>${w.name}</option>`).join('')}
-                    </select>
-                    <button type="button" onclick="updateMemberAssignedWorker('${m.id}')" class="px-4 py-2 rounded-xl bg-indigo-600 text-white text-xs font-bold">মাঠকর্মী সেভ</button>
-                  </div>
-                ` : ''}
               </div>
             `;
           }).join('')
         : `<div class="py-8 text-center text-sm text-slate-400">কোনো কাস্টমার নেই</div>`;
-
       openModalShell(
         `<i data-lucide="folder-lock" class="w-5 h-5"></i> <span>সদস্য তালিকা (মেইন ডকুমেন্ট ও ডিলিট)</span>`,
         `<div class="space-y-3">${html}</div>`
       );
     }
-
-    async function updateMemberAssignedWorker(memberId) {
-      const m = appState.members.find(x => x.id === memberId);
-      if (!m) return;
-      m.assignedWorkerId = document.getElementById(`re-worker-${memberId}`).value || '';
-      await saveState(true);
-      openMainCustomersVaultModal();
-      showToast('মাঠকর্মী পরিবর্তন সংরক্ষিত হয়েছে!', 'success');
-    }
-
     function toggleStep4Lock(id) {
       step4UnlockedIds[id] = !step4UnlockedIds[id];
       if (appState.fieldWorkers.some(w => w.id === id)) {
@@ -2892,7 +2718,6 @@
         openMainCustomersVaultModal();
       }
     }
-
     function requestDeleteWithMasterPass(entityType, entityId) {
       openModalShell(
         `<i data-lucide="key-round" class="w-5 h-5"></i> <span>ডিলিট পাসওয়ার্ড দিন</span>`,
@@ -2910,8 +2735,7 @@
       );
       setTimeout(() => document.getElementById('del-master-pass-input')?.focus(), 50);
     }
-
-    async function confirmDeleteWithMasterPass(e, entityType, entityId) {
+    function confirmDeleteWithMasterPass(e, entityType, entityId) {
       e.preventDefault();
       const entered = (document.getElementById('del-master-pass-input').value || '').trim();
       const master = appState.vaultAuth?.deleteMasterPass || '';
@@ -2919,7 +2743,6 @@
         showToast('ভুল পাসওয়ার্ড!', 'error');
         return;
       }
-
       if (entityType === 'member') {
         appState.members = appState.members.filter(m => m.id !== entityId);
         delete step4UnlockedIds[entityId];
@@ -2928,7 +2751,7 @@
           loggedClientId = null;
           localStorage.removeItem(CLIENT_SESSION_KEY);
         }
-        await saveState(true);
+        saveState(true);
         closeAppModal();
         showToast('সদস্য অ্যাকাউন্ট ডিলিট করা হয়েছে!', 'info');
       } else if (entityType === 'worker') {
@@ -2942,12 +2765,11 @@
           loggedWorkerId = null;
           localStorage.removeItem(WORKER_SESSION_KEY);
         }
-        await saveState(true);
+        saveState(true);
         closeAppModal();
         showToast('মাঠকর্মী অ্যাকাউন্ট ডিলিট করা হয়েছে!', 'info');
       }
     }
-
     function openCreateMemberModal() {
       const nextSerial = String(101 + appState.members.length);
       openModalShell(
@@ -3021,81 +2843,61 @@
               <input id="cm-dloan" type="number" min="0" value="0" class="w-full px-3 py-2 rounded-xl border bg-white text-sm font-bold" />
             </div>
           </div>
-          <button id="cm-submit-btn" type="submit" class="w-full py-3 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm shadow">
+          <button type="submit" class="w-full py-3 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm shadow">
             সংরক্ষণ করুন
           </button>
         </form>
         `
       );
     }
-
     async function submitCreateMember(e) {
       e.preventDefault();
-      const btn = document.getElementById('cm-submit-btn');
-      if (btn) {
-        btn.disabled = true;
-        btn.textContent = 'সংরক্ষণ হচ্ছে...';
+      const serialNo = toEnDigits(document.getElementById('cm-serial').value).trim();
+      const name = document.getElementById('cm-name').value.trim();
+      const phone = toEnDigits(document.getElementById('cm-phone').value).trim();
+      const nidNumber = toEnDigits(document.getElementById('cm-nid').value).trim();
+      if (appState.members.some(m => m.serialNo === serialNo || m.phone === phone)) {
+        showToast('এই সিরিয়াল বা ফোন নম্বর ইতিমধ্যে ব্যবহৃত হয়েছে।', 'error');
+        return;
       }
-      try {
-        const serialNo = toEnDigits(document.getElementById('cm-serial').value).trim();
-        const name = document.getElementById('cm-name').value.trim();
-        const phone = toEnDigits(document.getElementById('cm-phone').value).trim();
-        const nidNumber = toEnDigits(document.getElementById('cm-nid').value).trim();
-
-        if (appState.members.some(m => toEnDigits(String(m.serialNo)).trim() === serialNo || toEnDigits(String(m.phone)).trim() === phone)) {
-          showToast('এই সিরিয়াল বা ফোন নম্বর ইতিমধ্যে ব্যবহৃত হয়েছে।', 'error');
-          if (btn) { btn.disabled = false; btn.textContent = 'সংরক্ষণ করুন'; }
-          return;
-        }
-
-        const photo = (await readImageFile(document.getElementById('cm-photo'), 220, 0.52)) || makeAvatarFallback(name, '2563eb');
-        const nidFront = (await readImageFile(document.getElementById('cm-nid-front'), 280, 0.50)) || makeNidFallback('NID Front');
-        const nidBack = (await readImageFile(document.getElementById('cm-nid-back'), 280, 0.50)) || makeNidFallback('NID Back');
-
-        const savingsBalance = Math.max(0, SmartLedgerCalc.safeNum(document.getElementById('cm-sav').value));
-        const dailySavingsInstallment = Math.max(0, SmartLedgerCalc.safeNum(document.getElementById('cm-dsav').value));
-        const loanTaken = Math.max(0, SmartLedgerCalc.safeNum(document.getElementById('cm-loan').value));
-        const dailyLoanInstallment = Math.max(0, SmartLedgerCalc.safeNum(document.getElementById('cm-dloan').value));
-
-        const now = Date.now();
-        const txs = [];
-        if (savingsBalance > 0) {
-          txs.push({ id: 'tx-' + now + '-s', timestamp: now, dateStr: todayISO(), type: 'savings_deposit', label: 'প্রাথমিক সঞ্চয় জমা', amount: savingsBalance, savingsAfter: savingsBalance, loanAfter: loanTaken });
-        }
-        if (loanTaken > 0) {
-          txs.push({ id: 'tx-' + now + '-l', timestamp: now + 1, dateStr: todayISO(), type: 'loan_disburse', label: 'লোন বিতরণ', amount: loanTaken, savingsAfter: savingsBalance, loanAfter: loanTaken });
-        }
-
-        appState.members.push({
-          id: 'm-' + now,
-          serialNo,
-          name,
-          phone,
-          photo,
-          nidNumber,
-          nidFront,
-          nidBack,
-          assignedWorkerId: document.getElementById('cm-worker').value || '',
-          guarantor: { name: document.getElementById('cm-g-name').value.trim(), phone: toEnDigits(document.getElementById('cm-g-phone').value).trim() },
-          nominee: { name: document.getElementById('cm-n-name').value.trim(), phone: toEnDigits(document.getElementById('cm-n-phone').value).trim() },
-          savingsBalance,
-          dailySavingsInstallment,
-          loanTaken,
-          loanRemaining: loanTaken,
-          dailyLoanInstallment,
-          transactions: txs
-        });
-
-        await saveState(true);
-        closeAppModal();
-        showToast(`#${toBnDigits(serialNo)} ${name} তৈরি হয়েছে!`, 'success');
-      } catch (err) {
-        console.error(err);
-        showToast('সংরক্ষণে সমস্যা হয়েছে, আবার চেষ্টা করুন।', 'error');
-        if (btn) { btn.disabled = false; btn.textContent = 'সংরক্ষণ করুন'; }
+      const photo = (await readImageFile(document.getElementById('cm-photo'), 360, 0.65)) || makeAvatarFallback(name, '2563eb');
+      const nidFront = (await readImageFile(document.getElementById('cm-nid-front'), 420, 0.65)) || makeNidFallback('NID Front');
+      const nidBack = (await readImageFile(document.getElementById('cm-nid-back'), 420, 0.65)) || makeNidFallback('NID Back');
+      const savingsBalance = Math.max(0, Number(toEnDigits(document.getElementById('cm-sav').value)) || 0);
+      const dailySavingsInstallment = Math.max(0, Number(toEnDigits(document.getElementById('cm-dsav').value)) || 0);
+      const loanTaken = Math.max(0, Number(toEnDigits(document.getElementById('cm-loan').value)) || 0);
+      const dailyLoanInstallment = Math.max(0, Number(toEnDigits(document.getElementById('cm-dloan').value)) || 0);
+      const now = Date.now();
+      const txs = [];
+      if (savingsBalance > 0) {
+        txs.push({ id: 'tx-' + now + '-s', timestamp: now, dateStr: todayISO(), type: 'savings_deposit', label: 'প্রাথমিক সঞ্চয় জমা', amount: savingsBalance, savingsAfter: savingsBalance, loanAfter: loanTaken });
       }
+      if (loanTaken > 0) {
+        txs.push({ id: 'tx-' + now + '-l', timestamp: now + 1, dateStr: todayISO(), type: 'loan_disburse', label: 'লোন বিতরণ', amount: loanTaken, savingsAfter: savingsBalance, loanAfter: loanTaken });
+      }
+      appState.members.push({
+        id: 'm-' + now,
+        serialNo,
+        name,
+        phone,
+        photo,
+        nidNumber,
+        nidFront,
+        nidBack,
+        assignedWorkerId: document.getElementById('cm-worker').value || '',
+        guarantor: { name: document.getElementById('cm-g-name').value.trim(), phone: toEnDigits(document.getElementById('cm-g-phone').value).trim() },
+        nominee: { name: document.getElementById('cm-n-name').value.trim(), phone: toEnDigits(document.getElementById('cm-n-phone').value).trim() },
+        savingsBalance,
+        dailySavingsInstallment,
+        loanTaken,
+        loanRemaining: loanTaken,
+        dailyLoanInstallment,
+        transactions: txs
+      });
+      await saveState(true);
+      closeAppModal();
+      showToast(`#${toBnDigits(serialNo)} ${name} তৈরি হয়েছে!`, 'success');
     }
-
     function openCommitteeSetupModal() {
       openModalShell(
         `<i data-lucide="crown" class="w-5 h-5"></i> <span>কোম্পানি ও কমিটি প্যানেল সেটআপ</span>`,
@@ -3115,8 +2917,8 @@
             ${appState.org.committee.slice(0, 4).map((c, idx) => `
               <div class="p-3.5 rounded-2xl bg-slate-50 border space-y-2">
                 <div class="text-xs font-bold text-purple-700">সদস্য #${toBnDigits(idx + 1)}</div>
-                <input id="cs-c-name-${idx}" type="text" value="${c.name}" placeholder="নাম" class="w-full px-3 py-2 rounded-xl border bg-white text-xs font-bold" />
-                <input id="cs-c-desig-${idx}" type="text" value="${c.designation}" placeholder="পদবী" class="w-full px-3 py-2 rounded-xl border bg-white text-xs" />
+                <input id="cs-c-name-${idx}" type="text" value="${c.name}" class="w-full px-3 py-2 rounded-xl border bg-white text-xs font-bold" />
+                <input id="cs-c-desig-${idx}" type="text" value="${c.designation}" class="w-full px-3 py-2 rounded-xl border bg-white text-xs" />
                 <input id="cs-c-photo-${idx}" type="file" accept="image/*" class="w-full text-xs" />
               </div>
             `).join('')}
@@ -3126,13 +2928,12 @@
         `
       );
     }
-
     async function saveCommitteeSetup(e) {
       e.preventDefault();
       appState.org.name = document.getElementById('cs-org-name').value.trim();
       appState.org.address = document.getElementById('cs-org-addr').value.trim();
       for (let i = 0; i < 4; i++) {
-        const photo = await readImageFile(document.getElementById(`cs-c-photo-${i}`), 200, 0.55);
+        const photo = await readImageFile(document.getElementById(`cs-c-photo-${i}`), 300, 0.65);
         appState.org.committee[i] = {
           ...appState.org.committee[i],
           name: document.getElementById(`cs-c-name-${i}`).value.trim(),
@@ -3142,9 +2943,8 @@
       }
       await saveState(true);
       closeAppModal();
-      showToast('কমিটি প্যানেল আপডেট হয়েছে!', 'success');
+      showToast('আপডেট হয়েছে!', 'success');
     }
-
     // =======================================================================
     // MASTER RENDER, LIVE CLOCK & GLOBAL WINDOW BINDINGS
     // =======================================================================
@@ -3163,7 +2963,6 @@
       }
       lucide.createIcons();
     }
-
     Object.assign(window, {
       goHome,
       stepBackAdmin,
@@ -3202,14 +3001,15 @@
       openStep3PaymentsAndCashModal,
       submitStep3ManualLedger,
       decidePaymentReq,
+      updateFieldWorkerSalaryPreview,
       openFieldWorkerRegisterModal,
       submitFieldWorkerRegistration,
       openMainOfficialsAndWorkersModal,
       toggleWorkerPassVisibility,
       saveAdminWorkerPassword,
+      updateWorkerMonthlySalaryFromAdmin,
       submitWorkerSalaryAdjustment,
       openMainCustomersVaultModal,
-      updateMemberAssignedWorker,
       toggleStep4Lock,
       requestDeleteWithMasterPass,
       confirmDeleteWithMasterPass,
@@ -3220,7 +3020,6 @@
       saveAdminNoticeBoard,
       saveStep5VaultSettings
     });
-
     renderAll();
     setInterval(() => {
       const nowStr = formatClockHeader(new Date());
